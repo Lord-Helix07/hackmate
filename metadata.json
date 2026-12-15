@@ -1,0 +1,55 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9XPBW3WX72R7D5Q8XW55XZ0",
+  "strategy": "manual-commit",
+  "branch": "robert-ui",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "ui/app.py",
+    "ui/find_match.py",
+    "ui/profiles.py",
+    "ui/static/app.js",
+    "ui/static/common.js",
+    "ui/static/fonts/OFL-anybody.txt",
+    "ui/static/fonts/OFL-atkinsonhyperlegiblenext.txt",
+    "ui/static/fonts/anybody.woff2",
+    "ui/static/fonts/atkinson-next.woff2",
+    "ui/static/home.css",
+    "ui/static/home.html",
+    "ui/static/home.js",
+    "ui/static/icon.svg",
+    "ui/static/index.html",
+    "ui/static/strings.js",
+    "ui/static/style.css"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 44,
+    "cache_creation_tokens": 167306,
+    "cache_read_tokens": 2062408,
+    "output_tokens": 77615,
+    "api_call_count": 20
+  },
+  "redaction": {
+    "replacements": 10,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 10,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

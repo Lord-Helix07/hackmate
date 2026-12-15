@@ -1,0 +1,51 @@
+<pasted_content id="00c0">
+Use the frontend-design skill. Design concept: every person is a physical hackathon name badge, with a lanyard slot, a big name, and their skills as stickers. Later, a lanyard string will connect people who've worked together, so leave room for that idea.
+
+Avoid the usual AI look: no purple gradients, no glassy cards, no emoji as icons. Choose a distinct color palette and typeface that fit the badge idea, and describe the direction to me in 3 sentences before you build.
+
+It will be shown on a laptop to judges standing at a table, so text must be large and easy to read.
+</pasted_content id="00c0">
+
+---
+
+<pasted_content id="00c0">
+Here's the rest of the instructions. Describe the design direction first, then build.
+
+HackMate helps someone at a hackathon find a new teammate through people they've already worked with. I'm new to this, so explain simply.
+
+Rules:
+
+Stay on the robert-ui branch. Never push to main.
+Use FastAPI with plain HTML, CSS, and JavaScript. No React or Node. FastAPI and uvicorn are already installed in my active virtual environment.
+Put all the code in a folder called ui/.
+Never put API keys in the code. Make sure .gitignore includes .env and .venv.
+Treat anything a user types as unsafe, and show clear error messages.
+
+Build ONLY screen 1 for now: a "Who are you?" page that lists the people in ui_data/cards.json as badges. Clicking a person opens their full badge with their skills, interests, goal, experience, and past projects.
+
+Later we'll add a form to create a badge, and a page that shows teammate matches one at a time. Don't build those yet.
+
+When it's done, test that it runs, then tell me exactly how to open it in my browser. Wait for me to check it before you commit.
+</pasted_content id="00c0">
+
+---
+
+<pasted_content id="00c0">
+Change of plan: after someone picks their badge, open a home page for that person. Use a profile-style layout, but keep our badge look and don't copy any existing site.
+
+Left column: their full badge, interests, goal, and a big "Find a teammate" button.
+Top right: hackathons attended, projects, prizes, past teammates, and skills split into "Proven" (they did that role in a past project) and "Listed" (no project yet). Calculate all of this in Python from cards.json. Never hard-code it.
+Below that: "Best matches at Loft Hacks," three badges with match score and who connects them. Show people with no past projects as "New here," not as a low score.
+Below that: "Your network," lanyard strings from them to past teammates, then to those teammates' other teammates. Label each string with the shared project.
+Bottom: past projects.
+
+Clicking a match opens one large badge with the reasons, the string between them, and a Message button with a drafted message to copy.
+
+Matches must come from find_match(user, request) in its own file. My teammates will connect it to Cognee, so use clearly labeled PLACEHOLDER data for now. Each match has name, score, reasons, message, and path.
+
+Make it work for all 16 people, including Leo, who has no projects. Build top to bottom, test it, and let me check before you commit.
+</pasted_content id="00c0">
+
+---
+
+Commit the current ui/ folder as "Add profile home page with matches" and push to robert-ui.
