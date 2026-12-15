@@ -17,10 +17,12 @@ function showPart(step) {
 
 let latestSearch = 0;
 let lastRequest = "";
+let searchTrouble = ""; // why the last search failed, if it did
 
 async function search(request) {
   const thisSearch = ++latestSearch;
   lastRequest = request;
+  searchTrouble = "";
   $("looking-for").textContent = request ? `Looking for ${request}.` : "Looking for anyone who fits.";
   $("placeholder-note").hidden = true;
   people = [];
@@ -91,17 +93,18 @@ function fillMyProfile() {
 function showMine() {
   const ready = people.length > 0;
   $("headline").textContent = `Hey, ${me.badge.name}`;
-  $("search-bar").hidden = ready;
-  $("go").hidden = !ready;
+  $("search-bar").hidden = ready || Boolean(searchTrouble);
+  $("go").hidden = !ready && !searchTrouble;
   $("search-text").textContent = ready
     ? `Found ${people.length} ${people.length === 1 ? "person" : "people"} for you.`
-    : "Searching HackMate’s memory for people who fit…";
-  $("go").textContent = choices.length ? "Back to your matches" : "Meet your matches";
+    : searchTrouble || "Searching HackMate’s memory for people who fit…";
+  $("go").textContent = searchTrouble ? "Try again" : choices.length ? "Back to your matches" : "Meet your matches";
   showPart("mine");
   fitNames($("my-profile"));
 }
 
 function showMatches() {
+  if (searchTrouble) search(lastRequest);
   if (!people.length) return;
   if (choices.length >= people.length) {
     showResult();
@@ -116,6 +119,7 @@ $("go").addEventListener("click", showMatches);
 $("show-me").addEventListener("click", showMine);
 
 function showTrouble(text) {
+  searchTrouble = text;
   $("headline").textContent = "Hang on";
   $("problem-text").textContent = text;
   showPart("problem");
@@ -410,8 +414,13 @@ function listMyProjects() {
 $("edit-me").addEventListener("click", async () => {
   const { badge, interests, goal, edit } = me;
   if (!$("e-experience").options.length) {
-    const { experience } = await getData("/api/form-options");
-    $("e-experience").append(...experience.map((text) => make("option", "", text)));
+    try {
+      const { experience } = await getData("/api/form-options");
+      $("e-experience").append(...experience.map((text) => make("option", "", text)));
+    } catch (error) {
+      $("search-text").textContent = error.message;
+      return;
+    }
   }
   $("edit-form").reset();
   $("e-new").open = false;

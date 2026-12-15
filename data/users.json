@@ -1,0 +1,615 @@
+[
+  {
+    "id": "u01",
+    "name": "Maya Okafor",
+    "profile": "UC Berkeley, CS junior based in San Francisco. I'm a backend developer and mostly use Python, FastAPI, PostgreSQL. I've done 3 hackathons. I'd love to team up with a frontend developer or designer. Availability: virtual only.",
+    "rating": 9.6,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "build": "polymath",
+    "interests": [
+      "health tech",
+      "agents"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u02",
+    "name": "Leo Tran",
+    "profile": "SJSU, design student based in San Jose. I'm a designer and mostly use Figma, UX research, Tailwind. I've done 4 hackathons. I'd love to team up with a full-stack developer or backend developer. Availability: in-person or virtual.",
+    "rating": 7.6,
+    "goals": [
+      "place in the top 3",
+      "ship a full working product in one day"
+    ],
+    "skills": [
+      "Figma",
+      "UX research",
+      "Tailwind"
+    ],
+    "build": "impact builder",
+    "interests": [
+      "education",
+      "accessibility"
+    ],
+    "experience": "Intermediate: 1 to 3 years of coding"
+  },
+  {
+    "id": "u03",
+    "name": "Priya Raman",
+    "profile": "Data analyst at a logistics startup based in Oakland. I'm a ML / AI engineer and mostly use Python, PyTorch, LangChain. I've done 3 hackathons. I'd love to team up with a frontend developer or product / pitch lead. Availability: in-person or virtual.",
+    "rating": 9.1,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "Python",
+      "PyTorch",
+      "LangChain",
+      "pandas"
+    ],
+    "build": "polymath",
+    "interests": [
+      "climate",
+      "agents"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u04",
+    "name": "Sam Kowalski",
+    "profile": "Self-taught frontend dev based in San Francisco. I'm a frontend developer and mostly use React, TypeScript, Next.js. I've done 4 hackathons. I'd love to team up with a backend developer or ML / AI engineer. Availability: virtual only.",
+    "rating": 7.4,
+    "goals": [
+      "place in the top 3",
+      "ship a full working product in one day"
+    ],
+    "skills": [
+      "React",
+      "TypeScript",
+      "Next.js"
+    ],
+    "build": "product builder",
+    "interests": [
+      "fintech",
+      "games"
+    ],
+    "experience": "Intermediate: 1 to 3 years of coding"
+  },
+  {
+    "id": "u05",
+    "name": "Aisha Bello",
+    "profile": "UC Berkeley, EECS senior based in Berkeley. I'm a full-stack developer and mostly use React, Node.js, MongoDB. I've done 4 hackathons. I'd love to team up with a designer or ML / AI engineer. Availability: in-person or virtual.",
+    "rating": 8.9,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "React",
+      "Node.js",
+      "MongoDB",
+      "AWS"
+    ],
+    "build": "impact builder",
+    "interests": [
+      "civic tech",
+      "health tech"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u06",
+    "name": "Diego Alvarez",
+    "profile": "Stanford, MS in CS based in Palo Alto. I'm a ML / AI engineer and mostly use Python, RAG, vector databases. I've done 3 hackathons. I'd love to team up with a frontend developer or product / pitch lead. Availability: virtual only.",
+    "rating": 9.3,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "Python",
+      "RAG",
+      "vector databases",
+      "OpenAI API"
+    ],
+    "build": "polymath",
+    "interests": [
+      "agents",
+      "developer tools"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u07",
+    "name": "Hana Sato",
+    "profile": "Product manager at a SaaS company based in San Francisco. I'm a product / pitch lead and mostly use pitching, user interviews, Notion. I've done 3 hackathons. I'd love to team up with a full-stack developer or ML / AI engineer. Availability: in-person or virtual.",
+    "rating": 6.3,
+    "goals": [
+      "place in the top 3",
+      "ship a full working product in one day"
+    ],
+    "skills": [
+      "pitching",
+      "user interviews",
+      "Notion",
+      "Figma"
+    ],
+    "build": "impact builder",
+    "interests": [
+      "education",
+      "productivity"
+    ],
+    "experience": "Intermediate: 1 to 3 years of coding"
+  },
+  {
+    "id": "u08",
+    "name": "Marcus Reed",
+    "profile": "Bootcamp grad, junior dev based in Oakland. I'm a frontend developer and mostly use HTML, CSS, JavaScript. I've done 4 hackathons. I'd love to team up with a backend developer or ML / AI engineer. Availability: in-person or virtual.",
+    "rating": 4.7,
+    "goals": [
+      "learn by building with a strong team",
+      "finish and demo my first project"
+    ],
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "build": "product builder",
+    "interests": [
+      "music",
+      "social good"
+    ],
+    "experience": "Beginner: under 1 year of coding"
+  },
+  {
+    "id": "u09",
+    "name": "Elena Petrova",
+    "profile": "ML engineer based in Mountain View. I'm a ML / AI engineer and mostly use Python, PyTorch, Hugging Face. I've done 3 hackathons. I'd love to team up with a frontend developer or product / pitch lead. Availability: virtual only.",
+    "rating": 7.8,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "Python",
+      "PyTorch",
+      "Hugging Face",
+      "MLOps"
+    ],
+    "build": "polymath",
+    "interests": [
+      "health tech",
+      "computer vision"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u10",
+    "name": "Kofi Mensah",
+    "profile": "SJSU, computer engineering based in San Jose. I'm a hardware hacker and mostly use Arduino, C++, Raspberry Pi. I've done 2 hackathons. I'd love to team up with a backend developer or designer. Availability: virtual only.",
+    "rating": 6.6,
+    "goals": [
+      "place in the top 3",
+      "ship a full working product in one day"
+    ],
+    "skills": [
+      "Arduino",
+      "C++",
+      "Raspberry Pi",
+      "Python"
+    ],
+    "build": "specialist",
+    "interests": [
+      "IoT",
+      "climate"
+    ],
+    "experience": "Intermediate: 1 to 3 years of coding"
+  },
+  {
+    "id": "u11",
+    "name": "Zoe Chen",
+    "profile": "Freelance UI designer based in San Francisco. I'm a designer and mostly use Figma, brand design, motion design. I've done 4 hackathons. I'd love to team up with a full-stack developer or backend developer. Availability: in-person or virtual.",
+    "rating": 8.9,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "Figma",
+      "brand design",
+      "motion design"
+    ],
+    "build": "product builder",
+    "interests": [
+      "fintech",
+      "consumer apps"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u12",
+    "name": "Raj Patel",
+    "profile": "Backend engineer at a fintech based in Fremont. I'm a backend developer and mostly use Go, PostgreSQL, Kafka. I've done 3 hackathons. I'd love to team up with a frontend developer or designer. Availability: in-person only.",
+    "rating": 8.6,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "Go",
+      "PostgreSQL",
+      "Kafka",
+      "Kubernetes"
+    ],
+    "build": "polymath",
+    "interests": [
+      "fintech",
+      "developer tools"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u13",
+    "name": "Nina Rossi",
+    "profile": "City College of SF, first year based in San Francisco. I'm a designer and mostly use Canva, Figma basics. I've done 4 hackathons. I'd love to team up with a full-stack developer or backend developer. Availability: virtual only.",
+    "rating": 4.3,
+    "goals": [
+      "learn by building with a strong team",
+      "finish and demo my first project"
+    ],
+    "skills": [
+      "Canva",
+      "Figma basics"
+    ],
+    "build": "impact builder",
+    "interests": [
+      "education",
+      "social good"
+    ],
+    "experience": "Beginner: under 1 year of coding"
+  },
+  {
+    "id": "u14",
+    "name": "Omar Haddad",
+    "profile": "UC Berkeley, data science based in Berkeley. I'm a data person and mostly use SQL, pandas, Streamlit. I've done 4 hackathons. I'd love to team up with a frontend developer or product / pitch lead. Availability: in-person only.",
+    "rating": 7.5,
+    "goals": [
+      "place in the top 3",
+      "ship a full working product in one day"
+    ],
+    "skills": [
+      "SQL",
+      "pandas",
+      "Streamlit",
+      "Tableau"
+    ],
+    "build": "impact builder",
+    "interests": [
+      "civic tech",
+      "climate"
+    ],
+    "experience": "Intermediate: 1 to 3 years of coding"
+  },
+  {
+    "id": "u15",
+    "name": "Grace Kim",
+    "profile": "Stanford, HCI PhD student based in Palo Alto. I'm a designer and mostly use UX research, prototyping, React. I've done 4 hackathons. I'd love to team up with a full-stack developer or backend developer. Availability: in-person or virtual.",
+    "rating": 9.4,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "UX research",
+      "prototyping",
+      "React"
+    ],
+    "build": "impact builder",
+    "interests": [
+      "accessibility",
+      "health tech"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u16",
+    "name": "Tomás Silva",
+    "profile": "DevOps engineer based in Oakland. I'm a backend developer and mostly use AWS, Terraform, Python. I've done 2 hackathons. I'd love to team up with a frontend developer or designer. Availability: in-person only.",
+    "rating": 9.4,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "AWS",
+      "Terraform",
+      "Python",
+      "CI/CD"
+    ],
+    "build": "technical builder",
+    "interests": [
+      "developer tools",
+      "security"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u17",
+    "name": "Ivy Nguyen",
+    "profile": "High school senior based in San Jose. I'm a frontend developer and mostly use Python, HTML, Scratch. This will be my first hackathon. I'd love to team up with a backend developer or ML / AI engineer. Availability: in-person only.",
+    "rating": null,
+    "goals": [
+      "learn by building with a strong team",
+      "finish and demo my first project"
+    ],
+    "skills": [
+      "Python",
+      "HTML",
+      "Scratch"
+    ],
+    "build": null,
+    "interests": [
+      "games",
+      "education"
+    ],
+    "experience": "Beginner: under 1 year of coding"
+  },
+  {
+    "id": "u18",
+    "name": "Ben Carter",
+    "profile": "Founder, between startups based in San Francisco. I'm a product / pitch lead and mostly use pitching, sales, no-code tools. I've done 3 hackathons. I'd love to team up with a full-stack developer or ML / AI engineer. Availability: in-person only.",
+    "rating": 6.3,
+    "goals": [
+      "place in the top 3",
+      "ship a full working product in one day"
+    ],
+    "skills": [
+      "pitching",
+      "sales",
+      "no-code tools"
+    ],
+    "build": "product builder",
+    "interests": [
+      "fintech",
+      "productivity"
+    ],
+    "experience": "Intermediate: 1 to 3 years of coding"
+  },
+  {
+    "id": "u19",
+    "name": "Fatima Zahra",
+    "profile": "SJSU, software engineering based in Fremont. I'm a full-stack developer and mostly use Vue, Flask, SQLite. I've done 3 hackathons. I'd love to team up with a designer or ML / AI engineer. Availability: in-person only.",
+    "rating": 6.5,
+    "goals": [
+      "place in the top 3",
+      "ship a full working product in one day"
+    ],
+    "skills": [
+      "Vue",
+      "Flask",
+      "SQLite",
+      "Python"
+    ],
+    "build": "impact builder",
+    "interests": [
+      "social good",
+      "education"
+    ],
+    "experience": "Intermediate: 1 to 3 years of coding"
+  },
+  {
+    "id": "u20",
+    "name": "Lucas Meyer",
+    "profile": "Mobile developer based in Mountain View. I'm a mobile developer and mostly use Swift, Kotlin, Flutter. I've done 3 hackathons. I'd love to team up with a backend developer or designer. Availability: in-person or virtual.",
+    "rating": 7.6,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "Swift",
+      "Kotlin",
+      "Flutter",
+      "Firebase"
+    ],
+    "build": "polymath",
+    "interests": [
+      "health tech",
+      "consumer apps"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u21",
+    "name": "Sofia Moreno",
+    "profile": "Security engineer based in San Francisco. I'm a security engineer and mostly use Python, threat modeling, Snyk. I've done 2 hackathons. I'd love to team up with a frontend developer or product / pitch lead. Availability: virtual only.",
+    "rating": 8.4,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "Python",
+      "threat modeling",
+      "Snyk",
+      "OAuth"
+    ],
+    "build": "specialist",
+    "interests": [
+      "security",
+      "developer tools"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u22",
+    "name": "Jamal Wright",
+    "profile": "Community college, CS based in Oakland. I'm a backend developer and mostly use Python, Flask. I've done 4 hackathons. I'd love to team up with a frontend developer or designer. Availability: in-person only.",
+    "rating": 5.0,
+    "goals": [
+      "learn by building with a strong team",
+      "finish and demo my first project"
+    ],
+    "skills": [
+      "Python",
+      "Flask"
+    ],
+    "build": "technical builder",
+    "interests": [
+      "civic tech",
+      "music"
+    ],
+    "experience": "Beginner: under 1 year of coding"
+  },
+  {
+    "id": "u23",
+    "name": "Mei Lin",
+    "profile": "Data scientist based in San Francisco. I'm a data person and mostly use Python, SQL, scikit-learn. I've done 3 hackathons. I'd love to team up with a frontend developer or product / pitch lead. Availability: in-person only.",
+    "rating": 8.5,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "Python",
+      "SQL",
+      "scikit-learn",
+      "dbt"
+    ],
+    "build": "polymath",
+    "interests": [
+      "climate",
+      "fintech"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u24",
+    "name": "Arjun Iyer",
+    "profile": "Santa Clara Univ, CS sophomore based in Sunnyvale. I'm a ML / AI engineer and mostly use Python, OpenAI API, prompt engineering. I've done 4 hackathons. I'd love to team up with a frontend developer or product / pitch lead. Availability: virtual only.",
+    "rating": 6.0,
+    "goals": [
+      "place in the top 3",
+      "ship a full working product in one day"
+    ],
+    "skills": [
+      "Python",
+      "OpenAI API",
+      "prompt engineering",
+      "Streamlit"
+    ],
+    "build": "innovator",
+    "interests": [
+      "agents",
+      "education"
+    ],
+    "experience": "Intermediate: 1 to 3 years of coding"
+  },
+  {
+    "id": "u25",
+    "name": "Chloe Dubois",
+    "profile": "Content designer based in San Francisco. I'm a product / pitch lead and mostly use copywriting, demo videos, user interviews. I've done 4 hackathons. I'd love to team up with a full-stack developer or ML / AI engineer. Availability: in-person only.",
+    "rating": 6.7,
+    "goals": [
+      "place in the top 3",
+      "ship a full working product in one day"
+    ],
+    "skills": [
+      "copywriting",
+      "demo videos",
+      "user interviews"
+    ],
+    "build": "impact builder",
+    "interests": [
+      "social good",
+      "consumer apps"
+    ],
+    "experience": "Intermediate: 1 to 3 years of coding"
+  },
+  {
+    "id": "u26",
+    "name": "Noah Feldman",
+    "profile": "UC Berkeley, math + CS based in Berkeley. I'm a full-stack developer and mostly use TypeScript, Next.js, Supabase. I've done 4 hackathons. I'd love to team up with a designer or ML / AI engineer. Availability: in-person only.",
+    "rating": 8.5,
+    "goals": [
+      "win first place",
+      "mentor newer teammates",
+      "turn a hack into a real product"
+    ],
+    "skills": [
+      "TypeScript",
+      "Next.js",
+      "Supabase",
+      "Python"
+    ],
+    "build": "polymath",
+    "interests": [
+      "agents",
+      "productivity"
+    ],
+    "experience": "Advanced: 3+ years of coding or working as an engineer"
+  },
+  {
+    "id": "u27",
+    "name": "Yuki Tanaka",
+    "profile": "Hardware hobbyist, retail job based in San Jose. I'm a hardware hacker and mostly use Arduino, 3D printing. This will be my first hackathon. I'd love to team up with a backend developer or designer. Availability: in-person or virtual.",
+    "rating": null,
+    "goals": [
+      "learn by building with a strong team",
+      "finish and demo my first project"
+    ],
+    "skills": [
+      "Arduino",
+      "3D printing"
+    ],
+    "build": null,
+    "interests": [
+      "IoT",
+      "games"
+    ],
+    "experience": "Beginner: under 1 year of coding"
+  },
+  {
+    "id": "u28",
+    "name": "Carmen Ortiz",
+    "profile": "Nonprofit program coordinator based in Oakland. I'm a product / pitch lead and mostly use project planning, public speaking. This will be my first hackathon. I'd love to team up with a full-stack developer or ML / AI engineer. Availability: in-person or virtual.",
+    "rating": null,
+    "goals": [
+      "learn by building with a strong team",
+      "finish and demo my first project"
+    ],
+    "skills": [
+      "project planning",
+      "public speaking"
+    ],
+    "build": null,
+    "interests": [
+      "civic tech",
+      "social good"
+    ],
+    "experience": "Beginner: under 1 year of coding"
+  }
+]

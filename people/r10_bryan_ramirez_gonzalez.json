@@ -1,0 +1,123 @@
+{
+  "id": "r10",
+  "name": "Bryan Ramirez-Gonzalez",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/bryanrg22",
+    "github": "https://github.com/bryanrg22"
+  },
+  "profile": "",
+  "goals": [],
+  "skills": [
+    "JavaScript",
+    "Python",
+    "TypeScript",
+    "Swift",
+    "Dart",
+    "Java",
+    "ShaderLab"
+  ],
+  "interests": [
+    "chat-ui",
+    "ios",
+    "ios26",
+    "markdown",
+    "swift"
+  ],
+  "experience": "",
+  "past_projects": [
+    {
+      "name": "claude-ios-ui",
+      "idea": "Unofficial, open-source SwiftUI recreation of the Claude iOS app UI — offline demo, reusable package, widgets.",
+      "github_url": "https://github.com/bryanrg22/claude-ios-ui",
+      "tools": [
+        "Swift",
+        "chat-ui",
+        "claude",
+        "claude-ui",
+        "ios",
+        "ios26"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "chatgpt-ios-ui",
+      "idea": "Unofficial, open-source SwiftUI recreation of the ChatGPT iOS app UI — offline demo, reusable package, widgets.",
+      "github_url": "https://github.com/bryanrg22/chatgpt-ios-ui",
+      "tools": [
+        "Swift",
+        "chat-ui",
+        "chatgpt",
+        "chatgpt-ui",
+        "ios",
+        "ios26"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "Swerve",
+      "idea": "",
+      "github_url": "https://github.com/bryanrg22/Swerve",
+      "tools": [
+        "JavaScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "Lambda-Rim",
+      "idea": "",
+      "github_url": "https://github.com/bryanrg22/Lambda-Rim",
+      "tools": [
+        "JavaScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "eduTrade",
+      "idea": "",
+      "github_url": "https://github.com/bryanrg22/eduTrade",
+      "tools": [
+        "JavaScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    }
+  ],
+  "github_source": {
+    "username": "bryanrg22",
+    "fields": [
+      "skills",
+      "interests",
+      "past_projects (+5)"
+    ],
+    "fetched_at": "2026-12-15 21:12 UTC"
+  }
+}

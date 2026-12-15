@@ -1,0 +1,134 @@
+{
+  "id": "r01",
+  "name": "Ayaan Gazali",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/ayaangazali/",
+    "github": "https://github.com/ayaangazali"
+  },
+  "profile": "I like to build",
+  "goals": [],
+  "skills": [
+    "Python",
+    "HTML",
+    "TypeScript",
+    "JavaScript",
+    "Swift",
+    "Shell",
+    "Ruby",
+    "Java"
+  ],
+  "interests": [
+    "game",
+    "anthropic",
+    "llm",
+    "canvas",
+    "javascript"
+  ],
+  "experience": "",
+  "past_projects": [
+    {
+      "name": "merc",
+      "idea": "Exact long-context Qwen4-35B-A3B on Apple Silicon with the K/V cache on the SSD (private V1 staging)",
+      "github_url": "https://github.com/ayaangazali/merc",
+      "tools": [
+        "Python"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "graph-engineering",
+      "idea": "Graph engineering for Claude Code: /graph turns any goal into a DAG of specialist subagents with JSON-schema hand-offs, executed, adversarially verified, and replayable as a persistent goal graph.",
+      "github_url": "https://github.com/ayaangazali/graph-engineering",
+      "tools": [
+        "JavaScript",
+        "agents",
+        "anthropic",
+        "claude-code",
+        "claude-code-plugin",
+        "dag"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "ratchet",
+      "idea": "Coding-agent harness where a test gauntlet with cheat detection and held-out tests decides when the work is done",
+      "github_url": "https://github.com/ayaangazali/ratchet",
+      "tools": [
+        "Python",
+        "cli",
+        "coding-agents",
+        "llm",
+        "testing"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "eyes",
+      "idea": "Eyes: agents pay a nearby human a few dollars to check something in the physical world",
+      "github_url": "https://github.com/ayaangazali/eyes",
+      "tools": [
+        "TypeScript",
+        "ai-agents",
+        "cloudflare-workers",
+        "hackathon",
+        "mcp",
+        "stripe"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "ownweights-audit",
+      "idea": "Free, open-source AI cost audit: finds every LLM call in your repo, estimates spend, flags waste. Runs locally, uploads nothing.",
+      "github_url": "https://github.com/ayaangazali/ownweights-audit",
+      "tools": [
+        "Python",
+        "ai-cost",
+        "anthropic",
+        "cost-optimization",
+        "inference",
+        "llm"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    }
+  ],
+  "github_source": {
+    "username": "ayaangazali",
+    "fields": [
+      "profile",
+      "skills",
+      "interests",
+      "past_projects (+5)"
+    ],
+    "fetched_at": "2026-12-15 21:12 UTC"
+  }
+}

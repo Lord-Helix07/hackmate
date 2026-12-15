@@ -1,0 +1,103 @@
+{
+  "id": "r08",
+  "name": "Jason Kim",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/jasonkimdev/",
+    "github": "https://github.com/jask1m"
+  },
+  "profile": "",
+  "goals": [],
+  "skills": [
+    "TypeScript",
+    "Python",
+    "Svelte",
+    "JavaScript"
+  ],
+  "interests": [],
+  "experience": "",
+  "past_projects": [
+    {
+      "name": "DevFest2025",
+      "idea": "Project submission for DevFest 2025 Columbia University",
+      "github_url": "https://github.com/jask1m/DevFest2025",
+      "tools": [
+        "TypeScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "lahacks26",
+      "idea": "Project submission for La Hacks 2026",
+      "github_url": "https://github.com/jask1m/lahacks26",
+      "tools": [
+        "TypeScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "fillosophy",
+      "idea": "Project submission for SF Hacks 2025",
+      "github_url": "https://github.com/jask1m/fillosophy",
+      "tools": [
+        "TypeScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "tweeter",
+      "idea": "",
+      "github_url": "https://github.com/jask1m/tweeter",
+      "tools": [
+        "Svelte"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "aoc26",
+      "idea": "aoc26",
+      "github_url": "https://github.com/jask1m/aoc26",
+      "tools": [
+        "Python"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    }
+  ],
+  "github_source": {
+    "username": "jask1m",
+    "fields": [
+      "skills",
+      "past_projects (+5)"
+    ],
+    "fetched_at": "2026-12-15 21:12 UTC"
+  }
+}

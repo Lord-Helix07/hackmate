@@ -1,0 +1,694 @@
+[
+  {
+    "id": "p01",
+    "name": "MedMinder",
+    "idea": "A voice reminder app for seniors who take many medicines.",
+    "github_url": "https://example.com/fake-repos/medminder",
+    "tools": [
+      "FastAPI",
+      "Figma",
+      "Python",
+      "UX research",
+      "pitching",
+      "user interviews"
+    ],
+    "result": "1st place",
+    "prompt_answered": "Help people manage their health day to day",
+    "collaborators": [
+      "u01",
+      "u02",
+      "u07"
+    ],
+    "hackathon_id": "h01"
+  },
+  {
+    "id": "p02",
+    "name": "SnapSplit",
+    "idea": "Split a group bill from a photo of the receipt.",
+    "github_url": "https://example.com/fake-repos/snapsplit",
+    "tools": [
+      "Figma",
+      "React",
+      "TypeScript",
+      "brand design",
+      "pitching",
+      "sales"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Build anything that solves a real problem",
+    "collaborators": [
+      "u04",
+      "u11",
+      "u18"
+    ],
+    "hackathon_id": "h01"
+  },
+  {
+    "id": "p03",
+    "name": "StudyBuddy",
+    "idea": "Matches students by class to form study groups.",
+    "github_url": "https://example.com/fake-repos/studybuddy",
+    "tools": [
+      "CSS",
+      "Canva",
+      "Figma basics",
+      "HTML"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Make learning easier for students",
+    "collaborators": [
+      "u08",
+      "u13"
+    ],
+    "hackathon_id": "h01"
+  },
+  {
+    "id": "p04",
+    "name": "AllergyAlert",
+    "idea": "Scans menus and flags dishes with your allergens.",
+    "github_url": "https://example.com/fake-repos/allergyalert",
+    "tools": [
+      "Node.js",
+      "React",
+      "UX research",
+      "prototyping"
+    ],
+    "result": "3rd place",
+    "prompt_answered": "Help people manage their health day to day",
+    "collaborators": [
+      "u05",
+      "u15"
+    ],
+    "hackathon_id": "h01"
+  },
+  {
+    "id": "p05",
+    "name": "InboxZero Agent",
+    "idea": "An agent that triages email and drafts replies.",
+    "github_url": "https://example.com/fake-repos/inboxzero-agent",
+    "tools": [
+      "Figma",
+      "Next.js",
+      "Python",
+      "RAG",
+      "TypeScript",
+      "brand design"
+    ],
+    "result": "1st place",
+    "prompt_answered": "Build an AI agent that completes a real task for the user",
+    "collaborators": [
+      "u06",
+      "u26",
+      "u11"
+    ],
+    "hackathon_id": "h02"
+  },
+  {
+    "id": "p06",
+    "name": "StoryLoom",
+    "idea": "Turns kids' drawings into illustrated stories.",
+    "github_url": "https://example.com/fake-repos/storyloom",
+    "tools": [
+      "PyTorch",
+      "Python",
+      "React",
+      "TypeScript"
+    ],
+    "result": "2nd place",
+    "prompt_answered": "Use generative AI to help people create",
+    "collaborators": [
+      "u03",
+      "u04"
+    ],
+    "hackathon_id": "h02"
+  },
+  {
+    "id": "p07",
+    "name": "TripPlanner AI",
+    "idea": "An agent that books a full weekend trip under budget.",
+    "github_url": "https://example.com/fake-repos/tripplanner-ai",
+    "tools": [
+      "CSS",
+      "HTML",
+      "OpenAI API",
+      "Python",
+      "copywriting",
+      "demo videos"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Build an AI agent that completes a real task for the user",
+    "collaborators": [
+      "u24",
+      "u25",
+      "u08"
+    ],
+    "hackathon_id": "h02"
+  },
+  {
+    "id": "p08",
+    "name": "BeatBot",
+    "idea": "Generates backing tracks from a hummed melody.",
+    "github_url": "https://example.com/fake-repos/beatbot",
+    "tools": [
+      "Kotlin",
+      "PyTorch",
+      "Python",
+      "Swift"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Use generative AI to help people create",
+    "collaborators": [
+      "u09",
+      "u20"
+    ],
+    "hackathon_id": "h02"
+  },
+  {
+    "id": "p09",
+    "name": "GridWatch",
+    "idea": "Predicts neighborhood power outages from weather data.",
+    "github_url": "https://example.com/fake-repos/gridwatch",
+    "tools": [
+      "PyTorch",
+      "Python",
+      "SQL",
+      "pandas"
+    ],
+    "result": "1st place",
+    "prompt_answered": "Use open climate data to make a useful prediction",
+    "collaborators": [
+      "u03",
+      "u14",
+      "u23"
+    ],
+    "hackathon_id": "h03"
+  },
+  {
+    "id": "p10",
+    "name": "SolarScout",
+    "idea": "Estimates rooftop solar savings from a street address.",
+    "github_url": "https://example.com/fake-repos/solarscout",
+    "tools": [
+      "Arduino",
+      "C++",
+      "Figma",
+      "UX research"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Help households use cleaner or cheaper energy",
+    "collaborators": [
+      "u10",
+      "u02"
+    ],
+    "hackathon_id": "h03"
+  },
+  {
+    "id": "p11",
+    "name": "FridgeRescue",
+    "idea": "Suggests recipes for food that is about to expire.",
+    "github_url": "https://example.com/fake-repos/fridgerescue",
+    "tools": [
+      "Canva",
+      "Figma basics",
+      "Flask",
+      "Node.js",
+      "Python",
+      "React"
+    ],
+    "result": "Finalist",
+    "prompt_answered": "Reduce food waste",
+    "collaborators": [
+      "u05",
+      "u22",
+      "u13"
+    ],
+    "hackathon_id": "h03"
+  },
+  {
+    "id": "p12",
+    "name": "ShelterMap",
+    "idea": "A live map of open shelter beds.",
+    "github_url": "https://example.com/fake-repos/sheltermap",
+    "tools": [
+      "Flask",
+      "Node.js",
+      "React",
+      "UX research",
+      "Vue",
+      "prototyping"
+    ],
+    "result": "1st place",
+    "prompt_answered": "Help a community in need",
+    "collaborators": [
+      "u05",
+      "u15",
+      "u19"
+    ],
+    "hackathon_id": "h04"
+  },
+  {
+    "id": "p13",
+    "name": "HabitHero",
+    "idea": "A pixel-art habit tracker.",
+    "github_url": "https://example.com/fake-repos/habithero",
+    "tools": [
+      "CSS",
+      "Flask",
+      "HTML",
+      "Python",
+      "copywriting",
+      "demo videos"
+    ],
+    "result": "2nd place",
+    "prompt_answered": "First-timers: ship a fun, complete app",
+    "collaborators": [
+      "u08",
+      "u22",
+      "u25"
+    ],
+    "hackathon_id": "h04"
+  },
+  {
+    "id": "p14",
+    "name": "LostAndFound",
+    "idea": "A campus lost-and-found board with photo search.",
+    "github_url": "https://example.com/fake-repos/lostandfound",
+    "tools": [
+      "OpenAI API",
+      "Python",
+      "SQL",
+      "pandas"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Build anything that solves a real problem",
+    "collaborators": [
+      "u14",
+      "u24"
+    ],
+    "hackathon_id": "h04"
+  },
+  {
+    "id": "p15",
+    "name": "PetMatch",
+    "idea": "Swipe to find adoptable pets nearby.",
+    "github_url": "https://example.com/fake-repos/petmatch",
+    "tools": [
+      "Canva",
+      "Figma basics",
+      "Flask",
+      "Vue"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "First-timers: ship a fun, complete app",
+    "collaborators": [
+      "u13",
+      "u19"
+    ],
+    "hackathon_id": "h04"
+  },
+  {
+    "id": "p16",
+    "name": "TipJar",
+    "idea": "Instant tips for street musicians by QR code.",
+    "github_url": "https://example.com/fake-repos/tipjar",
+    "tools": [
+      "Figma",
+      "Go",
+      "PostgreSQL",
+      "brand design",
+      "pitching",
+      "sales"
+    ],
+    "result": "1st place",
+    "prompt_answered": "Make sending money faster or fairer",
+    "collaborators": [
+      "u12",
+      "u11",
+      "u18"
+    ],
+    "hackathon_id": "h05"
+  },
+  {
+    "id": "p17",
+    "name": "BudgetBuddy",
+    "idea": "A chat coach that explains where your money went.",
+    "github_url": "https://example.com/fake-repos/budgetbuddy",
+    "tools": [
+      "Python",
+      "React",
+      "SQL",
+      "TypeScript"
+    ],
+    "result": "2nd place",
+    "prompt_answered": "Help people understand and grow their money",
+    "collaborators": [
+      "u23",
+      "u04"
+    ],
+    "hackathon_id": "h05"
+  },
+  {
+    "id": "p18",
+    "name": "RentReady",
+    "idea": "Helps renters build a credit history.",
+    "github_url": "https://example.com/fake-repos/rentready",
+    "tools": [
+      "Next.js",
+      "TypeScript",
+      "pitching",
+      "user interviews"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Help people understand and grow their money",
+    "collaborators": [
+      "u26",
+      "u07"
+    ],
+    "hackathon_id": "h05"
+  },
+  {
+    "id": "p19",
+    "name": "PlantPulse",
+    "idea": "A soil sensor that texts you when to water.",
+    "github_url": "https://example.com/fake-repos/plantpulse",
+    "tools": [
+      "AWS",
+      "Arduino",
+      "C++",
+      "Figma",
+      "Terraform",
+      "UX research"
+    ],
+    "result": "1st place",
+    "prompt_answered": "Connect a physical device to something useful",
+    "collaborators": [
+      "u10",
+      "u16",
+      "u02"
+    ],
+    "hackathon_id": "h06"
+  },
+  {
+    "id": "p20",
+    "name": "SortBot",
+    "idea": "A small arm that sorts recycling by camera.",
+    "github_url": "https://example.com/fake-repos/sortbot",
+    "tools": [
+      "Kotlin",
+      "PyTorch",
+      "Python",
+      "Swift"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Build a robot that automates a chore",
+    "collaborators": [
+      "u20",
+      "u09"
+    ],
+    "hackathon_id": "h06"
+  },
+  {
+    "id": "p21",
+    "name": "DoorDash-less",
+    "idea": "A smart mailbox that detects package theft.",
+    "github_url": "https://example.com/fake-repos/doordash-less",
+    "tools": [
+      "Flask",
+      "Python",
+      "Vue"
+    ],
+    "result": "Finalist",
+    "prompt_answered": "Connect a physical device to something useful",
+    "collaborators": [
+      "u22",
+      "u19"
+    ],
+    "hackathon_id": "h06"
+  },
+  {
+    "id": "p22",
+    "name": "BusBuddy",
+    "idea": "Predicts late buses from rider reports.",
+    "github_url": "https://example.com/fake-repos/busbuddy",
+    "tools": [
+      "Node.js",
+      "React",
+      "SQL",
+      "copywriting",
+      "demo videos",
+      "pandas"
+    ],
+    "result": "2nd place",
+    "prompt_answered": "Improve public transit for riders",
+    "collaborators": [
+      "u14",
+      "u05",
+      "u25"
+    ],
+    "hackathon_id": "h07"
+  },
+  {
+    "id": "p23",
+    "name": "FairRent",
+    "idea": "Compares rent to neighborhood averages.",
+    "github_url": "https://example.com/fake-repos/fairrent",
+    "tools": [
+      "FastAPI",
+      "Python",
+      "UX research",
+      "prototyping"
+    ],
+    "result": "1st place",
+    "prompt_answered": "Make renting or finding housing fairer",
+    "collaborators": [
+      "u15",
+      "u01"
+    ],
+    "hackathon_id": "h07"
+  },
+  {
+    "id": "p24",
+    "name": "Pothole Patrol",
+    "idea": "Maps potholes from dashcam clips.",
+    "github_url": "https://example.com/fake-repos/pothole-patrol",
+    "tools": [
+      "CSS",
+      "Canva",
+      "Figma basics",
+      "Flask",
+      "HTML",
+      "Python"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Turn city open data into a public tool",
+    "collaborators": [
+      "u22",
+      "u08",
+      "u13"
+    ],
+    "hackathon_id": "h07"
+  },
+  {
+    "id": "p25",
+    "name": "LeakLens",
+    "idea": "Scans repos for leaked secrets before you push.",
+    "github_url": "https://example.com/fake-repos/leaklens",
+    "tools": [
+      "AWS",
+      "Python",
+      "React",
+      "Terraform",
+      "TypeScript",
+      "threat modeling"
+    ],
+    "result": "1st place",
+    "prompt_answered": "Help developers ship safer code",
+    "collaborators": [
+      "u21",
+      "u16",
+      "u04"
+    ],
+    "hackathon_id": "h08"
+  },
+  {
+    "id": "p26",
+    "name": "StandupBot",
+    "idea": "Writes the daily standup from your commits.",
+    "github_url": "https://example.com/fake-repos/standupbot",
+    "tools": [
+      "Go",
+      "PostgreSQL",
+      "Python",
+      "RAG"
+    ],
+    "result": "3rd place",
+    "prompt_answered": "Save developers time every day",
+    "collaborators": [
+      "u12",
+      "u06"
+    ],
+    "hackathon_id": "h08"
+  },
+  {
+    "id": "p27",
+    "name": "FocusFence",
+    "idea": "Blocks distracting tabs during deep work.",
+    "github_url": "https://example.com/fake-repos/focusfence",
+    "tools": [
+      "Next.js",
+      "OpenAI API",
+      "Python",
+      "TypeScript"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Save developers time every day",
+    "collaborators": [
+      "u26",
+      "u24"
+    ],
+    "hackathon_id": "h08"
+  },
+  {
+    "id": "p28",
+    "name": "ClinicQueue",
+    "idea": "Texts patients a live wait time so they can wait at home.",
+    "github_url": "https://example.com/fake-repos/clinicqueue",
+    "tools": [
+      "FastAPI",
+      "Figma",
+      "PyTorch",
+      "Python",
+      "UX research"
+    ],
+    "result": "1st place",
+    "prompt_answered": "Improve the patient experience at clinics",
+    "collaborators": [
+      "u01",
+      "u02",
+      "u09"
+    ],
+    "hackathon_id": "h09"
+  },
+  {
+    "id": "p29",
+    "name": "MoodPal",
+    "idea": "A journaling buddy that spots stress patterns.",
+    "github_url": "https://example.com/fake-repos/moodpal",
+    "tools": [
+      "Kotlin",
+      "Swift",
+      "UX research",
+      "prototyping"
+    ],
+    "result": "2nd place",
+    "prompt_answered": "Support everyday mental wellbeing",
+    "collaborators": [
+      "u20",
+      "u15"
+    ],
+    "hackathon_id": "h09"
+  },
+  {
+    "id": "p30",
+    "name": "CalmCommute",
+    "idea": "Short breathing exercises timed to your bus ride.",
+    "github_url": "https://example.com/fake-repos/calmcommute",
+    "tools": [
+      "Flask",
+      "Vue",
+      "copywriting",
+      "demo videos",
+      "pitching",
+      "user interviews"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Support everyday mental wellbeing",
+    "collaborators": [
+      "u25",
+      "u19",
+      "u07"
+    ],
+    "hackathon_id": "h09"
+  },
+  {
+    "id": "p31",
+    "name": "RecallRoom",
+    "idea": "A team assistant that remembers every past decision.",
+    "github_url": "https://example.com/fake-repos/recallroom",
+    "tools": [
+      "Next.js",
+      "Python",
+      "RAG",
+      "SQL",
+      "TypeScript",
+      "pandas"
+    ],
+    "result": "1st place",
+    "prompt_answered": "Build an agent with long-term memory",
+    "collaborators": [
+      "u06",
+      "u26",
+      "u14"
+    ],
+    "hackathon_id": "h10"
+  },
+  {
+    "id": "p32",
+    "name": "DebateClub",
+    "idea": "Two agents argue both sides so you can decide.",
+    "github_url": "https://example.com/fake-repos/debateclub",
+    "tools": [
+      "Figma",
+      "OpenAI API",
+      "PyTorch",
+      "Python",
+      "brand design"
+    ],
+    "result": "3rd place",
+    "prompt_answered": "Make several agents work together",
+    "collaborators": [
+      "u03",
+      "u24",
+      "u11"
+    ],
+    "hackathon_id": "h10"
+  },
+  {
+    "id": "p33",
+    "name": "API Sherpa",
+    "idea": "An agent that reads API docs and writes the client code.",
+    "github_url": "https://example.com/fake-repos/api-sherpa",
+    "tools": [
+      "Go",
+      "PostgreSQL",
+      "Python",
+      "threat modeling"
+    ],
+    "result": "Finalist",
+    "prompt_answered": "Give an agent tools that take real actions",
+    "collaborators": [
+      "u21",
+      "u12"
+    ],
+    "hackathon_id": "h10"
+  },
+  {
+    "id": "p34",
+    "name": "TestTwin",
+    "idea": "An agent that writes tests from bug reports.",
+    "github_url": "https://example.com/fake-repos/testtwin",
+    "tools": [
+      "Python",
+      "SQL",
+      "pitching",
+      "sales"
+    ],
+    "result": "Did not place",
+    "prompt_answered": "Give an agent tools that take real actions",
+    "collaborators": [
+      "u18",
+      "u23"
+    ],
+    "hackathon_id": "h10"
+  }
+]

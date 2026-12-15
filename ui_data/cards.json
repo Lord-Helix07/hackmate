@@ -338,22 +338,6 @@
       "attended": [
         "Campus Hacks 3"
       ]
-    },
-    {
-      "name": "rob",
-      "skills": [
-        "backend",
-        "machine learning"
-      ],
-      "interests": [
-        "muxi"
-      ],
-      "goal": "ship",
-      "experience": "Student, first hackathon",
-      "status_today": "on a team, missing a backend teammate",
-      "team_today": "Rob",
-      "projects": [],
-      "attended": []
     }
   ],
   "hackathons": [

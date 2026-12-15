@@ -1,0 +1,107 @@
+{
+  "id": "r11",
+  "name": "Kanha Korgaonkar",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/kanhakorgaonkar",
+    "github": "https://github.com/KanhaKorgaonkar"
+  },
+  "profile": "i like to code",
+  "goals": [],
+  "skills": [
+    "TypeScript",
+    "Python",
+    "JavaScript",
+    "Lua",
+    "HTML",
+    "Jupyter Notebook"
+  ],
+  "interests": [
+    "ibo"
+  ],
+  "experience": "",
+  "past_projects": [
+    {
+      "name": "mow",
+      "idea": "experience the zen of endless lawn mowing in a hyperrealistic environment. open-source vibe-coded lawn moving simulator. inspired by fly.pieter.com.",
+      "github_url": "https://github.com/KanhaKorgaonkar/mow",
+      "tools": [
+        "TypeScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "clothing-detection-cnn",
+      "idea": "replicating a convolutional neural network that identifies and categorizes clothes from the MNIST database",
+      "github_url": "https://github.com/KanhaKorgaonkar/clothing-detection-cnn",
+      "tools": [
+        "Jupyter Notebook"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "lahacks-rblx",
+      "idea": "",
+      "github_url": "https://github.com/KanhaKorgaonkar/lahacks-rblx",
+      "tools": [
+        "Lua"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "rajsite",
+      "idea": "",
+      "github_url": "https://github.com/KanhaKorgaonkar/rajsite",
+      "tools": [],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "mcp-fitbit-poke",
+      "idea": "Fitbit MCP with remote hosting for Poke AI - derivative of TheDigitalNinja/mcp-fitbit",
+      "github_url": "https://github.com/KanhaKorgaonkar/mcp-fitbit-poke",
+      "tools": [
+        "TypeScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    }
+  ],
+  "github_source": {
+    "username": "KanhaKorgaonkar",
+    "fields": [
+      "profile",
+      "skills",
+      "interests",
+      "past_projects (+5)"
+    ],
+    "fetched_at": "2026-12-15 21:12 UTC"
+  }
+}
