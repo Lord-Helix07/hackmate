@@ -1,0 +1,5 @@
+.venv/
+.env
+.cognee_system/
+__pycache__/
+*.pyc
