@@ -1,4 +1,4 @@
-// "Create your badge": five short steps. The server checks every step
+// "Create your card": five short steps. The server checks every step
 // (see new_profile.py), so the rules live in one place.
 
 const STEP_NAMES = ["name", "skills", "about", "today", "projects"];
@@ -21,12 +21,7 @@ function makeChoice(type, name, value) {
 async function openCreate(typedName) {
   if (!$("skill-choices").childElementCount) {
     const options = await getData("/api/form-options");
-    $("skill-choices").append(...options.skills.map((skill) => {
-      const choice = makeChoice("checkbox", "skill", skill);
-      choice.lastElementChild.className = "sticker";
-      choice.lastElementChild.dataset.skill = skill;
-      return choice;
-    }));
+    $("skill-choices").append(...options.skills.map((skill) => makeChoice("checkbox", "skill", skill)));
     $("experience-choices").append(...options.experience.map((who) => makeChoice("radio", "experience", who)));
     $("hackathons").append(...options.hackathons.map((name) => new Option(name, name)));
     for (const id of ["new-needs", "project-role"]) {
@@ -34,7 +29,7 @@ async function openCreate(typedName) {
     }
   }
   if (!$("new-name").value) $("new-name").value = typedName.trim();
-  await flipTo("create");
+  await showFace("create");
   showStep(0);
 }
 
@@ -74,7 +69,7 @@ function showStep(number) {
 
   $("step-text").textContent = `Step ${number + 1} of ${STEP_NAMES.length}`;
   $("dots").replaceChildren(...STEP_NAMES.map((_, i) => make("i", i <= number ? "done" : "")));
-  $("step-next").textContent = last ? "Make my badge" : "Next";
+  $("step-next").textContent = last ? "Make my card" : "Next";
   showMessage($("create-error"), "");
   $("gate").scrollTop = 0;
   form.querySelector(".step:not([hidden]) :is(input, button)")?.focus();
@@ -126,11 +121,11 @@ form.addEventListener("submit", (event) => {
 });
 
 $("step-back").addEventListener("click", async () => {
-  if (checking || flipping) return;
+  if (checking || changing) return;
   if (stepNumber > 0) {
     showStep(stepNumber - 1);
   } else {
-    await flipTo("login");
+    await showFace("login");
     $("login-name").focus();
   }
 });
@@ -163,7 +158,7 @@ async function addProject() {
   const everything = [...projects.map((project) => project.answers), answers];
   const { not_here: notHere } = await getData("/api/profiles/check/projects", { ...readAnswers(), projects: everything });
 
-  // Remember which of this project's teammates don't have a badge, to warn about typos.
+  // Remember which of this project's teammates don't have a card, to warn about typos.
   const mates = answers.teammates.split(",").map((mate) => mate.trim().replace(/\s+/g, " ").toLowerCase());
   projects.push({ answers, notHere: notHere.filter((mate) => mates.includes(mate.toLowerCase())) });
   closeProject();
@@ -179,10 +174,10 @@ function showProjectList() {
     const mates = project.answers.teammates.trim();
     words.append(make("b", "", project.answers.name), make("p", "", mates ? `With ${mates}` : "On your own"));
     if (project.notHere.length) {
-      words.append(make("p", "", `${joinNames(project.notHere)} ${project.notHere.length > 1 ? "don’t" : "doesn’t"} have a badge yet. If that’s a typo, remove this and add it again.`));
+      words.append(make("p", "", `${joinNames(project.notHere)} ${project.notHere.length > 1 ? "don’t" : "doesn’t"} have a card yet. If that’s a typo, remove this and add it again.`));
     }
 
-    const remove = make("button", "small-button plain", "Remove");
+    const remove = make("button", "quiet small", "Remove");
     remove.type = "button";
     remove.setAttribute("aria-label", `Remove ${project.answers.name}`);
     remove.addEventListener("click", () => {

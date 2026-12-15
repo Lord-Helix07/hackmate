@@ -1,13 +1,7 @@
-// Shared by every script: small helpers and the parts every badge is made of.
+// Shared by every script: small helpers and the parts every card is made of.
 //
 // Safety rule for all our JavaScript: names and other text always go on the page
 // with textContent, never innerHTML. That way, text can never run as code.
-
-// Each skill has its own sticker color in style.css. Anything else gets a plain one.
-const KNOWN_SKILLS = [
-  "frontend", "backend", "design", "data",
-  "machine learning", "mobile", "cloud", "hardware",
-];
 
 // ---------- Small helpers ----------
 
@@ -57,56 +51,26 @@ function showMessage(element, text, isError = false) {
 
 // Names are measured to fit, so the font has to be ready first.
 function fontReady() {
-  return document.fonts.load("800 80px Anybody").catch(() => {});
+  return document.fonts.load('500 48px "Atkinson Hyperlegible Next"').catch(() => {});
 }
 
-// ---------- Badge parts ----------
+// ---------- Card parts ----------
 
-function makeStickers(skills) {
-  const list = make("ul", "stickers");
-  for (const skill of skills) {
-    const sticker = make("li", "sticker", skill);
-    if (KNOWN_SKILLS.includes(skill)) sticker.dataset.skill = skill;
-    list.append(sticker);
-  }
+function makeTags(skills) {
+  const list = make("ul", "tags");
+  for (const skill of skills) list.append(make("li", "tag", skill));
   return list;
 }
 
-function makeRibbon(text, kind) {
-  const element = make("p", "ribbon", text);
-  element.dataset.kind = kind;
-  return element;
-}
-
-function makeName(tag, text) {
-  const name = make(tag, "name");
-  name.append(make("span", "", text));
-  return name;
-}
-
-// Stretch or squeeze each name until it fills its badge.
-// The Anybody font can go from 50% to 150% of its normal width.
+// Make long names smaller so they fit on one line. If a name would get smaller
+// than half size, it stops there and wraps onto a second line instead (see .name in style.css).
 function fitNames(root = document) {
   for (const name of root.querySelectorAll(".name")) {
-    const room = name.clientWidth;
-    if (!room) continue;
-    const text = name.firstElementChild;
     name.style.fontSize = "";
-
-    let narrow = 50;
-    let wide = 150;
-    for (let i = 0; i < 8; i++) {
-      const middle = (narrow + wide) / 2;
-      name.style.fontStretch = `${middle}%`;
-      if (text.offsetWidth > room) wide = middle;
-      else narrow = middle;
-    }
-    name.style.fontStretch = `${narrow}%`;
-
-    // A very long name can still be too wide, so make the letters smaller.
-    if (text.offsetWidth > room) {
-      const size = parseFloat(getComputedStyle(name).fontSize);
-      name.style.fontSize = `${size * room / text.offsetWidth}px`;
-    }
+    name.style.whiteSpace = "nowrap";
+    const size = parseFloat(getComputedStyle(name).fontSize);
+    const shrink = Math.min(1, name.clientWidth / name.scrollWidth);
+    name.style.whiteSpace = "";
+    if (shrink < 1) name.style.fontSize = `${size * Math.max(0.5, shrink * 0.99)}px`;
   }
 }

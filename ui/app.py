@@ -8,7 +8,7 @@ Then open http://127.0.0.1:8000
 
 The other Python files:
     profiles.py          works out everything about a person from cards.json
-    new_profile.py       checks the "Create your badge" form and saves it
+    new_profile.py       checks the "Create your card" form and saves it
     find_match.py        finds teammates (a placeholder until Cognee is connected)
     remember_profile.py  saves new people to Cognee (a placeholder too)
 """
@@ -83,7 +83,7 @@ def log_in(response: Response, form: dict = Body()):
         raise HTTPException(400, "Type your name first.")
     name = new_profile.find_name(profiles.load_cards(), typed)
     if name is None:
-        raise HTTPException(404, "We can't find a badge with that name. Check the spelling, or create your badge.")
+        raise HTTPException(404, "We can't find a card with that name. Check the spelling, or create your card.")
     start_login(response, name)
     return {"name": name}
 
@@ -95,7 +95,7 @@ def log_out(request: Request, response: Response):
     return {"logged_in": False}
 
 
-# ---------- Create your badge ----------
+# ---------- Create your card ----------
 
 @app.get("/api/form-options")
 def form_options():

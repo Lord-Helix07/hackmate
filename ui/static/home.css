@@ -1,248 +1,142 @@
-/* The home page. Badges, stickers and ribbons come from style.css. */
+/* Your page, after you log in. Panels, tags and buttons come from style.css. */
 
 .home {
+  position: relative;
   display: grid;
-  grid-template-columns: 350px minmax(0, 1fr);
-  gap: 48px;
-  padding: 28px clamp(20px, 4vw, 64px) 80px;
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  max-width: 1240px;
+  margin: auto;
+  padding: 48px 32px;
 }
 
-.main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; align-content: start; }
+/* Never let anything inside a column push it wider. */
+.home > * { min-width: 0; }
 
-.main > section > h2 {
-  font: 800 40px/1.1 "Anybody", "Arial Black", sans-serif;
-  letter-spacing: -0.01em;
-}
+.home h2 { margin-bottom: 16px; font-size: 26px; }
+.home section + section { margin-top: 38px; }
+.home .note { margin: -8px 0 16px; }
 
-.main > section > h2 + p { margin-top: 8px; }
+/* ---------- Left column: your card ---------- */
 
-.none { color: var(--ink-soft); }
-
-/* ---------- Left column ---------- */
-
-.side { position: sticky; top: 16px; align-self: start; display: grid; gap: 18px; }
-.side .badge { height: auto; }
-.side .name { font-size: 88px; }
-.side section { margin-top: 14px; }
-.side section h2 { font-size: 19px; font-weight: 600; line-height: 1.3; color: var(--ink-soft); }
-.side section p { font-size: 23px; line-height: 1.3; }
-.side .big-button { font-size: 32px; font-stretch: 78%; white-space: nowrap; }
-.side .big-button:focus-visible { outline-color: #fff; }
-/* Your card gets focus for screen readers when it appears, so it needs no ring. */
-.side .badge:focus, .side .badge:focus .paper { outline: none; box-shadow: none; }
-
-.log-out {
-  justify-self: center;
-  padding: 2px 10px 4px;
-  border: 0;
-  background: none;
-  color: #fff;
-  font: inherit;
-  font-size: 20px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-
-/* ---------- The record ---------- */
-
-.paper-sheet { padding: 28px 32px 30px; border-radius: 18px; background: var(--paper); color: var(--ink); }
-
-.counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-
-.count h2 { font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--ink-soft); }
-.count b { display: block; font: 800 60px/1 "Anybody", "Arial Black", sans-serif; color: var(--ink); }
-.count ul { margin-top: 10px; font-size: 20px; font-weight: 600; line-height: 1.35; }
-.count li + li { margin-top: 4px; }
-
-.skill-groups {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 24px;
-  padding-top: 22px;
-  border-top: 2px solid var(--pale);
-}
-
-.skill-group h2 { font-size: 24px; font-weight: 800; }
-.skill-group small { font-size: 19px; font-weight: 500; color: var(--ink-soft); }
-.skill-group .stickers { margin-top: 10px; }
-
-/* Listed skills are empty outlines: a sticker they haven't earned yet. */
-.listed .sticker[class] {
-  border: 3px dashed #6a7392;
-  background: none;
-  box-shadow: none;
-  color: var(--ink);
-}
+.me { position: sticky; top: 24px; padding: 30px; }
+.me:focus { outline: none; }
+.me h1 { font-size: 48px; }
+.me .experience { color: var(--soft); }
+.me dt { margin-top: 16px; color: var(--soft); font-size: 16px; }
+.me dd { overflow-wrap: anywhere; }
+.me button { width: 100%; margin-top: 12px; }
+#my-details + button { margin-top: 24px; }
 
 /* ---------- Best matches ---------- */
 
-.placeholder-note {
-  width: fit-content;
-  margin-top: 12px;
-  padding: 6px 14px 8px;
-  border: 2px dashed currentColor;
-  border-radius: 8px;
-  font-size: 19px;
-}
+.matches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 
-.matches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
-#matches .message { margin-top: 20px; }
-
-button.badge { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
-.matches .paper { padding-inline: 20px; }
-.matches .name { font-size: 76px; }
-.matches .ribbon { margin-inline: 20px; font-size: 25px; }
-.connects { margin-top: 6px; font-size: 21px; line-height: 1.3; }
-
-/* ---------- Strings and mini badges ---------- */
-
-.sideways { overflow-x: auto; }
-
-.network { position: relative; min-width: 640px; padding: 20px 0 12px; }
-.network-row { display: flex; justify-content: space-evenly; gap: 16px; }
-.network-row + .network-row { margin-top: 124px; }
-
-.mini { width: 150px; filter: drop-shadow(0 2px 2px rgb(4 8 26 / .55)); }
-
-.mini .paper {
-  --slot-width: 46px;
-  --slot-height: 11px;
-  --slot-top: 10px;
-  padding: 30px 14px 12px;
-  border-radius: 12px;
-}
-
-.mini .name { font-size: 42px; }
-.mini.me .paper { background: var(--orange); }
-
-.strings {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
+.match {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  fill: none;
+  padding: 24px;
+  color: inherit;
+  font-weight: 400;
+  text-align: left;
 }
 
-.strap-edge { stroke: var(--orange-dark); stroke-width: 13; }
-.strap { stroke: var(--orange); stroke-width: 9; }
-.strap-stitch { stroke: var(--orange-dark); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.match:hover { border-color: var(--line-strong); }
+.matches li:first-child .match { border-color: var(--accent); }
+.match .name { font-size: 27px; font-weight: 500; line-height: 1.3; }
+.match .connects { color: var(--soft); }
+.match .score { margin-top: auto; padding-top: 16px; color: var(--accent); font-size: 20px; }
 
-.tag {
-  position: absolute;
-  z-index: 3;
-  translate: -50% -50%;
-  padding: 2px 10px 4px;
-  border-radius: 5px;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.25;
-  white-space: nowrap;
-}
+/* ---------- The record ---------- */
 
-/* Read aloud by screen readers, but not shown. */
-.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.record { padding: 26px 28px; }
+.counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.home .record h2 { margin: 0; color: var(--soft); font-size: 16px; font-weight: 400; }
+.count b { display: block; color: var(--ink); font-size: 38px; font-weight: 500; line-height: 1.2; }
+.count ul { margin-top: 8px; line-height: 1.4; overflow-wrap: anywhere; }
+.count li + li { margin-top: 4px; }
+.none { color: var(--soft); }
+
+.skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.home .skill-group h2 { color: var(--ink); font-size: 20px; font-weight: 500; }
+.skill-group small { color: var(--soft); font-size: 16px; font-weight: 400; }
+.proven .tag { border-color: var(--accent); background: rgba(168, 200, 255, .14); }
+.listed .tag { border: 1px dashed var(--line-strong); }
+
+/* ---------- Strings between people (drawn by strings.js) ---------- */
+
+.network { padding: 22px; overflow-x: auto; }
+.network svg { display: block; width: 100%; min-width: 620px; }
+
+.person { fill: var(--ink); }
+.string { stroke: #8494b3; stroke-opacity: .45; }
+.string.lit { stroke: var(--accent); stroke-opacity: .85; }
+/* A dark edge keeps project names readable on top of lines. */
+.project-name { fill: var(--soft); stroke: #0d1320; stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
 
 /* ---------- Past projects ---------- */
 
-.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 20px; }
-.project h3 { font: 800 34px/1.15 "Anybody", "Arial Black", sans-serif; }
-.project > p { margin-top: 4px; line-height: 1.3; }
-.project dl { margin-top: 10px; font-size: 21px; line-height: 1.3; }
-.project dt { margin-top: 10px; font-size: 19px; color: var(--ink-soft); }
-.project dd { font-weight: 600; }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.project { padding: 24px; overflow-wrap: anywhere; }
+.project h3 { font-size: 24px; }
+.project dt { margin-top: 12px; color: var(--soft); font-size: 16px; }
 
 /* ---------- Windows ---------- */
 
 .window {
-  width: min(1120px, 100% - 40px);
+  width: min(960px, 100% - 40px);
   max-width: none;
   max-height: calc(100% - 40px);
   margin: auto;
-  border: 0;
-  border-radius: 28px;
-  background: none;
+  padding: 36px 40px;
+  background: rgba(16, 23, 38, .9);
+  color: var(--ink);
   overflow-y: auto;
 }
 
-.window::backdrop { background: rgb(7 12 32 / .9); }
-.window > .paper { padding: 60px 48px 32px; border-radius: 28px; --slot-width: 114px; --slot-height: 27px; }
-.window[open] { animation: pick-up .22s ease-out; }
+.window::backdrop { background: rgba(9, 13, 22, .6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.window[open] { animation: clear .35s ease-out; }
+@keyframes clear { from { filter: blur(18px); opacity: 0; } }
 
-@keyframes pick-up {
-  from { transform: translateY(60px) scale(.85); }
-}
+.window .close { position: absolute; top: 28px; right: 32px; }
 
-.close {
-  position: absolute;
-  top: 18px;
-  right: 24px;
-  padding: 8px 18px 10px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--ink);
-  color: #fff;
-  font: inherit;
-  font-size: 20px;
-  font-weight: 700;
-  cursor: pointer;
-}
+.match-top { padding-right: 190px; }
+.match-top .name { font-size: 48px; }
+.match-top .score { color: var(--accent); font-size: 22px; }
+.connection { margin-top: 22px; overflow-x: auto; }
+.connection svg { display: block; width: 100%; min-width: 520px; }
+.no-path { margin-top: 22px; color: var(--soft); }
 
-.close:hover { background: #263b85; }
-
-.match-top { display: flex; align-items: center; gap: 48px; }
-.match-top .name { flex: 1; min-width: 0; font-size: 108px; }
-.match-top .ribbon { margin: 0; padding-inline: 32px; font-size: 30px; }
-#match-content > .stickers { margin-top: 8px; }
-.no-path { margin-top: 20px; font-size: 24px; }
-
-/* Straps arch above the row, so leave room at the top. */
-.chain {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 4px;
-  padding: 60px 4px 8px;
-}
-
-.chain .mini { flex: 0 1 190px; min-width: 124px; }
-.chain .mini .paper { background: var(--pale); }
-.chain .mini.me .paper { background: var(--orange); }
-.chain .tag { background: var(--ink); color: #fff; font-size: 18px; }
-
-.match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 20px; }
-.match-columns h3 { font-size: 24px; font-weight: 800; }
-.reasons ul { display: grid; gap: 8px; margin-top: 4px; padding-left: 24px; list-style: disc; line-height: 1.3; }
-
+.match-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; margin-top: 22px; }
+.reasons h3 { font-size: 22px; }
+.reasons ul { display: grid; gap: 6px; margin: 8px 0 16px; padding-left: 20px; list-style: disc; }
+.reasons li::marker { color: var(--accent); }
 .message-area { display: grid; align-content: start; gap: 12px; }
-.message-area label { font-size: 20px; font-weight: 600; }
+.copy-status { min-height: 1.5em; color: var(--soft); }
 
-#ask { max-width: 760px; }
-.ask { display: grid; gap: 14px; }
-.ask h2 { font: 800 48px/1.1 "Anybody", "Arial Black", sans-serif; }
-.ask.paper input[type] { font-size: 28px; }
+#ask { width: min(560px, 100% - 40px); }
+#ask h2 { padding-right: 110px; font-size: 32px; }
+#ask form { display: grid; gap: 16px; }
+#ask-hint { color: var(--soft); }
 
 /* ---------- Smaller screens ---------- */
 
-@media (max-width: 1100px) {
-  .home { grid-template-columns: minmax(0, 1fr); }
-  .side { position: static; max-width: 460px; }
+@media (max-width: 900px) {
+  .home, .matches, .projects, .match-columns { grid-template-columns: minmax(0, 1fr); }
+  .home { padding: 24px 16px; }
+  .me { position: static; }
+  .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 720px) {
-  .counts { grid-template-columns: 1fr 1fr; }
-  .skill-groups, .matches, .projects, .match-columns { grid-template-columns: minmax(0, 1fr); }
-  .window > .paper { padding: 116px 24px 28px; }
-  .close { top: 60px; left: 24px; right: auto; }
-  .match-top { flex-direction: column; align-items: stretch; gap: 8px; }
-  .match-top .name { flex: none; font-size: 84px; }
+@media (max-width: 600px) {
+  .skill-groups { grid-template-columns: minmax(0, 1fr); }
+  .window { padding: 24px 20px; }
+  .window .close { position: static; margin-bottom: 14px; }
+  .match-top, #ask h2 { padding-right: 0; }
+  #ask form .close { order: 9; margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

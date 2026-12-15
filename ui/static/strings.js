@@ -1,79 +1,72 @@
-// Draws the lanyard strings between badges.
+// Draws people joined by strings. Each string is a group of thin lines.
 
 const SVG = "http://www.w3.org/2000/svg";
 
-// A little badge with just a name, for the network and for match connections.
-function makeMiniBadge(name) {
-  const badge = make("div", "mini");
-  const paper = make("div", "paper");
-  paper.append(makeName("p", name));
-  badge.append(paper);
-  return badge;
+function makeSvg(tag, details, text) {
+  const element = document.createElementNS(SVG, tag);
+  for (const [name, value] of Object.entries(details)) element.setAttribute(name, value);
+  if (text) element.textContent = text;
+  return element;
 }
 
-// Where a badge sits inside the box the strings are drawn in.
-function placeOf(badge, box) {
-  let x = 0;
-  let y = 0;
-  for (let el = badge; el && el !== box; el = el.offsetParent) {
-    x += el.offsetLeft;
-    y += el.offsetTop;
+// Add some words to the picture. Long words get smaller until they fit.
+function addWords(svg, text, details, size, widest) {
+  const words = makeSvg("text", { ...details, "font-size": size }, text);
+  svg.append(words);
+  const width = words.getComputedTextLength();
+  if (width > widest) words.setAttribute("font-size", (size * widest) / width);
+  return Math.min(width, widest);
+}
+
+// places:  { Sam: { x: 10, y: 115, anchor: "start" } }
+// strings: [{ from: "Sam", to: "Maya", project: "Lantern" }]
+// bright:  the strings to light up, like the ones that lead to the best match
+// inRow:   true when everyone is side by side, so project names go mid-string
+// The svg must be on the page already, so the words can be measured.
+function drawStrings(svg, places, strings, bright, widestName, widestProject, inRow = false) {
+  svg.replaceChildren();
+  const lines = makeSvg("g", { fill: "none" });
+  svg.append(lines);
+
+  // Names first, because the lines start and stop beside them.
+  const sides = {};
+  for (const [name, { x, y, anchor }] of Object.entries(places)) {
+    const width = addWords(svg, name, { x, y: y + 8, "text-anchor": anchor, class: "person" }, 23, widestName);
+    const left = anchor === "start" ? x : anchor === "end" ? x - width : x - width / 2;
+    sides[name] = { left: left - 12, right: left + width + 12, y };
   }
-  return { middle: x + badge.offsetWidth / 2, slot: y + 15, bottom: y + badge.offsetHeight };
-}
 
-function drawStrap(svg, curve) {
-  // Three lines on top of each other make one woven strap.
-  for (const part of ["strap-edge", "strap", "strap-stitch"]) {
-    const line = document.createElementNS(SVG, "path");
-    line.setAttribute("d", curve);
-    line.setAttribute("class", part);
-    svg.append(line);
-  }
-}
+  const taken = {}; // so two project names never land on the same spot
+  for (const { from, to, project } of strings) {
+    const start = sides[from];
+    const end = sides[to];
+    const lit = bright.some((b) => b.from === from && b.to === to);
+    const bend = Math.min(90, (end.left - start.right) / 2);
 
-// When several straps share a badge, set them side by side.
-function spread(string, sharing) {
-  return (sharing.indexOf(string) - (sharing.length - 1) / 2) * 16;
-}
-
-// strings: [{ from: badge, to: badge, project: "Lantern" }]
-// shape "hang": each badge hangs below the one it's tied to (the network).
-// shape "arch": straps go up and over between badges in a row (a match).
-function drawStrings(box, strings, shape) {
-  box.querySelectorAll(".strings, .tag").forEach((old) => old.remove());
-
-  const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("class", "strings");
-  svg.setAttribute("aria-hidden", "true");
-  box.append(svg);
-
-  for (const string of strings) {
-    const start = placeOf(string.from, box);
-    const end = placeOf(string.to, box);
-    const tag = make("span", "tag", string.project);
-    tag.setAttribute("aria-hidden", "true");
-
-    if (shape === "hang") {
-      const x1 = start.middle + spread(string, strings.filter((s) => s.from === string.from));
-      const x2 = end.middle + spread(string, strings.filter((s) => s.to === string.to));
-      const y1 = start.bottom;
-      const y2 = end.slot;
-      const half = (y1 + y2) / 2;
-      drawStrap(svg, `M${x1} ${y1} C${x1} ${half} ${x2} ${half} ${x2} ${y2}`);
-      // Near the lower badge, where the straps have moved apart.
-      // (These two numbers are the point 80% of the way along the curve.)
-      tag.style.left = `${x1 + (x2 - x1) * 0.896}px`;
-      tag.style.top = `${y1 + (y2 - y1) * 0.752}px`;
-    } else {
-      const x1 = start.middle + 11;
-      const x2 = end.middle - 11;
-      const top = start.slot - 72;
-      drawStrap(svg, `M${x1} ${start.slot} C${x1} ${top} ${x2} ${top} ${x2} ${end.slot}`);
-      tag.style.left = `${(x1 + x2) / 2}px`;
-      tag.style.top = `${start.slot - 54}px`;
+    for (let i = -3; i <= 3; i++) {
+      const spread = i * 5;
+      lines.append(makeSvg("path", {
+        d: `M${start.right} ${start.y} C${start.right + bend} ${start.y + spread} ${end.left - bend} ${end.y + spread} ${end.left} ${end.y}`,
+        class: lit ? "string lit" : "string",
+      }));
     }
 
-    box.append(tag);
+    // The project name sits next to the person it leads to, on the side the
+    // string isn't coming from.
+    let side = start.y < end.y ? 1 : -1;
+    if (taken[to + side]) side = -side;
+    taken[to + side] = (taken[to + side] || 0) + 1;
+    const level = start.y === end.y ? 6 : 0; // level strings bulge up, so leave more room
+    addWords(svg, project, {
+      x: inRow ? (start.right + end.left) / 2 : end.left - 4,
+      y: end.y + (side > 0 ? 8 + 19 * taken[to + side] : 5 - level - 19 * taken[to + side]),
+      "text-anchor": inRow ? "middle" : "end",
+      class: "project-name",
+    }, 18, widestProject);
   }
+}
+
+// The same thing in words, for people who can't see the picture.
+function describeStrings(strings) {
+  return strings.map((s) => `${s.from} worked with ${s.to} on ${s.project}.`).join(" ");
 }

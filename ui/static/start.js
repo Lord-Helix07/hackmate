@@ -1,8 +1,7 @@
 // The start of the app: lock screen, login, and the move to your page.
-// The big badge flips over to change what's on it. Its three faces are
-// "lock" (the clock), "login", and "create" (the form, in create.js).
+// The gate shows one of three faces: "lock" (the clock), "login", and
+// "create" (the form, in create.js).
 
-const gateBadge = $("gate-badge");
 const calm = matchMedia("(prefers-reduced-motion: reduce)"); // asks for less movement
 
 // ---------- The live clock ----------
@@ -19,42 +18,63 @@ function showClock() {
   $("clock").classList.toggle("tick", now.getSeconds() % 2 === 1);
   if (time === shownTime) return;
   shownTime = time;
-
-  const text = make("span");
-  text.append(part("hour"), make("i", "", ":"), part("minute"));
-  $("clock").replaceChildren(text);
+  $("clock").replaceChildren(part("hour"), make("i", "", ":"), part("minute"));
   $("date").textContent = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
-  fitNames($("face-lock"));
 }
 
 setInterval(showClock, 250);
 
-// ---------- Flipping the badge ----------
+// ---------- The name types itself out ----------
 
-let flipping = false;
+function typeName() {
+  const word = "HackMate";
+  const finish = () => $("hint").classList.remove("wait");
+  if (calm.matches) {
+    $("typed").textContent = word;
+    $("caret").classList.add("off");
+    finish();
+    return;
+  }
 
-async function flipTo(face) {
-  flipping = true;
-  const turn = async (from, to, timing) => {
+  let letters = 0;
+  const next = () => {
+    letters += 1;
+    $("typed").textContent = word.slice(0, letters);
+    if (letters < word.length) {
+      setTimeout(next, letters === 4 ? 420 : 170); // a short pause after "Hack"
+    } else {
+      finish();
+      setTimeout(() => $("caret").classList.add("off"), 2200);
+    }
+  };
+  setTimeout(next, 700);
+}
+
+// ---------- Changing between lock, login and create ----------
+
+let changing = false;
+
+async function showFace(face) {
+  changing = true;
+  const fade = async (element, from, to, time) => {
     if (calm.matches) return;
-    const angle = (degrees) => ({ transform: `perspective(1800px) rotateY(${degrees}deg)` });
-    await gateBadge.animate([angle(from), angle(to)], timing).finished;
+    const look = (clear) => ({ opacity: clear, filter: `blur(${clear ? 0 : 12}px)` });
+    await element.animate([look(from), look(to)], { duration: time, easing: "ease-out" }).finished;
   };
 
-  await turn(0, 90, { duration: 180, easing: "ease-in" });
-  gateBadge.dataset.face = face;
+  await fade($(`face-${$("gate").dataset.face}`), 1, 0, 160);
+  $("gate").dataset.face = face;
   for (const name of ["lock", "login", "create"]) $(`face-${name}`).hidden = name !== face;
-  $("gate-ribbon").hidden = face !== "lock";
   $("gate").scrollTop = 0;
-  await turn(-90, 0, { duration: 260, easing: "ease-out" });
-  flipping = false;
+  fade($(`face-${face}`), 0, 1, 380);
+  changing = false;
 }
 
 // ---------- Lock screen ----------
 
 async function unlock() {
-  if (flipping || gateBadge.dataset.face !== "lock" || $("gate").hidden) return;
-  await flipTo("login");
+  if (changing || $("gate").dataset.face !== "lock" || $("gate").hidden) return;
+  await showFace("login");
   $("login-name").focus();
 }
 
@@ -64,7 +84,7 @@ document.addEventListener("keydown", (event) => {
   // Leave shortcuts like Ctrl+R and F11 (full screen) alone.
   const shortcut = event.ctrlKey || event.altKey || event.metaKey || /^F\d+$/.test(event.key);
   const onlyHelper = ["Shift", "CapsLock", "Control", "Alt", "AltGraph", "Meta"].includes(event.key);
-  if (shortcut || onlyHelper || $("gate").hidden || gateBadge.dataset.face !== "lock") return;
+  if (shortcut || onlyHelper || $("gate").hidden || $("gate").dataset.face !== "lock") return;
   event.preventDefault(); // so the key isn't typed into the login box
   unlock();
 });
@@ -73,7 +93,7 @@ document.addEventListener("keydown", (event) => {
 
 let busy = false;
 
-$("login-form").addEventListener("submit", async (event) => {
+$("face-login").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (busy) return;
   busy = true;
@@ -89,7 +109,7 @@ $("login-form").addEventListener("submit", async (event) => {
 });
 
 $("start-create").addEventListener("click", async () => {
-  if (flipping) return;
+  if (changing) return;
   try {
     await openCreate($("login-name").value); // in create.js
   } catch (error) {
@@ -104,36 +124,21 @@ $("log-out").addEventListener("click", async () => {
 
 // ---------- From the login to your page ----------
 
-// Your card comes into focus in the middle, then slides into place
-// while your matches come into focus beside it.
+// The blur clears from your card first, then from your matches and the rest.
 async function enter() {
   await showHome(); // in home.js
 
   if (!calm.matches) {
-    const side = $("side").getBoundingClientRect();
-    const toMiddle = innerWidth / 2 - (side.left + side.width / 2);
-    const ease = { easing: "cubic-bezier(.3, 0, .2, 1)", fill: "backwards" };
-    const middle = `translateX(${toMiddle}px)`;
-
-    $("side").animate([
-      { transform: `${middle} scale(.94)`, filter: "blur(26px)", opacity: 0 },
-      { transform: `${middle} scale(1)`, filter: "blur(0)", opacity: 1, offset: 0.5 },
-      { transform: `${middle} scale(1)`, filter: "blur(0)", opacity: 1, offset: 0.68 },
-      { transform: "none", filter: "blur(0)", opacity: 1 },
-    ], { duration: 2000, delay: 200, ...ease });
-    $("main").animate([
-      { filter: "blur(22px)", opacity: 0 },
-      { filter: "blur(0)", opacity: 1 },
-    ], { duration: 800, delay: 1800, ...ease });
-
-    $("hang").animate([{ transform: "none" }, { transform: "translateY(-120vh)" }],
-      { duration: 500, easing: "ease-in", fill: "forwards" });
-    await $("gate").animate([{ opacity: 1 }, { opacity: 0 }],
-      { duration: 700, delay: 200, fill: "forwards" }).finished;
+    const clear = [{ filter: "blur(18px)", opacity: 0 }, { filter: "blur(0)", opacity: 1 }];
+    const slow = { duration: 1100, easing: "ease-out", fill: "backwards" };
+    $("my-card").animate(clear, { ...slow, delay: 200 });
+    $("main").animate(clear, { ...slow, delay: 1000 });
+    await $("gate").animate([{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(18px)" }],
+      { duration: 400, fill: "forwards" }).finished;
   }
 
   $("gate").hidden = true;
-  $("my-badge").focus({ preventScroll: true });
+  $("my-card").focus({ preventScroll: true });
 }
 
 // ---------- Start ----------
@@ -151,9 +156,8 @@ async function start() {
     }
   }
   $("gate").hidden = false;
-  shownTime = ""; // measure the clock again, now that it's visible
   showClock();
+  typeName();
 }
 
-window.addEventListener("resize", () => fitNames($("face-lock")));
 start();

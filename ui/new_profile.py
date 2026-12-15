@@ -1,4 +1,4 @@
-"""Checks the "Create your badge" form and saves new people to cards.json.
+"""Checks the "Create your card" form and saves new people to cards.json.
 
 Everything typed in the form is treated as unsafe. Each piece is checked here,
 on the server, because checks in the browser can be skipped.
@@ -84,7 +84,7 @@ def check_name(cards, form):
     taken = find_name(cards, name)
     if taken:
         raise ProfileError(
-            f"There's already a badge for {taken}. If that's you, go back and log in. "
+            f"There's already a card for {taken}. If that's you, go back and log in. "
             "If not, add a last name or initial.", "name"
         )
     return {"name": name}
@@ -261,4 +261,4 @@ def write_cards(cards):
         new_file.write_text(text, encoding="utf-8", newline="\n")
         os.replace(new_file, profiles.CARDS_FILE)
     except OSError:
-        raise profiles.CardsError("We couldn't save your badge. Check that cards.json isn't open in another program.")
+        raise profiles.CardsError("We couldn't save your card. Check that cards.json isn't open in another program.")
