@@ -1,0 +1,53 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9XZVZGZ8V3CHMGB7540B8XN",
+  "strategy": "manual-commit",
+  "branch": "robert-ui",
+  "checkpoints_count": 2,
+  "files_touched": [
+    ".gitignore",
+    "ui/app.py",
+    "ui/find_match.py",
+    "ui/memory_store.py",
+    "ui/profiles.py",
+    "ui/remember_profile.py",
+    "ui/static/common.js",
+    "ui/static/details.js",
+    "ui/static/home.css",
+    "ui/static/home.js",
+    "ui/static/index.html",
+    "ui/static/start.css",
+    "ui/static/strings.js",
+    "ui/static/style.css"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 38,
+    "cache_creation_tokens": 188516,
+    "cache_read_tokens": 4399844,
+    "output_tokens": 87859,
+    "api_call_count": 19
+  },
+  "redaction": {
+    "replacements": 25,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 25,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
