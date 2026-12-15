@@ -1,0 +1,92 @@
+name: Snyk security score
+
+on:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  score:
+    name: App security score
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout pushed commit
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Checkout app-security-score
+        uses: actions/checkout@v4
+        with:
+          repository: javiergarza-snyk/app-security-score
+          ref: main
+          path: scorer
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Score this commit
+        working-directory: scorer
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: node cli.mjs "${GITHUB_WORKSPACE}/repo"
+
+      - name: Publish score
+        working-directory: scorer
+        run: |
+          python3 - << 'PY'
+          import json, os, pathlib, sys
+
+          reports = sorted(pathlib.Path("reports").glob("*.json"))
+          summary = pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"])
+          if not reports:
+              summary.write_text("No security score report was written.\n")
+              sys.exit(1)
+
+          data = json.loads(reports[-1].read_text())
+          if data.get("error") or data.get("score") is None:
+              message = data.get("error") or "scan did not produce a score"
+              summary.write_text(f"## Security score\n\nScan failed: {message}\n")
+              sys.exit(1)
+
+          sast = data.get("sast", {}).get("counts", {})
+          sca = data.get("sca", {}).get("counts", {})
+          lines = [
+              "## Security score",
+              "",
+              f"**{data['score']}/10**",
+              "",
+              (
+                  "- First-party code: "
+                  f"critical {sast.get('critical', 0)}, high {sast.get('high', 0)}, "
+                  f"medium {sast.get('medium', 0)}, low {sast.get('low', 0)}"
+              ),
+              (
+                  "- Dependencies: "
+                  f"critical {sca.get('critical', 0)}, high {sca.get('high', 0)}, "
+                  f"medium {sca.get('medium', 0)}, low {sca.get('low', 0)}"
+              ),
+          ]
+          notes = []
+          coverage = data.get("coverage") or {}
+          if not coverage.get("sca", True):
+              notes.append(f"Dependency scan did not run ({data.get('sca', {}).get('error')})")
+          if not coverage.get("sast", True):
+              notes.append(f"Code scan did not run ({data.get('sast', {}).get('error')})")
+          for warning in data.get("installWarnings") or []:
+              notes.append(f"install warning: {warning}")
+          if notes:
+              lines += ["", "Notes:"] + [f"- {note}" for note in notes]
+          summary.write_text("\n".join(lines) + "\n")
+          print(f"Score: {data['score']}/10")
+          PY
+
+      - name: Upload score report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-score
+          path: scorer/reports/*.json
+          if-no-files-found: ignore
