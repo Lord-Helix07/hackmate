@@ -1,0 +1,57 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9XR2ZGB7C36B87W64P4BP04",
+  "strategy": "manual-commit",
+  "branch": "robert-ui",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "design/hackmate_look.html",
+    "ui/app.py",
+    "ui/find_match.py",
+    "ui/new_profile.py",
+    "ui/profiles.py",
+    "ui/remember_profile.py",
+    "ui/static/app.js",
+    "ui/static/common.js",
+    "ui/static/create.js",
+    "ui/static/home.css",
+    "ui/static/home.html",
+    "ui/static/home.js",
+    "ui/static/icon.svg",
+    "ui/static/index.html",
+    "ui/static/lines.js",
+    "ui/static/start.css",
+    "ui/static/start.js",
+    "ui/static/style.css"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 28,
+    "cache_creation_tokens": 93099,
+    "cache_read_tokens": 3428144,
+    "output_tokens": 52614,
+    "api_call_count": 14
+  },
+  "redaction": {
+    "replacements": 17,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 17,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

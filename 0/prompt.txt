@@ -1,0 +1,41 @@
+<pasted_content id="00c0">
+Redesign the start of the app. Keep the profile home page, matches, and network, but change these:
+
+Remove the page that shows everyone's badges. Users should only see their own card, their matches, and their network.
+Remove the green theme completely, including green ribbons and stickers. Use a deep ink-navy background, white badges, and one bright orange accent. Keep text large and easy to read.
+Start on a lock screen: a softly blurred background, a large live clock, and the HackMate name. Clicking or pressing any key reveals the login panel. Make it original, don't copy Windows.
+The login panel has two options. "Log in": type your name to open an existing profile, like Sam. "Create your badge": a short step-by-step form with name, skills, interests, goal, experience, status today, current team, and past projects (project name, hackathon, your role, teammates, result).
+After logging in, the blur clears smoothly to show their card first, then their matches.
+
+This is a demo login, so don't ask for or store passwords, and say "Demo login" on the panel. Check all the input, block duplicate names, and show clear errors.
+
+Save new profiles to cards.json so they survive a restart. Also send every new profile through one function, remember_profile(profile), in its own file, marked as a placeholder, so my teammates can save it to Cognee.
+
+Test it by logging in as Sam, creating a new person who worked with Maya, then restarting the server and logging in as that person again. Let me check before you commit.
+</pasted_content id="00c0">
+
+---
+
+we have an issue: 
+
+<pasted_content id="00c0">
+INFO:     127.0.0.1:64708 - "GET /people/alex HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64708 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64708 - "GET /people/alex HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64708 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64708 - "GET /people/alex HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64708 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+</pasted_content id="00c0">
+
+---
+
+<pasted_content id="00c0">
+Delete the test profile "BootyCheeks" from ui_data/cards.json. Then commit what we have now and push to robert-ui. Never push to main.
+Restyle the whole app to match design/hackmate_look.html. Open that file and copy its colors, spacing, type, frosted panels, the typing effect on the HackMate name, and the blur that clears after login. Use ui/static/lines.js for the moving background on every screen. Draw the network with grouped thin lines like the preview does.
+Remove the orange, the hanging badges, and the wide heavy font.
+Keep everything working the same: login, creating a card, find_match, remember_profile, and how data is saved. This is a visual change only. Use the app's real data, not the sample text in the preview.
+Fix this bug: long names make the left card spill over the matches. Keep the card in its column and shrink or wrap the name.
+Test by logging in as Sam and as Leo, and by creating someone with a 20-letter name, at laptop size. Delete that test person afterward.
+
+Let me look at it before you commit the restyle. Explain simply what you changed.
+</pasted_content id="00c0">
