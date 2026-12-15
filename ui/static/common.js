@@ -62,15 +62,17 @@ function makeTags(skills) {
   return list;
 }
 
-// Make long names smaller so they fit on one line. If a name would get smaller
-// than half size, it stops there and wraps onto a second line instead (see .name in style.css).
+// Make long names smaller so they fit on one line. They stop at --smallest (set in
+// the CSS next to .name) and wrap onto a second line instead.
 function fitNames(root = document) {
   for (const name of root.querySelectorAll(".name")) {
     name.style.fontSize = "";
     name.style.whiteSpace = "nowrap";
-    const size = parseFloat(getComputedStyle(name).fontSize);
+    const style = getComputedStyle(name);
+    const size = parseFloat(style.fontSize);
+    const smallest = parseFloat(style.getPropertyValue("--smallest")) || size / 2;
     const shrink = Math.min(1, name.clientWidth / name.scrollWidth);
     name.style.whiteSpace = "";
-    if (shrink < 1) name.style.fontSize = `${size * Math.max(0.5, shrink * 0.99)}px`;
+    if (shrink < 1) name.style.fontSize = `${Math.max(smallest, size * shrink * 0.98)}px`;
   }
 }

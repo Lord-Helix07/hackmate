@@ -20,10 +20,9 @@ function addWords(svg, text, details, size, widest) {
 
 // places:  { Sam: { x: 10, y: 115, anchor: "start" } }
 // strings: [{ from: "Sam", to: "Maya", project: "Lantern" }]
-// bright:  the strings to light up, like the ones that lead to the best match
-// inRow:   true when everyone is side by side, so project names go mid-string
+// bright:  the strings to light up, like the ones that lead to the selected match
 // The svg must be on the page already, so the words can be measured.
-function drawStrings(svg, places, strings, bright, widestName, widestProject, inRow = false) {
+function drawStrings(svg, places, strings, bright, widestName, widestProject) {
   svg.replaceChildren();
   const lines = makeSvg("g", { fill: "none" });
   svg.append(lines);
@@ -58,9 +57,9 @@ function drawStrings(svg, places, strings, bright, widestName, widestProject, in
     taken[to + side] = (taken[to + side] || 0) + 1;
     const level = start.y === end.y ? 6 : 0; // level strings bulge up, so leave more room
     addWords(svg, project, {
-      x: inRow ? (start.right + end.left) / 2 : end.left - 4,
+      x: end.left - 4,
       y: end.y + (side > 0 ? 8 + 19 * taken[to + side] : 5 - level - 19 * taken[to + side]),
-      "text-anchor": inRow ? "middle" : "end",
+      "text-anchor": "end",
       class: "project-name",
     }, 18, widestProject);
   }

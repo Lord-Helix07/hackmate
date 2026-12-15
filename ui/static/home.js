@@ -2,22 +2,26 @@
 
 let me; // this person's data, once it has loaded
 
-// ---------- Left column: your card ----------
+// ---------- The top: you ----------
 
-function showMyCard() {
+function showMe() {
   const { badge, interests, goal } = me;
-  const facts = make("dl");
-  const addFact = (label, value) => facts.append(make("dt", "", label), make("dd", "", value || "None added yet"));
-  addFact("Interests", joinNames(interests));
-  addFact("Goal", goal);
-  addFact("Today", badge.ribbon.text);
+  const orNone = (list) => (list.length ? makeTags(list) : make("p", "none", "None added yet"));
 
-  $("my-details").append(
-    make("h1", "name", badge.name),
-    make("p", "experience", badge.experience),
-    makeTags(badge.skills),
-    facts,
-  );
+  $("event").textContent = me.event;
+  $("my-name").textContent = badge.name;
+  $("my-experience").textContent = badge.experience;
+  $("my-goal").textContent = goal || "None added yet";
+  $("my-goal").classList.toggle("long", goal.length > 60);
+  $("my-skills").replaceChildren(orNone(badge.skills));
+  $("my-interests").replaceChildren(orNone(interests));
+  $("my-status").textContent = badge.ribbon.text;
+
+  // One dot for everything on their record.
+  const record = [badge.skills, me.hackathons, me.projects, me.prizes, me.network.teammates];
+  const dots = record.reduce((total, list) => total + list.length, 0);
+  drawFingerprint($("fingerprint"), badge.name, dots,
+    `${badge.name}’s fingerprint. It has ${dots} ${dots === 1 ? "dot" : "dots"}, one for each skill, hackathon, project, prize and past teammate.`);
 }
 
 // ---------- The record ----------
@@ -25,7 +29,7 @@ function showMyCard() {
 // One column: a big count, what it counts, and the actual things.
 function makeCount(items, one, many) {
   const column = make("div", "count");
-  const title = make("h2");
+  const title = make("h3");
   title.append(make("b", "", items.length), ` ${items.length === 1 ? one : many}`);
 
   const list = make("ul");
@@ -38,7 +42,7 @@ function makeCount(items, one, many) {
 
 function makeSkillGroup(title, meaning, skills, className) {
   const group = make("div", `skill-group ${className}`);
-  const heading = make("h2", "", title);
+  const heading = make("h3", "", title);
   heading.append(" ", make("small", "", meaning));
   group.append(heading, skills.length ? makeTags(skills) : make("p", "none", "None"));
   return group;
@@ -63,31 +67,42 @@ function showRecord() {
 
 // ---------- Best matches ----------
 
-function scoreText(match) {
-  if (match.is_new) return "New here";
-  return match.score === null ? "No score yet" : `${match.score}% match`;
-}
-
-// Everyone on the string between you and them.
+// "via Maya", or why there's nobody to name.
 function whoConnects(match) {
   const between = match.path.slice(0, -1).map((string) => string.to);
-  return between.length ? `Through ${joinNames(between)}` : "No shared teammates yet";
+  if (between.length) return `via ${joinNames(between)}`;
+  if (match.is_new) return "new here";
+  return match.path.length ? `built ${match.path[0].project} with you` : "no shared teammates yet";
 }
 
-function makeMatchCard(match) {
-  const button = make("button", "glass match");
-  button.type = "button";
-  button.addEventListener("click", () => openMatch(match));
-  button.append(
-    make("span", "name", match.badge.name),
-    make("span", "connects", whoConnects(match)),
-    makeTags(match.badge.skills),
-    make("span", "score", scoreText(match)),
-  );
+function makeArrow() {
+  const arrow = makeSvg("svg", { class: "arrow", viewBox: "0 0 26 16", "aria-hidden": "true" });
+  arrow.append(makeSvg("path", { d: "M1 8h23M17 1l7 7-7 7" }));
+  return arrow;
+}
+
+function makeMatchRow(match) {
+  const row = make("button", "match");
+  row.type = "button";
+  row.setAttribute("aria-pressed", "false");
+  row.addEventListener("click", () => selectMatch(match, row));
+
+  const about = make("span");
+  about.append(make("span", "skills", match.badge.skills.join(" / ")), make("span", "via", whoConnects(match)));
+  // New people have no score, so the space stays empty instead of looking low.
+  const score = match.score === null ? make("span") : make("span", "score", `${match.score}%`);
+  row.append(make("span", "name", match.badge.name), about, score, makeArrow());
 
   const item = make("li");
-  item.append(button);
+  item.append(row);
   return item;
+}
+
+// Show how you're connected to the match that was picked.
+function selectMatch(match, row) {
+  for (const other of document.querySelectorAll(".match")) other.setAttribute("aria-pressed", String(other === row));
+  showConnection(match);
+  drawNetwork(match.path); // light up the same path in the network
 }
 
 let latestSearch = 0;
@@ -97,6 +112,7 @@ async function showMatches(request) {
   showMessage($("matches-for"), request && `For “${request}”`);
   $("placeholder-note").hidden = true;
   $("matches-list").replaceChildren();
+  $("connection").hidden = true;
   showMessage($("matches-message"), "Looking for teammates…");
 
   let matches = [];
@@ -112,9 +128,48 @@ async function showMatches(request) {
   else showMessage($("matches-message"), matches.length ? "" : "No matches right now. Try asking for a different skill.");
 
   $("placeholder-note").hidden = !matches.some((match) => match.placeholder);
-  $("matches-list").replaceChildren(...matches.map(makeMatchCard));
+  $("matches-list").replaceChildren(...matches.map(makeMatchRow));
   fitNames($("matches-list"));
-  drawNetwork(matches[0]?.path || []); // light up the way to the best match
+  $("connection").hidden = !matches.length;
+  if (matches.length) selectMatch(matches[0], document.querySelector(".match")); // start with the best one
+}
+
+// ---------- Connection ----------
+
+// You, then each project and person on the way to them.
+function makeChain(path) {
+  const chain = make("ol", "chain");
+  const addStep = (text, className) => {
+    const step = make("li");
+    step.append(make("span", className, text));
+    chain.append(step);
+  };
+  addStep(path[0].from, "you");
+  for (const string of path) {
+    addStep(string.project, "project-step");
+    addStep(string.to, "");
+  }
+  return chain;
+}
+
+function showConnection(match) {
+  const name = match.badge.name;
+  const path = match.path.length
+    ? makeChain(match.path)
+    : make("p", "no-path", `No connection yet. You and ${name} haven’t worked with any of the same people.`);
+
+  const reasons = make("div", "reasons");
+  const list = make("ul");
+  for (const reason of match.reasons) list.append(make("li", "", reason));
+  reasons.append(make("h3", "", `Why ${name}`), list);
+
+  const message = make("button", "quiet", `Message ${name}`);
+  message.type = "button";
+  message.addEventListener("click", () => openMessage(match));
+
+  const why = make("div", "why");
+  why.append(reasons, message);
+  $("connection-content").replaceChildren(path, why);
 }
 
 // ---------- Your network ----------
@@ -159,7 +214,7 @@ function drawNetwork(bright) {
 // ---------- Past projects ----------
 
 function makeProject(project) {
-  const item = make("li", "glass project");
+  const item = make("li", "project");
   item.append(make("h3", "", project.name), make("p", "", project.idea));
 
   const facts = make("dl");
@@ -184,105 +239,38 @@ function showProjects() {
   $("projects").append(list);
 }
 
-// ---------- Window: one match, up close ----------
+// ---------- Window: a message to copy ----------
 
-// The string from you to them, through everyone who connects you.
-function makeConnection(match) {
-  const picture = makeSvg("svg", { role: "img", viewBox: "0 0 880 84", "aria-label": describeStrings(match.path) });
-  const box = make("div", "connection");
-  box.append(picture);
+let writingTo = "";
 
-  const names = [match.path[0].from, ...match.path.map((string) => string.to)];
-  const gap = 864 / (names.length - 1);
-  const places = {};
-  names.forEach((name, i) => {
-    const anchor = i === 0 ? "start" : i === names.length - 1 ? "end" : "middle";
-    places[name] = { x: 8 + gap * i, y: 52, anchor };
-  });
-  const widestName = Math.min(200, gap * 0.55);
-  return { box, draw: () => drawStrings(picture, places, match.path, match.path, widestName, gap * 0.9, true) };
+function openMessage(match) {
+  writingTo = match.badge.name;
+  $("write-title").textContent = `Message ${writingTo}`;
+  $("draft").value = match.message;
+  notCopied();
+  $("write").showModal();
+  $("draft").focus();
 }
 
-// A Message button that turns into a draft you can edit and copy.
-function makeMessageArea(match) {
-  const area = make("div", "message-area");
-  const open = make("button", "main-button", `Message ${match.badge.name}`);
-  open.type = "button";
-
-  open.addEventListener("click", () => {
-    const label = make("label", "", "Your message. Change anything you like.");
-    const text = make("textarea");
-    text.id = label.htmlFor = "draft";
-    text.value = match.message;
-    text.rows = 5;
-
-    const copy = make("button", "main-button", "Copy message");
-    copy.type = "button";
-    const status = make("p", "copy-status");
-    status.setAttribute("role", "status");
-
-    // After an edit, the copied version is out of date.
-    text.addEventListener("input", () => {
-      copy.textContent = "Copy message";
-      status.textContent = "";
-    });
-
-    copy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(text.value);
-        copy.textContent = "Copied";
-        status.textContent = `Now paste it wherever you chat with ${match.badge.name}.`;
-      } catch {
-        text.select();
-        status.textContent = "Your browser blocked copying. The message is selected, so press Ctrl+C.";
-      }
-    });
-
-    area.replaceChildren(label, text, copy, status);
-    text.focus();
-  });
-
-  area.append(open);
-  return area;
+// After an edit, the copied version is out of date.
+function notCopied() {
+  $("copy").textContent = "Copy message";
+  $("copy-status").textContent = "";
 }
 
-function openMatch(match) {
-  const name = make("h2", "name", match.badge.name);
-  name.id = "match-name";
-  const top = make("div", "match-top");
-  top.append(name, make("p", "score", scoreText(match)), makeTags(match.badge.skills));
+$("draft").addEventListener("input", notCopied);
 
-  const content = [top];
-  let drawConnection = () => {};
-  if (match.path.length) {
-    const connection = makeConnection(match);
-    drawConnection = connection.draw;
-    content.push(connection.box);
-  } else {
-    content.push(make("p", "no-path", "No string between you yet. You haven’t shared a teammate."));
+$("write-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    await navigator.clipboard.writeText($("draft").value);
+    $("copy").textContent = "Copied";
+    $("copy-status").textContent = `Now paste it wherever you chat with ${writingTo}.`;
+  } catch {
+    $("draft").select();
+    $("copy-status").textContent = "Your browser blocked copying. The message is selected, so press Ctrl+C.";
   }
-
-  const reasons = make("div", "reasons");
-  const list = make("ul");
-  for (const reason of match.reasons) list.append(make("li", "", reason));
-  reasons.append(make("h3", "", `Why ${match.badge.name}`), list);
-
-  if (match.placeholder) {
-    reasons.append(make("p", "note", "Placeholder match until Cognee is connected."));
-  }
-
-  const columns = make("div", "match-columns");
-  columns.append(reasons, makeMessageArea(match));
-  content.push(columns);
-
-  $("match-content").replaceChildren(...content);
-  $("match").showModal();
-  $("match").scrollTop = 0;
-
-  // These measure words, so the window has to be open first.
-  fitNames($("match"));
-  drawConnection();
-}
+});
 
 // ---------- Window: "Who do you need?" ----------
 
@@ -324,9 +312,8 @@ async function showHome() {
   $("home").hidden = false;
   document.body.classList.add("in"); // dims the moving lines
 
-  showMyCard();
+  showMe();
   showRecord();
-  $("matches-title").textContent = `Best matches at ${me.event}`;
   $("ask-text").value = me.request;
   showNetwork();
   showProjects();

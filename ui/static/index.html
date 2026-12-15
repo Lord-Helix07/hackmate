@@ -12,6 +12,7 @@
   <script src="/static/lines.js" defer></script>
   <script src="/static/common.js" defer></script>
   <script src="/static/strings.js" defer></script>
+  <script src="/static/fingerprint.js" defer></script>
   <script src="/static/home.js" defer></script>
   <script src="/static/create.js" defer></script>
   <script src="/static/start.js" defer></script>
@@ -151,30 +152,76 @@
   <!-- ==================== YOUR PAGE ==================== -->
   <!-- home.js fills in the empty elements below. -->
   <main id="home" class="home" hidden>
-    <aside id="my-card" class="glass me" tabindex="-1">
-      <div id="my-details"></div>
-      <button id="find" class="main-button" type="button">Find a teammate</button>
-      <button id="log-out" class="quiet" type="button">Log out</button>
-    </aside>
+    <div id="my-card" tabindex="-1">
+      <header class="top-bar">
+        <p class="brand">HackMate</p>
+        <div class="top-right">
+          <span id="event"></span>
+          <button id="log-out" type="button">Log out</button>
+        </div>
+      </header>
+
+      <div class="hero">
+        <div class="who">
+          <div>
+            <h1 id="my-name" class="name"></h1>
+            <p id="my-experience" class="experience"></p>
+          </div>
+          <svg id="fingerprint" role="img"></svg>
+        </div>
+
+        <div class="about">
+          <div>
+            <h3>Goal</h3>
+            <p id="my-goal" class="goal"></p>
+          </div>
+          <div>
+            <h3>Skills</h3>
+            <div id="my-skills"></div>
+          </div>
+          <div>
+            <h3>Interests</h3>
+            <div id="my-interests"></div>
+          </div>
+        </div>
+
+        <div class="today">
+          <h3>Today</h3>
+          <p id="my-status"></p>
+          <button id="find" class="accent-button" type="button">Find a teammate <svg class="arrow" viewBox="0 0 26 16" aria-hidden="true"><path d="M1 8h23M17 1l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
 
     <div id="main">
-      <section id="matches" aria-labelledby="matches-title">
-        <h2 id="matches-title">Best matches</h2>
-        <p id="matches-for" class="note" hidden></p>
-        <p id="placeholder-note" class="note" hidden>Placeholder: these scores are made up until Cognee is connected.</p>
-        <p id="matches-message" class="message" role="status" hidden></p>
-        <ul id="matches-list" class="matches"></ul>
+      <div class="pair-up">
+        <section id="matches" aria-labelledby="matches-title">
+          <h2 id="matches-title">Best matches</h2>
+          <p id="matches-for" class="note" hidden></p>
+          <p id="placeholder-note" class="note" hidden>Placeholder: these scores are made up until Cognee is connected.</p>
+          <p id="matches-message" class="message" role="status" hidden></p>
+          <ul id="matches-list" class="matches"></ul>
+        </section>
+
+        <!-- Shows the match that's selected in the list. -->
+        <section id="connection" aria-labelledby="connection-title">
+          <h2 id="connection-title">Connection</h2>
+          <div id="connection-content" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="band" aria-labelledby="record-title">
+        <h2 id="record-title">Your record</h2>
+        <div id="record"></div>
       </section>
 
-      <section id="record" class="glass record" aria-label="Your record"></section>
-
-      <section aria-labelledby="network-title">
+      <section class="band" aria-labelledby="network-title">
         <h2 id="network-title">Your network</h2>
         <p id="network-intro" class="note"></p>
-        <div id="network-box" class="glass network"></div>
+        <div id="network-box" class="network"></div>
       </section>
 
-      <section aria-labelledby="projects-title">
+      <section class="band" aria-labelledby="projects-title">
         <h2 id="projects-title">Past projects</h2>
         <div id="projects"></div>
       </section>
@@ -193,10 +240,16 @@
     </form>
   </dialog>
 
-  <!-- Opens when someone clicks a match. -->
-  <dialog id="match" class="glass window" aria-labelledby="match-name">
-    <button class="quiet small close" type="button" data-close>Back to your page</button>
-    <div id="match-content"></div>
+  <!-- Opens from the "Message" button. -->
+  <dialog id="write" class="glass window" aria-labelledby="write-title">
+    <form id="write-form">
+      <h2 id="write-title"></h2>
+      <label for="draft">Your message. Change anything you like.</label>
+      <textarea id="draft" rows="6"></textarea>
+      <button id="copy" class="main-button" type="submit">Copy message</button>
+      <p id="copy-status" class="copy-status" role="status"></p>
+      <button class="quiet small close" type="button" data-close>Close</button>
+    </form>
   </dialog>
 
   <noscript><p class="message">HackMate needs JavaScript turned on.</p></noscript>
