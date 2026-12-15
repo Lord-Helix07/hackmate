@@ -1,10 +1,4 @@
-// One person's home page, from top to bottom.
-
-const $ = (id) => document.getElementById(id);
-
-// The id is the last part of the address: /people/sam -> sam
-const personId = location.pathname.split("/").pop();
-const dataAddress = `/api/people/${personId}`;
+// Your page, after you log in.
 
 let me; // this person's data, once it has loaded
 
@@ -94,7 +88,7 @@ function makeMatchBadge(match) {
     make("p", "connects", whoConnects(match)),
     makeStickers(match.badge.skills),
   );
-  button.append(paper, makeRibbon(scoreText(match), match.is_new ? "new" : "looking"));
+  button.append(paper, makeRibbon(scoreText(match), match.is_new ? "team" : "looking"));
 
   const item = make("li");
   item.append(button);
@@ -113,7 +107,7 @@ async function showMatches(request) {
   let matches = [];
   let error = null;
   try {
-    matches = await getData(`${dataAddress}/matches?request=${encodeURIComponent(request)}`);
+    matches = await getData(`/api/me/matches?request=${encodeURIComponent(request)}`);
   } catch (problem) {
     error = problem;
   }
@@ -261,7 +255,7 @@ function openMatch(match) {
   const name = makeName("h2", match.badge.name);
   name.id = "match-name";
   const top = make("div", "match-top");
-  top.append(name, makeRibbon(scoreText(match), match.is_new ? "new" : "looking"));
+  top.append(name, makeRibbon(scoreText(match), match.is_new ? "team" : "looking"));
 
   const content = [top, makeStickers(match.badge.skills)];
 
@@ -328,19 +322,12 @@ for (const dialog of document.querySelectorAll("dialog")) {
   });
 }
 
-// ---------- Start ----------
+// ---------- Putting the page together ----------
 
-async function start() {
-  await fontReady();
-  try {
-    me = await getData(dataAddress);
-  } catch (error) {
-    showMessage($("message"), error.message, true);
-    return;
-  }
-
+// start.js calls this once someone has logged in.
+async function showHome() {
+  me = await getData("/api/me");
   document.title = `${me.badge.name} | HackMate`;
-  showMessage($("message"), "");
   $("home").hidden = false;
 
   showMyBadge();
@@ -350,12 +337,10 @@ async function start() {
   showNetwork();
   showProjects();
   fitNames($("my-badge"));
-  showMatches(me.request);
+  showMatches(me.request); // carries on by itself, so slow matches don't hold up the page
 }
 
 window.addEventListener("resize", () => {
   fitNames($("my-badge"));
   fitNames($("matches-list"));
 });
-
-start();

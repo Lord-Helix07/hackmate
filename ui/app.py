@@ -7,25 +7,31 @@ Run it from the main hackmate folder:
 Then open http://127.0.0.1:8000
 
 The other Python files:
-    profiles.py     works out everything about a person from cards.json
-    find_match.py   finds teammates (a placeholder until Cognee is connected)
+    profiles.py          works out everything about a person from cards.json
+    new_profile.py       checks the "Create your badge" form and saves it
+    find_match.py        finds teammates (a placeholder until Cognee is connected)
+    remember_profile.py  saves new people to Cognee (a placeholder too)
 """
 
 import inspect
 import logging
 import pathlib
+import secrets
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import BackgroundTasks, Body, FastAPI, HTTPException, Request, Response
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import find_match as matcher
-from . import profiles
+from . import new_profile, profiles
+from . import remember_profile as memory
 
 STATIC_FOLDER = pathlib.Path(__file__).parent / "static"
 LONGEST_REQUEST = 200  # letters someone can type when asking for a teammate
+BIGGEST_FORM = 20_000  # bytes: far more than a real form needs
 
 log = logging.getLogger("uvicorn.error")
 
@@ -33,55 +39,123 @@ log = logging.getLogger("uvicorn.error")
 app = FastAPI(title="HackMate", docs_url=None, redoc_url=None, openapi_url=None)
 
 
-# ---------- Pages ----------
-
 @app.get("/")
-def pick_page():
+def page():
     return FileResponse(STATIC_FOLDER / "index.html")
 
 
-@app.get("/people/{person_id}")
-def person_page(person_id: str):
-    # The same page for everyone. home.js then asks for this person's data.
-    return FileResponse(STATIC_FOLDER / "home.html")
+# ---------- Demo login ----------
+#
+# DEMO ONLY: anyone can log in as anyone by typing a name. There are no passwords.
+# The browser gets a random code in a cookie, and we remember whose code it is.
+# That way people only ever get their own page. Restarting the server logs everyone out.
+
+COOKIE = "hackmate_demo"
+logged_in = {}  # random code -> name
 
 
-# ---------- Data for the pages ----------
+def start_login(response, name):
+    code = secrets.token_urlsafe(32)
+    logged_in[code] = name
+    response.set_cookie(COOKIE, code, httponly=True, samesite="strict")
 
-def get_user(cards, person_id):
-    user = profiles.people_by_id(cards).get(person_id)
+
+def get_me(request):
+    """The cards, and the person using this browser."""
+    cards = profiles.load_cards()
+    user = profiles.find_user(cards, logged_in.get(request.cookies.get(COOKIE)))
     if user is None:
-        # Don't repeat what was typed: it could be anything.
-        raise HTTPException(404, "We couldn't find that person. Go back and pick a badge.")
-    return user
+        raise HTTPException(401, "You've been logged out. Reload the page and log in again.")
+    return cards, user
 
 
-@app.get("/api/people")
-def list_people():
-    people = profiles.people_by_id(profiles.load_cards())
-    badges = [profiles.make_badge(person_id, user) for person_id, user in people.items()]
-    return sorted(badges, key=lambda badge: badge["name"].lower())
-
-
-@app.get("/api/people/{person_id}")
-def get_person(person_id: str):
+@app.get("/api/session")
+def check_session(request: Request):
     cards = profiles.load_cards()
-    return profiles.home_page(cards, person_id, get_user(cards, person_id))
+    name = logged_in.get(request.cookies.get(COOKIE))
+    return {"logged_in": profiles.find_user(cards, name) is not None}
 
 
-@app.get("/api/people/{person_id}/matches")
-async def get_matches(person_id: str, request: str = ""):
+@app.post("/api/login")
+def log_in(response: Response, form: dict = Body()):
+    typed = form.get("name")
+    if not isinstance(typed, str) or not typed.strip():
+        raise HTTPException(400, "Type your name first.")
+    name = new_profile.find_name(profiles.load_cards(), typed)
+    if name is None:
+        raise HTTPException(404, "We can't find a badge with that name. Check the spelling, or create your badge.")
+    start_login(response, name)
+    return {"name": name}
+
+
+@app.post("/api/logout")
+def log_out(request: Request, response: Response):
+    logged_in.pop(request.cookies.get(COOKIE), None)
+    response.delete_cookie(COOKIE)
+    return {"logged_in": False}
+
+
+# ---------- Create your badge ----------
+
+@app.get("/api/form-options")
+def form_options():
+    """Choices for the form, taken from cards.json."""
+    cards = profiles.load_cards()
+    return {
+        "skills": sorted({skill for user in cards["users"] for skill in user.get("skills", [])}),
+        "hackathons": [hackathon["name"] for hackathon in cards["hackathons"]],
+        "experience": new_profile.WHO_YOU_ARE,
+    }
+
+
+@app.post("/api/profiles/check/{step}")
+def check_step(step: str, form: dict = Body()):
+    """Check one step of the form, so mistakes show up right away."""
+    if step not in new_profile.STEPS:
+        raise HTTPException(404, "That step doesn't exist.")
+    return new_profile.check_step(profiles.load_cards(), step, form)
+
+
+@app.post("/api/profiles")
+def create_profile(response: Response, later: BackgroundTasks, form: dict = Body()):
+    profile = new_profile.save_profile(form)
+    later.add_task(send_to_memory, profile)  # runs after the person gets their page
+    start_login(response, profile["name"])
+    return {"name": profile["name"]}
+
+
+async def call(function, *inputs):
+    """Run a teammate's function, whether it's a normal one or an async one."""
+    answer = await run_in_threadpool(function, *inputs)
+    return await answer if inspect.isawaitable(answer) else answer
+
+
+async def send_to_memory(profile):
+    try:
+        await call(memory.remember_profile, profile)
+    except Exception:
+        # They're already saved in cards.json, so their badge still works.
+        log.exception("remember_profile failed")
+
+
+# ---------- Your page ----------
+
+@app.get("/api/me")
+def my_page(request: Request):
+    cards, user = get_me(request)
+    return profiles.home_page(cards, user)
+
+
+@app.get("/api/me/matches")
+async def my_matches(http: Request, request: str = ""):
     """Ask find_match for teammates and check what comes back."""
-    cards = profiles.load_cards()
-    user = get_user(cards, person_id)
+    cards, user = get_me(http)
     request = request.strip()
     if len(request) > LONGEST_REQUEST:
         raise HTTPException(400, f"That's too long. Use {LONGEST_REQUEST} characters or fewer.")
 
     try:
-        found = await run_in_threadpool(matcher.find_match, user["name"], request)
-        if inspect.isawaitable(found):  # find_match can be async too
-            found = await found
+        found = await call(matcher.find_match, user["name"], request)
         return [check_match(cards, match) for match in found[:3]]
     except Exception:
         # The details go in the terminal, not on the page.
@@ -93,15 +167,14 @@ async def get_matches(person_id: str, request: str = ""):
 
 def check_match(cards, match):
     """Add the person's badge, and fail early if something is missing."""
-    people = profiles.people_by_id(cards)
-    person_id = next((i for i, u in people.items() if u["name"] == match["name"]), None)
-    if person_id is None:
+    person = profiles.find_user(cards, match["name"])
+    if person is None:
         raise ValueError(f"find_match returned someone who isn't in cards.json: {match['name']!r}")
 
     is_new = not profiles.projects_of(cards, match["name"])
     score = match["score"]
     return {
-        "badge": profiles.make_badge(person_id, people[person_id]),
+        "badge": profiles.make_badge(person),
         "is_new": is_new,
         # New people never get a score, so nobody looks bad for being new.
         "score": None if is_new or score is None else round(score),
@@ -120,6 +193,9 @@ app.mount("/static", StaticFiles(directory=STATIC_FOLDER), name="static")
 @app.exception_handler(StarletteHTTPException)
 def show_error(request: Request, error: StarletteHTTPException):
     """Send every error in one shape, so the page can always show it."""
+    # Someone opened an old or mistyped address in their browser: go to the start.
+    if error.status_code == 404 and "text/html" in request.headers.get("accept", ""):
+        return RedirectResponse("/")
     return JSONResponse({"error": error.detail}, status_code=error.status_code)
 
 
@@ -128,9 +204,24 @@ def show_cards_error(request: Request, error: profiles.CardsError):
     return JSONResponse({"error": str(error)}, status_code=500)
 
 
+@app.exception_handler(new_profile.ProfileError)
+def show_form_error(request: Request, error: new_profile.ProfileError):
+    return JSONResponse({"error": str(error), "field": error.field}, status_code=400)
+
+
+@app.exception_handler(RequestValidationError)
+def show_bad_request(request: Request, error: RequestValidationError):
+    return JSONResponse({"error": "That didn't come through properly. Reload the page and try again."}, status_code=400)
+
+
 @app.middleware("http")
 async def add_safety_headers(request: Request, call_next):
-    """Tell the browser to only run code and load files from this site."""
+    """Turn away huge forms, and tell the browser to only use code from this site."""
+    if request.method == "POST":
+        size = request.headers.get("content-length", "")
+        if not size.isdigit() or int(size) > BIGGEST_FORM:
+            return JSONResponse({"error": "That's too much text. Shorten it and try again."}, status_code=413)
+
     response = await call_next(request)
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "

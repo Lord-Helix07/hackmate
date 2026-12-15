@@ -3,25 +3,220 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Who are you? | HackMate</title>
+  <title>HackMate</title>
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/static/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/start.css">
+  <link rel="stylesheet" href="/static/home.css">
   <script src="/static/common.js" defer></script>
-  <script src="/static/app.js" defer></script>
+  <script src="/static/strings.js" defer></script>
+  <script src="/static/home.js" defer></script>
+  <script src="/static/create.js" defer></script>
+  <script src="/static/start.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <h1>Who are you?</h1>
-    <p>Find your badge and pick it up. HackMate uses the people you’ve already worked with to help you find a new teammate.</p>
-  </header>
 
-  <main>
-    <p id="message" class="message" role="status">Laying out the badges…</p>
-    <!-- app.js adds one badge per person here. -->
-    <ul id="table" class="table"></ul>
+  <!-- ==================== LOCK SCREEN AND LOGIN ==================== -->
+  <div id="gate" class="gate" hidden>
+    <!-- Blurred, made-up badges in the background. Just decoration. -->
+    <div class="scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div id="hang" class="hang">
+      <div class="lanyard" aria-hidden="true"></div>
+      <div id="gate-badge" class="badge" data-face="lock">
+        <div class="paper">
+
+          <button id="face-lock" class="face-lock" type="button" aria-label="Open HackMate">
+            <span class="brand">HackMate</span>
+            <span id="clock" class="name"></span>
+            <span id="date" class="date"></span>
+          </button>
+
+          <div id="face-login" hidden>
+            <p class="demo-note">Demo login</p>
+            <div class="two-ways">
+              <form id="login-form" novalidate>
+                <h2>Log in</h2>
+                <label for="login-name">Your name</label>
+                <input id="login-name" type="text" maxlength="30" autocomplete="off" spellcheck="false" aria-describedby="login-error">
+                <p id="login-error" class="field-error" role="alert" hidden></p>
+                <button class="big-button" type="submit">Log in</button>
+              </form>
+              <div class="new-here">
+                <h2>New here?</h2>
+                <p>Five quick steps: your name, skills, interests, plans for today and past projects.</p>
+                <button id="start-create" class="big-button plain" type="button">Create your badge</button>
+              </div>
+            </div>
+            <p class="demo-explain">This is a demo, so there are no passwords. Anyone can open any badge by typing its name.</p>
+          </div>
+
+          <form id="face-create" novalidate hidden>
+            <p class="step-count"><span id="step-text"></span> <span class="dots" id="dots" aria-hidden="true"></span></p>
+
+            <div class="step" data-step="name">
+              <h2>What’s your name?</h2>
+              <label for="new-name">This goes on your badge</label>
+              <input id="new-name" name="name" type="text" maxlength="30" autocomplete="off" spellcheck="false">
+            </div>
+
+            <div class="step" data-step="skills" hidden>
+              <h2>What can you do?</h2>
+              <fieldset>
+                <legend>Pick your skills</legend>
+                <div id="skill-choices" class="stickers choices"></div>
+              </fieldset>
+              <label for="other-skills">Anything else? Use commas between skills. <small>Optional</small></label>
+              <input id="other-skills" name="skills" type="text" maxlength="120" autocomplete="off">
+            </div>
+
+            <div class="step" data-step="about" hidden>
+              <h2>What are you into?</h2>
+              <label for="new-interests">Interests, with commas between them</label>
+              <input id="new-interests" name="interests" type="text" maxlength="200" placeholder="music, climate" autocomplete="off">
+              <label for="new-goal">Your goal</label>
+              <input id="new-goal" name="goal" type="text" maxlength="100" placeholder="Ship something people use" autocomplete="off">
+            </div>
+
+            <div class="step" data-step="today" hidden>
+              <h2>Where are you at?</h2>
+              <fieldset>
+                <legend>Which describes you best?</legend>
+                <div id="experience-choices" class="choices"></div>
+              </fieldset>
+              <fieldset>
+                <legend>What’s your status today?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="status" value="looking"><span>Looking for a team</span></label>
+                  <label class="choice"><input type="radio" name="status" value="open"><span>On a team that needs someone</span></label>
+                  <label class="choice"><input type="radio" name="status" value="full"><span>On a full team</span></label>
+                </div>
+              </fieldset>
+              <div class="pair">
+                <div id="team-box" hidden>
+                  <label for="new-team">Your team’s name</label>
+                  <input id="new-team" name="team" type="text" maxlength="30" autocomplete="off">
+                </div>
+                <div id="needs-box" hidden>
+                  <label for="new-needs">Who does it need?</label>
+                  <select id="new-needs" name="needs"></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="projects" hidden>
+              <h2>What have you built?</h2>
+              <p id="projects-hint">Add projects from past hackathons. They’re how we connect you to people. If this is your first, skip ahead.</p>
+              <ul id="added-projects" class="added"></ul>
+              <button id="open-project" class="small-button" type="button">Add a project</button>
+
+              <div id="project-fields" hidden>
+                <div class="pair">
+                  <div>
+                    <label for="project-name">Project name</label>
+                    <input id="project-name" name="project-name" type="text" maxlength="30" autocomplete="off">
+                  </div>
+                  <div>
+                    <label for="project-hackathon">Hackathon</label>
+                    <input id="project-hackathon" name="project-hackathon" type="text" maxlength="40" list="hackathons" autocomplete="off">
+                    <datalist id="hackathons"></datalist>
+                  </div>
+                  <div>
+                    <label for="project-role">Your role</label>
+                    <select id="project-role" name="project-role"></select>
+                  </div>
+                  <div>
+                    <label for="project-teammates">Teammates, with commas</label>
+                    <input id="project-teammates" name="project-teammates" type="text" maxlength="200" autocomplete="off" spellcheck="false">
+                  </div>
+                  <div>
+                    <label for="project-result">Result</label>
+                    <select id="project-result" name="project-result">
+                      <option value="">Choose one</option>
+                      <option value="won">Won a prize</option>
+                      <option>Finalist</option>
+                      <option>Did not place</option>
+                    </select>
+                  </div>
+                  <div id="prize-box" hidden>
+                    <label for="project-prize">Which prize?</label>
+                    <input id="project-prize" name="project-prize" type="text" maxlength="50" placeholder="best design" autocomplete="off">
+                  </div>
+                </div>
+                <div class="project-buttons">
+                  <button id="save-project" class="small-button" type="button">Add this project</button>
+                  <button id="cancel-project" class="small-button plain" type="button">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <p id="create-error" class="field-error" role="alert" hidden></p>
+            <div class="step-buttons">
+              <button id="step-back" class="big-button plain" type="button">Back</button>
+              <button id="step-next" class="big-button" type="submit">Next</button>
+            </div>
+          </form>
+
+        </div>
+        <p id="gate-ribbon" class="ribbon" data-kind="looking">Click or press any key</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== YOUR PAGE ==================== -->
+  <!-- home.js fills in the empty elements below. -->
+  <main id="home" class="home" hidden>
+    <div id="side" class="side">
+      <div id="my-badge" class="badge" tabindex="-1"></div>
+      <button id="find" class="big-button" type="button">Find a teammate</button>
+      <button id="log-out" class="log-out" type="button">Log out</button>
+    </div>
+
+    <div id="main" class="main">
+      <section id="matches" aria-labelledby="matches-title">
+        <h2 id="matches-title">Best matches</h2>
+        <p id="matches-for" hidden></p>
+        <p id="placeholder-note" class="placeholder-note" hidden>Placeholder: these scores are made up until Cognee is connected.</p>
+        <p id="matches-message" class="message" role="status" hidden></p>
+        <ul id="matches-list" class="matches"></ul>
+      </section>
+
+      <section id="record" class="paper-sheet" aria-label="Your record"></section>
+
+      <section aria-labelledby="network-title">
+        <h2 id="network-title">Your network</h2>
+        <p id="network-intro"></p>
+        <div id="network-scroller" class="sideways"><div id="network" class="network"></div></div>
+      </section>
+
+      <section aria-labelledby="projects-title">
+        <h2 id="projects-title">Past projects</h2>
+        <div id="projects"></div>
+      </section>
+    </div>
   </main>
 
-  <noscript><p class="message">HackMate needs JavaScript turned on to show the badges.</p></noscript>
+  <!-- Opens from the "Find a teammate" button. -->
+  <dialog id="ask" class="window" aria-labelledby="ask-title">
+    <form id="ask-form" class="paper ask" novalidate>
+      <h2 id="ask-title"><label for="ask-text">Who do you need?</label></h2>
+      <p id="ask-hint">Name a skill, like “a frontend teammate” or “someone who does design”.</p>
+      <input id="ask-text" type="text" maxlength="200" autocomplete="off" aria-describedby="ask-hint ask-error">
+      <p id="ask-error" class="field-error" role="alert" hidden></p>
+      <button class="big-button" type="submit">Find matches</button>
+      <button class="close" type="button" data-close>Cancel</button>
+    </form>
+  </dialog>
+
+  <!-- Opens when someone clicks a match. -->
+  <dialog id="match" class="window" aria-labelledby="match-name">
+    <div class="paper">
+      <button class="close" type="button" data-close>Back to your page</button>
+      <div id="match-content"></div>
+    </div>
+  </dialog>
+
+  <noscript><p class="message">HackMate needs JavaScript turned on.</p></noscript>
 </body>
 </html>

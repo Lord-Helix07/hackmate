@@ -1,4 +1,4 @@
-// Shared by both pages: small helpers and the parts every badge is made of.
+// Shared by every script: small helpers and the parts every badge is made of.
 //
 // Safety rule for all our JavaScript: names and other text always go on the page
 // with textContent, never innerHTML. That way, text can never run as code.
@@ -10,6 +10,8 @@ const KNOWN_SKILLS = [
 ];
 
 // ---------- Small helpers ----------
+
+const $ = (id) => document.getElementById(id);
 
 // Make an element: make("p", "goal", "Launch an app")
 function make(tag, className, text) {
@@ -24,17 +26,24 @@ function joinNames(names) {
   return new Intl.ListFormat("en").format(names);
 }
 
-// Ask our server for data. If it fails, throw an error with a clear message.
-async function getData(address) {
+// Ask our server for data, or send it some. If it fails, throw an error with a
+// clear message. error.field is the box to fix, when there is one.
+async function getData(address, send) {
   let response;
   try {
-    response = await fetch(address);
+    response = await fetch(address, send && {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(send),
+    });
   } catch {
     throw new Error("Can't reach the HackMate server. Check that it's still running, then reload this page.");
   }
   const data = await response.json().catch(() => null);
   if (!response.ok || data === null) {
-    throw new Error(data?.error || "Something went wrong on the server. Reload the page to try again.");
+    const error = new Error(data?.error || "Something went wrong on the server. Reload the page to try again.");
+    error.field = data?.field;
+    throw error;
   }
   return data;
 }

@@ -101,7 +101,8 @@ def reasons_for(cards, me, person, path, wanted):
     if projects:
         # Show the project where they did what was asked for, if there is one.
         best = next((p for p in projects if p["built_by"][name] in wanted), projects[0])
-        reasons.append(f"Did {best['built_by'][name]} on {best['name']} at {best['submitted_to']}")
+        did = f"Did {best['built_by'][name]}" if best["built_by"][name] else "Worked"
+        reasons.append(f"{did} on {best['name']} at {best['submitted_to']}")
     else:
         reasons.append(f"Lists {' and '.join(person['skills'])}, and this is their first hackathon")
 

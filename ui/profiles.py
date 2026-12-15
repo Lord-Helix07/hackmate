@@ -6,9 +6,13 @@ Nothing here is typed in by hand: change cards.json and every page changes too.
 import json
 import pathlib
 import re
+import threading
 from collections import deque
 
 CARDS_FILE = pathlib.Path(__file__).parent.parent / "ui_data" / "cards.json"
+
+# Held while reading or saving, so nobody reads the file halfway through a save.
+FILE_LOCK = threading.RLock()
 
 
 class CardsError(Exception):
@@ -19,7 +23,8 @@ class CardsError(Exception):
 
 def load_cards():
     try:
-        cards = json.loads(CARDS_FILE.read_text(encoding="utf-8"))
+        with FILE_LOCK:
+            cards = json.loads(CARDS_FILE.read_text(encoding="utf-8"))
         # All of these must be there.
         cards["users"], cards["projects"], cards["hackathons"], cards["today"]["name"]
         return cards
@@ -27,18 +32,6 @@ def load_cards():
         raise CardsError("The file ui_data/cards.json is missing.")
     except (ValueError, KeyError, TypeError):
         raise CardsError("The file ui_data/cards.json isn't in the expected format.")
-
-
-def people_by_id(cards):
-    """Give each person a web-safe id: "Sam" -> "sam". A second Sam is "sam-2"."""
-    people = {}
-    for user in cards["users"]:
-        base = re.sub(r"[^a-z0-9]+", "-", user["name"].lower()).strip("-") or "person"
-        person_id, number = base, 2
-        while person_id in people:
-            person_id, number = f"{base}-{number}", number + 1
-        people[person_id] = user
-    return people
 
 
 def find_user(cards, name):
@@ -72,9 +65,8 @@ def ribbon_for(user):
     return {"text": status or "No status yet", "kind": "team"}
 
 
-def make_badge(person_id, user):
+def make_badge(user):
     return {
-        "id": person_id,
         "name": user["name"],
         "skills": user.get("skills", []),
         "experience": user.get("experience", ""),
@@ -114,12 +106,18 @@ def prizes_of(cards, name):
     ]
 
 
+def hackathons_of(cards, user):
+    """Hackathons on their badge, plus any from projects teammates added later."""
+    from_projects = [p["submitted_to"] for p in projects_of(cards, user["name"])]
+    return list(dict.fromkeys(user.get("attended", []) + from_projects))
+
+
 def split_skills(cards, user):
     """Proven = they had that role in a past project. Listed = no project yet."""
     proven = []
     for project in projects_of(cards, user["name"]):
         role = project["built_by"][user["name"]]
-        if role not in proven:
+        if role and role not in proven:
             proven.append(role)
     listed = [skill for skill in user.get("skills", []) if skill not in proven]
     return {"proven": proven, "listed": listed}
@@ -182,16 +180,16 @@ def default_request(user):
     return f"a {role} teammate" if role else ""
 
 
-def home_page(cards, person_id, user):
+def home_page(cards, user):
     name = user["name"]
     return {
-        "badge": make_badge(person_id, user),
+        "badge": make_badge(user),
         "interests": user.get("interests", []),
         "goal": user.get("goal", ""),
         # "Loft Hacks 2026" -> "Loft Hacks"
         "event": re.sub(r"\s+\d{4}$", "", cards["today"]["name"]),
         "request": default_request(user),
-        "hackathons": user.get("attended", []),
+        "hackathons": hackathons_of(cards, user),
         "prizes": prizes_of(cards, name),
         "skills": split_skills(cards, user),
         "network": network_of(cards, name),

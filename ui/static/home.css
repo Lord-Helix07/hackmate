@@ -1,14 +1,10 @@
 /* The home page. Badges, stickers and ribbons come from style.css. */
 
-body { padding-top: 20px; }
-
-.switch { display: inline-block; color: #fff; font-size: 20px; text-underline-offset: 4px; }
-
 .home {
   display: grid;
   grid-template-columns: 350px minmax(0, 1fr);
   gap: 48px;
-  margin-top: 16px;
+  padding: 28px clamp(20px, 4vw, 64px) 80px;
 }
 
 .main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; align-content: start; }
@@ -22,18 +18,6 @@ body { padding-top: 20px; }
 
 .none { color: var(--ink-soft); }
 
-.big-button {
-  padding: 18px 28px 20px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--marigold);
-  color: var(--ink);
-  font: 800 28px/1.1 "Anybody", "Arial Black", sans-serif;
-  cursor: pointer;
-}
-
-.big-button:hover { background: #ffcb57; }
-
 /* ---------- Left column ---------- */
 
 .side { position: sticky; top: 16px; align-self: start; display: grid; gap: 18px; }
@@ -44,6 +28,21 @@ body { padding-top: 20px; }
 .side section p { font-size: 23px; line-height: 1.3; }
 .side .big-button { font-size: 32px; font-stretch: 78%; white-space: nowrap; }
 .side .big-button:focus-visible { outline-color: #fff; }
+/* Your card gets focus for screen readers when it appears, so it needs no ring. */
+.side .badge:focus, .side .badge:focus .paper { outline: none; box-shadow: none; }
+
+.log-out {
+  justify-self: center;
+  padding: 2px 10px 4px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 20px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
 
 /* ---------- The record ---------- */
 
@@ -62,7 +61,7 @@ body { padding-top: 20px; }
   gap: 24px;
   margin-top: 24px;
   padding-top: 22px;
-  border-top: 2px solid var(--mint);
+  border-top: 2px solid var(--pale);
 }
 
 .skill-group h2 { font-size: 24px; font-weight: 800; }
@@ -71,7 +70,7 @@ body { padding-top: 20px; }
 
 /* Listed skills are empty outlines: a sticker they haven't earned yet. */
 .listed .sticker[class] {
-  border: 3px dashed #6f857b;
+  border: 3px dashed #6a7392;
   background: none;
   box-shadow: none;
   color: var(--ink);
@@ -105,7 +104,7 @@ button.badge { width: 100%; border: 0; background: none; font: inherit; text-ali
 .network-row { display: flex; justify-content: space-evenly; gap: 16px; }
 .network-row + .network-row { margin-top: 124px; }
 
-.mini { width: 150px; filter: drop-shadow(0 2px 2px rgb(4 28 20 / .45)); }
+.mini { width: 150px; filter: drop-shadow(0 2px 2px rgb(4 8 26 / .55)); }
 
 .mini .paper {
   --slot-width: 46px;
@@ -116,7 +115,7 @@ button.badge { width: 100%; border: 0; background: none; font: inherit; text-ali
 }
 
 .mini .name { font-size: 42px; }
-.mini.me .paper { background: var(--marigold); }
+.mini.me .paper { background: var(--orange); }
 
 .strings {
   position: absolute;
@@ -129,9 +128,9 @@ button.badge { width: 100%; border: 0; background: none; font: inherit; text-ali
   fill: none;
 }
 
-.strap-edge { stroke: #b97a00; stroke-width: 13; }
-.strap { stroke: var(--marigold); stroke-width: 9; }
-.strap-stitch { stroke: #b97a00; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.strap-edge { stroke: var(--orange-dark); stroke-width: 13; }
+.strap { stroke: var(--orange); stroke-width: 9; }
+.strap-stitch { stroke: var(--orange-dark); stroke-width: 1.5; stroke-dasharray: 5 4; }
 
 .tag {
   position: absolute;
@@ -139,8 +138,8 @@ button.badge { width: 100%; border: 0; background: none; font: inherit; text-ali
   translate: -50% -50%;
   padding: 2px 10px 4px;
   border-radius: 5px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--paper);
+  color: var(--ink);
   font-size: 19px;
   font-weight: 700;
   line-height: 1.25;
@@ -172,7 +171,7 @@ button.badge { width: 100%; border: 0; background: none; font: inherit; text-ali
   overflow-y: auto;
 }
 
-.window::backdrop { background: rgb(8 38 29 / .88); }
+.window::backdrop { background: rgb(7 12 32 / .9); }
 .window > .paper { padding: 60px 48px 32px; border-radius: 28px; --slot-width: 114px; --slot-height: 27px; }
 .window[open] { animation: pick-up .22s ease-out; }
 
@@ -195,9 +194,7 @@ button.badge { width: 100%; border: 0; background: none; font: inherit; text-ali
   cursor: pointer;
 }
 
-.close:hover { background: var(--cloth); }
-
-.window :is(button, input, textarea):focus-visible { outline-color: #1f48c4; outline-offset: 2px; }
+.close:hover { background: #263b85; }
 
 .match-top { display: flex; align-items: center; gap: 48px; }
 .match-top .name { flex: 1; min-width: 0; font-size: 108px; }
@@ -216,9 +213,9 @@ button.badge { width: 100%; border: 0; background: none; font: inherit; text-ali
 }
 
 .chain .mini { flex: 0 1 190px; min-width: 124px; }
-.chain .mini .paper { background: var(--mint); }
-.chain .mini.me .paper { background: var(--marigold); }
-.chain .tag { font-size: 18px; }
+.chain .mini .paper { background: var(--pale); }
+.chain .mini.me .paper { background: var(--orange); }
+.chain .tag { background: var(--ink); color: #fff; font-size: 18px; }
 
 .match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 20px; }
 .match-columns h3 { font-size: 24px; font-weight: 800; }
@@ -227,22 +224,10 @@ button.badge { width: 100%; border: 0; background: none; font: inherit; text-ali
 .message-area { display: grid; align-content: start; gap: 12px; }
 .message-area label { font-size: 20px; font-weight: 600; }
 
-.window :is(input, textarea) {
-  width: 100%;
-  padding: 12px 16px;
-  border: 2px solid var(--ink-soft);
-  border-radius: 10px;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-  line-height: 1.35;
-}
-
 #ask { max-width: 760px; }
 .ask { display: grid; gap: 14px; }
 .ask h2 { font: 800 48px/1.1 "Anybody", "Arial Black", sans-serif; }
-.window .ask input { font-size: 28px; }
-.field-error { color: #b5281b; font-weight: 700; }
+.ask.paper input[type] { font-size: 28px; }
 
 /* ---------- Smaller screens ---------- */
 
