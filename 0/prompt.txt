@@ -1,0 +1,13 @@
+<pasted_content id="00c0">
+First, commit the current dark restyle, run git pull --rebase (Shivaji pushed to this branch at 1:42), and push to robert-ui. Never push to main. If there's a conflict, stop and explain it.
+
+Then build the redesign below, using design/profile_reference.png. Where these rules differ from it, follow these:
+
+Don't hard-code Sam or any scores. Everything comes from /api/me and find_match, and must work for all 16 people.
+Title the list "Best matches," not "Demo scores." Keep the placeholder note until real matches replace it.
+"Connection" shows the top match, and changes when I select another row. If there's no path, like Leo, say so.
+Keep the login, card creation, find_match.py, and remember_profile.py working as they are.
+Wrap or shrink long names so they never touch the fingerprint.
+
+Let me look before you commit.
+</pasted_content id="00c0">
