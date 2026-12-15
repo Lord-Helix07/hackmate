@@ -1,0 +1,4 @@
+☐ Set up a Python virtual environment, install Cognee, and run cognee-cli demo.
+☐ Add one provider configuration to .env and pass the Cognee success check (load, quit, ask).
+☐ Install the Entire CLI from entire.com and run entire login.
+☐ Install and sign in to a supported coding agent (Claude Code, Codex, Cursor, Copilot CLI, OpenCode or similar).
