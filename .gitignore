@@ -1,5 +1,4 @@
-.venv/
 .env
-.cognee_system/
+memory/
+.venv/
 __pycache__/
-*.pyc

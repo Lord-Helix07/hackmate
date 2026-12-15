@@ -1,0 +1,115 @@
+{
+  "id": "r13",
+  "name": "Aman Shaikh",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/aman-shaikh33",
+    "github": "https://github.com/m4xy07"
+  },
+  "profile": "Crafting elegant solutions to complex problems.",
+  "goals": [],
+  "skills": [
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "C++",
+    "HTML",
+    "CSS",
+    "Jupyter Notebook",
+    "Java"
+  ],
+  "interests": [
+    "bootstrap",
+    "bootstrap4",
+    "bootstrap5",
+    "list",
+    "react"
+  ],
+  "experience": "",
+  "past_projects": [
+    {
+      "name": "ReadAllComics-to-PDF-Downloader",
+      "idea": "This is a webpage app that allows users to enter a link to a comic and readallcomics.com and then get the PDF version of it.",
+      "github_url": "https://github.com/m4xy07/ReadAllComics-to-PDF-Downloader",
+      "tools": [
+        "Python"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "portfolio-website",
+      "idea": "Portfolio website for my landing page + projects and various other stuff. Built in React",
+      "github_url": "https://github.com/m4xy07/portfolio-website",
+      "tools": [
+        "JavaScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "Coursera-Amazon-Data-Structures-And-Algorithms-Solutions",
+      "idea": "This repo serves to provide solutions to the Coursera Amazon Data Structures and Algorithms course graded lab assignments.",
+      "github_url": "https://github.com/m4xy07/Coursera-Amazon-Data-Structures-And-Algorithms-Solutions",
+      "tools": [
+        "Java"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "Blackjack-With-UI",
+      "idea": "A python based BlackJack game with a UI",
+      "github_url": "https://github.com/m4xy07/Blackjack-With-UI",
+      "tools": [
+        "Python"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "weather-web-ui",
+      "idea": "Frontend that works alongwith arduino-server-manager to display the data stored in DB onto a webpage with values and graphs",
+      "github_url": "https://github.com/m4xy07/weather-web-ui",
+      "tools": [
+        "JavaScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    }
+  ],
+  "github_source": {
+    "username": "m4xy07",
+    "fields": [
+      "profile",
+      "skills",
+      "interests",
+      "past_projects (+5)"
+    ],
+    "fetched_at": "2026-12-15 21:12 UTC"
+  }
+}

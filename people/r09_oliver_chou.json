@@ -1,0 +1,107 @@
+{
+  "id": "r09",
+  "name": "Oliver Chou",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/chiahongchou/",
+    "github": "https://github.com/knhn1004"
+  },
+  "profile": "",
+  "goals": [],
+  "skills": [
+    "JavaScript",
+    "Python",
+    "C++",
+    "TypeScript",
+    "Go",
+    "PHP",
+    "HTML",
+    "Jupyter Notebook"
+  ],
+  "interests": [],
+  "experience": "",
+  "past_projects": [
+    {
+      "name": "hackathon-dealership-voice-ai",
+      "idea": "",
+      "github_url": "https://github.com/knhn1004/hackathon-dealership-voice-ai",
+      "tools": [
+        "TypeScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "pantry-tracker",
+      "idea": "",
+      "github_url": "https://github.com/knhn1004/pantry-tracker",
+      "tools": [
+        "TypeScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "bloom-ai",
+      "idea": "",
+      "github_url": "https://github.com/knhn1004/bloom-ai",
+      "tools": [
+        "C++"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "CryptoAgent",
+      "idea": "a blockchain-based environment for agentic security",
+      "github_url": "https://github.com/knhn1004/CryptoAgent",
+      "tools": [
+        "Go"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "hackathon-tiktok-shop-recommendation-engine",
+      "idea": "",
+      "github_url": "https://github.com/knhn1004/hackathon-tiktok-shop-recommendation-engine",
+      "tools": [
+        "Go"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    }
+  ],
+  "github_source": {
+    "username": "knhn1004",
+    "fields": [
+      "skills",
+      "past_projects (+5)"
+    ],
+    "fetched_at": "2026-12-15 21:12 UTC"
+  }
+}

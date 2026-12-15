@@ -1,0 +1,106 @@
+{
+  "id": "r12",
+  "name": "Colin Onevathana",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/colinone",
+    "github": "https://github.com/YearningAsian"
+  },
+  "profile": "Heya!",
+  "goals": [],
+  "skills": [
+    "TypeScript",
+    "Python",
+    "Jupyter Notebook",
+    "Rust",
+    "JavaScript",
+    "HTML"
+  ],
+  "interests": [],
+  "experience": "",
+  "past_projects": [
+    {
+      "name": "merge-desk",
+      "idea": "AI merges that wait for proof: conflict resolutions land only when both sides' intent survives and CI passes.",
+      "github_url": "https://github.com/YearningAsian/merge-desk",
+      "tools": [
+        "TypeScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "DGIHackathon2025",
+      "idea": "",
+      "github_url": "https://github.com/YearningAsian/DGIHackathon2025",
+      "tools": [
+        "Jupyter Notebook"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "yearningasian",
+      "idea": "",
+      "github_url": "https://github.com/YearningAsian/yearningasian",
+      "tools": [
+        "Python"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "BuilderPro",
+      "idea": "",
+      "github_url": "https://github.com/YearningAsian/BuilderPro",
+      "tools": [
+        "TypeScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "AveloHealth",
+      "idea": "",
+      "github_url": "https://github.com/YearningAsian/AveloHealth",
+      "tools": [
+        "Python"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    }
+  ],
+  "github_source": {
+    "username": "YearningAsian",
+    "fields": [
+      "profile",
+      "skills",
+      "past_projects (+5)"
+    ],
+    "fetched_at": "2026-12-15 21:12 UTC"
+  }
+}

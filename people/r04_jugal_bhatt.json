@@ -1,0 +1,115 @@
+{
+  "id": "r04",
+  "name": "Jugal Bhatt",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/jugaldb/",
+    "github": "https://github.com/jugaldb"
+  },
+  "profile": "Software Developer  ex-@FamPay , \r\n|| Go || JavaScript || TypeScript || Flutter",
+  "goals": [],
+  "skills": [
+    "JavaScript",
+    "TypeScript",
+    "Python",
+    "HTML",
+    "Go"
+  ],
+  "interests": [
+    "hacktoberfest",
+    "hacktoberfest2020",
+    "behavioral-interview",
+    "coding-interview",
+    "faang"
+  ],
+  "experience": "",
+  "past_projects": [
+    {
+      "name": "resources_abroad",
+      "idea": "",
+      "github_url": "https://github.com/jugaldb/resources_abroad",
+      "tools": [],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "Node.Js-sample-project-structure",
+      "idea": "Originally written for Medium article but can be used as a sample boilerplate as well",
+      "github_url": "https://github.com/jugaldb/Node.Js-sample-project-structure",
+      "tools": [
+        "JavaScript"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "faang-interview-prep",
+      "idea": "Free, step-by-step playbook to land big tech (FAANG) interviews and offers: jobs, internships, resume, LinkedIn, recruiter outreach templates, online assessments, coding patterns, 150+ company question lists, system design, behavioral, negotiation, and an interactive roadmap.",
+      "github_url": "https://github.com/jugaldb/faang-interview-prep",
+      "tools": [
+        "Python",
+        "behavioral-interview",
+        "coding-interview",
+        "faang",
+        "internships",
+        "interview-preparation"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "jugaldb",
+      "idea": "Welcome to my profile!",
+      "github_url": "https://github.com/jugaldb/jugaldb",
+      "tools": [],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    },
+    {
+      "name": "graphQL-Node.JS",
+      "idea": "GraphQL is an alternative for REST APIs and is better in a lot of ways",
+      "github_url": "https://github.com/jugaldb/graphQL-Node.JS",
+      "tools": [
+        "JavaScript",
+        "hacktoberfest",
+        "hacktoberfest2020"
+      ],
+      "result": "",
+      "prompt_answered": "",
+      "hackathon_name": "",
+      "hackathon_location": "",
+      "hackathon_theme": "",
+      "teammates": [],
+      "source": "github"
+    }
+  ],
+  "github_source": {
+    "username": "jugaldb",
+    "fields": [
+      "profile",
+      "skills",
+      "interests",
+      "past_projects (+5)"
+    ],
+    "fetched_at": "2026-12-15 21:12 UTC"
+  }
+}
