@@ -14,6 +14,7 @@
   <script src="/static/strings.js" defer></script>
   <script src="/static/fingerprint.js" defer></script>
   <script src="/static/home.js" defer></script>
+  <script src="/static/details.js" defer></script>
   <script src="/static/create.js" defer></script>
   <script src="/static/start.js" defer></script>
 </head>
@@ -163,69 +164,51 @@
 
       <div class="hero">
         <div class="who">
-          <div>
+          <div class="who-words">
             <h1 id="my-name" class="name"></h1>
             <p id="my-experience" class="experience"></p>
           </div>
           <svg id="fingerprint" role="img"></svg>
         </div>
 
-        <div class="about">
-          <div>
-            <h3>Goal</h3>
-            <p id="my-goal" class="goal"></p>
-          </div>
-          <div>
-            <h3>Skills</h3>
-            <div id="my-skills"></div>
-          </div>
-          <div>
-            <h3>Interests</h3>
-            <div id="my-interests"></div>
-          </div>
+        <div class="mine">
+          <dl class="facts">
+            <dt>Goal</dt><dd id="my-goal"></dd>
+            <dt>Skills</dt><dd id="my-skills"></dd>
+            <dt>Interests</dt><dd id="my-interests"></dd>
+          </dl>
         </div>
 
         <div class="today">
-          <h3>Today</h3>
           <p id="my-status"></p>
+          <p id="looking"></p>
           <button id="find" class="accent-button" type="button">Find a teammate <svg class="arrow" viewBox="0 0 26 16" aria-hidden="true"><path d="M1 8h23M17 1l7 7-7 7"/></svg></button>
         </div>
       </div>
     </div>
 
     <div id="main">
-      <div class="pair-up">
-        <section id="matches" aria-labelledby="matches-title">
-          <h2 id="matches-title">Best matches</h2>
-          <p id="matches-for" class="note" hidden></p>
-          <p id="placeholder-note" class="note" hidden>Placeholder: these scores are made up until Cognee is connected.</p>
-          <p id="matches-message" class="message" role="status" hidden></p>
-          <ul id="matches-list" class="matches"></ul>
-        </section>
-
-        <!-- Shows the match that's selected in the list. -->
-        <section id="connection" aria-labelledby="connection-title">
-          <h2 id="connection-title">Connection</h2>
-          <div id="connection-content" aria-live="polite"></div>
-        </section>
-      </div>
-
-      <section class="band" aria-labelledby="record-title">
-        <h2 id="record-title">Your record</h2>
-        <div id="record"></div>
+      <section id="matches" aria-labelledby="matches-title">
+        <h2 id="matches-title">Best matches</h2>
+        <p id="matches-for" class="note" hidden></p>
+        <p id="placeholder-note" class="note" hidden>Placeholder: these scores are made up until Cognee is connected.</p>
+        <p id="matches-message" class="message" role="status" hidden></p>
+        <ul id="matches-list"></ul>
       </section>
 
-      <section class="band" aria-labelledby="network-title">
+      <section id="network" aria-labelledby="network-title">
         <h2 id="network-title">Your network</h2>
-        <p id="network-intro" class="note"></p>
-        <div id="network-box" class="network"></div>
+        <p id="network-words" class="for-screen-readers"></p>
+        <p id="no-path" hidden>No shared teammates yet</p>
+        <div id="map"></div>
       </section>
 
-      <section class="band" aria-labelledby="projects-title">
-        <h2 id="projects-title">Past projects</h2>
-        <div id="projects"></div>
-      </section>
+      <!-- About the selected match, or a project clicked on the map. -->
+      <section id="why" aria-labelledby="why-title"></section>
     </div>
+
+    <!-- About someone else on the map. details.js fills it in and moves it. -->
+    <div id="details" class="glass" role="tooltip" hidden></div>
   </main>
 
   <!-- Opens from the "Find a teammate" button. -->
@@ -237,18 +220,6 @@
       <p id="ask-error" class="field-error" role="alert" hidden></p>
       <button class="main-button" type="submit">Find matches</button>
       <button class="quiet small close" type="button" data-close>Cancel</button>
-    </form>
-  </dialog>
-
-  <!-- Opens from the "Message" button. -->
-  <dialog id="write" class="glass window" aria-labelledby="write-title">
-    <form id="write-form">
-      <h2 id="write-title"></h2>
-      <label for="draft">Your message. Change anything you like.</label>
-      <textarea id="draft" rows="6"></textarea>
-      <button id="copy" class="main-button" type="submit">Copy message</button>
-      <p id="copy-status" class="copy-status" role="status"></p>
-      <button class="quiet small close" type="button" data-close>Close</button>
     </form>
   </dialog>
 

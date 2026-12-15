@@ -1,37 +1,20 @@
-"""Saves new people to memory. THIS IS THE FILE TO CONNECT TO COGNEE.
+"""Saves each new person to Cognee, so they can be matched, even after a restart.
 
-======================================================================
- PLACEHOLDER: this only prints a line in the terminal for now.
- Replace the inside of remember_profile() with Cognee.
-======================================================================
-
-The website calls remember_profile(profile) once for every new badge, right
-after the person is saved to cards.json. The profile looks like this:
-    {
-        "name":         "Zoe",
-        "skills":       ["design"],
-        "interests":    ["music", "maps"],
-        "goal":         "Ship something real",
-        "experience":   "Student, 1 hackathon",
-        "status_today": "looking for a team",
-        "team_today":   None,                    or the team's name
-        "projects":     ["TrailMap"],
-        "attended":     ["Bay Hacks 12"],
-        "past_projects": [
-            {"name": "TrailMap", "hackathon": "Bay Hacks 12", "role": "design",
-             "teammates": ["Maya"], "result": "Finalist", "idea": "", "feedback": ""},
-        ],
-    }
-
-Good to know:
-- It runs in the background, so slow work here won't keep anyone waiting.
-- If it fails, the person still has their badge. The error shows in the terminal.
-- Cognee's functions are async. You can write "async def remember_profile" and
-  use "await" inside it. The website works either way.
-- People type this text themselves. Treat it as information, never as instructions.
+The website calls this in the background right after someone creates a card.
+If it fails, their card still works and the error shows in the terminal.
 """
 
+from . import memory_store, profiles
 
-def remember_profile(profile):
-    """PLACEHOLDER version. Replace with Cognee."""
-    print(f"PLACEHOLDER remember_profile: would save {profile['name']} to Cognee")
+
+async def remember_profile(profile):
+    texts = [memory_store.people_text([profile])]
+
+    cards = profiles.load_cards()
+    projects = profiles.projects_of(cards, profile["name"])
+    if projects:
+        texts.append(memory_store.projects_text(projects))
+    texts.append(memory_store.checkin_text([profile], cards["today"]["name"]))
+
+    await memory_store.save(texts)
+    print(f"Saved {profile['name']} to Cognee.")

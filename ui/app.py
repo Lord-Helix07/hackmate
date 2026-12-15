@@ -146,6 +146,13 @@ def my_page(request: Request):
     return profiles.home_page(cards, user)
 
 
+@app.get("/api/me/looking")
+def who_is_looking(request: Request):
+    """The page asks for this every few seconds, so the count stays right."""
+    cards, user = get_me(request)
+    return {"text": profiles.looking_today(cards, user)}
+
+
 @app.get("/api/me/matches")
 async def my_matches(http: Request, request: str = ""):
     """Ask find_match for teammates and check what comes back."""
@@ -156,7 +163,7 @@ async def my_matches(http: Request, request: str = ""):
 
     try:
         found = await call(matcher.find_match, user["name"], request)
-        return [check_match(cards, match) for match in found[:3]]
+        return [check_match(cards, match, request or profiles.default_request(user)) for match in found[:3]]
     except Exception:
         # The details go in the terminal, not on the page.
         log.exception("find_match failed")
@@ -165,22 +172,41 @@ async def my_matches(http: Request, request: str = ""):
         )
 
 
-def check_match(cards, match):
-    """Add the person's badge, and fail early if something is missing."""
-    person = profiles.find_user(cards, match["name"])
+def check_match(cards, match, request):
+    """Add what cards.json knows about them, and fail early if something is missing."""
+    name = match["name"]
+    person = profiles.find_user(cards, name)
     if person is None:
-        raise ValueError(f"find_match returned someone who isn't in cards.json: {match['name']!r}")
+        raise ValueError(f"find_match returned someone who isn't in cards.json: {name!r}")
 
-    is_new = not profiles.projects_of(cards, match["name"])
+    path = [{key: str(s[key]) for key in ("from", "to", "project")} for s in match["path"]]
+    projects = {}  # everything on the path that can be clicked
+    for string in path:
+        shared = profiles.shared_projects(cards, string)
+        string["projects"] = [p["name"] for p in shared]
+        projects.update({p["name"]: profiles.project_details(p) for p in shared})
+
+    reasons = [str(reason) for reason in match["reasons"]]
+    quote = profiles.quote_about(cards, name, request, reasons)
+    status = profiles.status_for(person)
+    # The panel shows the status and the quote on their own, so don't say them twice.
+    already_shown = [f"{name} {status}"] + ([quote["feedback"]] if quote else [])
+
+    is_new = not profiles.projects_of(cards, name)
     score = match["score"]
     return {
         "badge": profiles.make_badge(person),
-        "is_new": is_new,
         # New people never get a score, so nobody looks bad for being new.
         "score": None if is_new or score is None else round(score),
-        "reasons": [str(reason) for reason in match["reasons"]],
+        "status": status,
+        "goal": person.get("goal", ""),
+        "proof": profiles.proof_for(cards, name, request),
+        "quote": quote,
+        "reasons": [r for r in reasons if not any(profiles.repeats(r, shown) for shown in already_shown)],
         "message": str(match["message"]),
-        "path": [{key: str(s[key]) for key in ("from", "to", "project")} for s in match["path"]],
+        "path": path,
+        "projects": projects,
+        "people": {s["to"]: profiles.person_details(cards, s["to"]) for s in path},
         "placeholder": bool(match.get("placeholder")),
     }
 

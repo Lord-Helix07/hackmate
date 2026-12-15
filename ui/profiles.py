@@ -82,7 +82,7 @@ def projects_of(cards, name):
 
 
 def past_projects(cards, name):
-    """The same projects, with just the details the page shows."""
+    """The same projects, with the details remember_profile gets."""
     return [
         {
             "name": project["name"],
@@ -95,6 +95,18 @@ def past_projects(cards, name):
         }
         for project in projects_of(cards, name)
     ]
+
+
+def person_details(cards, name):
+    """What the small panel shows about someone. Works for teammates without a card too."""
+    user = find_user(cards, name)
+    return {
+        "has_card": user is not None,
+        "skills": user.get("skills", []) if user else [],
+        "interests": user.get("interests", []) if user else [],
+        "status": ribbon_for(user)["text"] if user else "",
+        "projects": [{"name": p["name"], "role": p["built_by"][name]} for p in projects_of(cards, name)],
+    }
 
 
 def prizes_of(cards, name):
@@ -112,17 +124,6 @@ def hackathons_of(cards, user):
     return list(dict.fromkeys(user.get("attended", []) + from_projects))
 
 
-def split_skills(cards, user):
-    """Proven = they had that role in a past project. Listed = no project yet."""
-    proven = []
-    for project in projects_of(cards, user["name"]):
-        role = project["built_by"][user["name"]]
-        if role and role not in proven:
-            proven.append(role)
-    listed = [skill for skill in user.get("skills", []) if skill not in proven]
-    return {"proven": proven, "listed": listed}
-
-
 # ---------- Who has worked with whom ----------
 
 def teammates_of(cards, name):
@@ -136,25 +137,8 @@ def teammates_of(cards, name):
 
 
 def make_string(from_name, to_name, projects):
-    """One lanyard string between two people, labeled with what they built."""
+    """One string between two people, labeled with what they built."""
     return {"from": from_name, "to": to_name, "project": " and ".join(projects)}
-
-
-def network_of(cards, name):
-    """Past teammates, then those teammates' other teammates, and the strings."""
-    first = teammates_of(cards, name)
-    second = []
-    strings = [make_string(name, mate, projects) for mate, projects in first.items()]
-
-    for mate in first:
-        for other, projects in teammates_of(cards, mate).items():
-            if other == name or other in first:
-                continue  # already in the picture
-            if other not in second:
-                second.append(other)
-            strings.append(make_string(mate, other, projects))
-
-    return {"teammates": list(first), "their_teammates": second, "strings": strings}
 
 
 def find_path(cards, start, end):
@@ -172,7 +156,91 @@ def find_path(cards, start, end):
     return []
 
 
+# ---------- About a match ----------
+
+def project_details(project):
+    """What the page shows when someone clicks a project's name on the map."""
+    return {
+        "name": project["name"],
+        "idea": project.get("idea", ""),
+        "hackathon": project.get("submitted_to", ""),
+        "result": project.get("result", ""),
+        "built_by": [{"name": name, "role": role} for name, role in project["built_by"].items()],
+    }
+
+
+def shared_projects(cards, string):
+    """The projects behind one string on a path, so each name can be clicked."""
+    return [
+        p for p in projects_of(cards, string["from"])
+        if string["to"] in p["built_by"] and p["name"] in string["project"]
+    ]
+
+
+def best_project(cards, name, request):
+    """The project where they did what was asked for, or else their first one."""
+    projects = projects_of(cards, name)
+    asked_for = (p for p in projects if p["built_by"][name] and p["built_by"][name] in request.lower())
+    return next(asked_for, projects[0] if projects else None)
+
+
+def proof_for(cards, name, request):
+    """One line that backs up their skills, like "Frontend on ClearClass, Finalist"."""
+    project = best_project(cards, name, request)
+    if project is None:
+        return "First hackathon"
+    role = project["built_by"][name] or "worked"
+    return ", ".join(filter(None, [f"{role[0].upper()}{role[1:]} on {project['name']}", project.get("result")]))
+
+
+def quote_about(cards, name, request, reasons):
+    """What a past teammate said about them, from project feedback. None if nobody has.
+
+    Feedback looks like "Maya said Priya rebuilt the whole page overnight." It only
+    counts if the speaker was on the project and is talking about this person.
+    """
+    quotes = []
+    for project in projects_of(cards, name):
+        feedback = project.get("feedback", "")
+        speaker, said, words = feedback.partition(" said ")
+        if said and speaker != name and speaker in project["built_by"] and re.search(rf"\b{re.escape(name)}\b", words):
+            in_reasons = any(repeats(reason, feedback) for reason in reasons)
+            is_best = project is best_project(cards, name, request)
+            quotes.append((in_reasons, is_best, {"from": speaker, "text": words[0].upper() + words[1:], "feedback": feedback}))
+    # Prefer the one find_match picked, then the one about their best project.
+    return max(quotes, key=lambda q: q[:2])[2] if quotes else None
+
+
+def status_for(user):
+    """Today's status, with the team's name if that team needs someone."""
+    role = missing_role(user)
+    if role and user.get("team_today"):
+        return f"Team {user['team_today']} needs {role}"
+    return ribbon_for(user)["text"]
+
+
+SMALL_WORDS = {"a", "an", "the", "for", "their", "they", "is", "are", "currently", "today"}
+
+
+def repeats(reason, shown):
+    """True if a reason only says something the page already shows."""
+    words = lambda text: set(re.findall(r"[\w']+", text.lower())) - SMALL_WORDS
+    return words(reason) <= words(shown)
+
+
 # ---------- The whole home page ----------
+
+def looking_today(cards, user):
+    """A count of who's free, like "7 people looking for a team, 3 do frontend."."""
+    looking = [u for u in cards["users"] if u.get("status_today") == "looking for a team" and u["name"] != user["name"]]
+    other = "other " if user.get("status_today") == "looking for a team" else ""
+    text = f"{len(looking)} {other}{'person' if len(looking) == 1 else 'people'} looking for a team"
+    role = missing_role(user)
+    if role:
+        count = sum(role in u.get("skills", []) for u in looking)
+        text += f", {count or 'none'} {'does' if count == 1 else 'do'} {role}"
+    return text + "."
+
 
 def default_request(user):
     """What to look for before someone types their own request."""
@@ -182,6 +250,7 @@ def default_request(user):
 
 def home_page(cards, user):
     name = user["name"]
+    teammates = list(teammates_of(cards, name))
     return {
         "badge": make_badge(user),
         "interests": user.get("interests", []),
@@ -191,7 +260,9 @@ def home_page(cards, user):
         "request": default_request(user),
         "hackathons": hackathons_of(cards, user),
         "prizes": prizes_of(cards, name),
-        "skills": split_skills(cards, user),
-        "network": network_of(cards, name),
-        "projects": past_projects(cards, name),
+        "projects": [p["name"] for p in projects_of(cards, name)],
+        "teammates": teammates,
+        "looking": looking_today(cards, user),
+        # Only this person's own teammates, not everyone.
+        "people": {mate: person_details(cards, mate) for mate in teammates},
     }

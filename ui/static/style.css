@@ -24,11 +24,15 @@
 
 [hidden] { display: none !important; }
 
+/* Everything is sized in rem, so it all grows with the window. The height counts too,
+   so a wide but short window still fits the whole page. */
+html { font-size: clamp(16px, min(1.2vw, 2.16vh), 28px); }
+
 body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
-  font: 18px/1.5 "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  font: 1.05rem/1.5 "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
 }
 
 ul { list-style: none; }
@@ -42,7 +46,7 @@ body.in #lines { opacity: .16; }
 .glass {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 1.15rem;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -50,17 +54,12 @@ body.in #lines { opacity: .16; }
 /* Names shrink, then wrap, so they always stay inside their panel. */
 .name { overflow-wrap: anywhere; }
 
-/* ---------- Skills ---------- */
-
-.tags { display: flex; flex-wrap: wrap; gap: 8px 6px; margin-top: 12px; }
-.tag { max-width: 100%; padding: 3px 11px; border: 1px solid var(--line); border-radius: 8px; font-size: 16px; overflow-wrap: anywhere; }
-
 /* ---------- Buttons and boxes to type in ---------- */
 
 button {
-  padding: 14px 18px;
+  padding: .8rem 1.05rem;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: .6rem;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -70,19 +69,19 @@ button {
 .main-button:hover { background: #fff; }
 .quiet { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .quiet:hover { border-color: var(--accent); }
-.small { padding: 8px 16px; }
+.small { padding: .45rem .95rem; }
 
 input:not([type="radio"], [type="checkbox"]), select, textarea {
   width: 100%;
-  padding: 14px 16px;
+  padding: .8rem .95rem;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: .6rem;
   background: rgba(255, 255, 255, .06);
   color: var(--ink);
   font: inherit;
 }
 
-select { padding-block: 0; height: 56px; }
+select { padding-block: 0; height: 3.25rem; }
 option { background: #101726; color: var(--ink); }
 ::placeholder { color: var(--soft); opacity: .8; }
 
@@ -90,6 +89,6 @@ option { background: #101726; color: var(--ink); }
 
 /* ---------- Messages ---------- */
 
-.note { color: var(--soft); font-size: 16px; }
-.message.error { max-width: 40em; padding: 16px 20px; border: 1px solid var(--problem); border-radius: 10px; }
+.note { color: var(--soft); font-size: .95rem; }
+.message.error { max-width: 40em; padding: .95rem 1.15rem; border: 1px solid var(--problem); border-radius: .6rem; }
 .field-error { color: var(--problem); }
