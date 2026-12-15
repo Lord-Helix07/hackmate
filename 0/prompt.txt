@@ -1,0 +1,10 @@
+<pasted_content id="00c0">
+Stay on robert-ui and never push to main. Don't redesign anything. Explain each step simply.
+
+Run git fetch, then merge origin/main into robert-ui. The only conflict should be .gitignore: keep every line from both sides. If anything else conflicts, stop and tell me.
+Remove the test person "rob" from ui_data/cards.json, and delete ui/static/details.js if nothing uses it.
+Review the swipe version in ui/. I built it with Claude in another chat from my team's sketch. Fix only real bugs.
+Write DECISIONS.md, half a page: we built a dashboard first, our team said it was too much at once, so we switched to swiping one person at a time, with the same Cognee memory behind it. Say honestly that the swipe version was made with Claude in a separate chat. Ask me if you're unsure about any fact.
+Add a short "Run the website" section to README.md, and make sure requirements.txt covers fastapi and uvicorn.
+Check that the app still starts. Make sure .env and memory/ aren't included, then commit as "Document the switch to swiping and merge main" and push.
+</pasted_content id="00c0">

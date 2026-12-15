@@ -1,0 +1,65 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9Y22G1C82WD4NP1WMCQJ398",
+  "strategy": "manual-commit",
+  "branch": "robert-ui",
+  "checkpoints_count": 2,
+  "files_touched": [
+    ".env.example",
+    "DECISIONS.md",
+    "README.md",
+    "data/hackathons.json",
+    "data/projects.json",
+    "data/users.json",
+    "fetch_github.py",
+    "generate_data.py",
+    "hackmate_memory.py",
+    "merge_people.py",
+    "people/HOW_TO_FILL_IN.md",
+    "people/r01_ayaan_gazali.json",
+    "people/r02_aditya_lolla.json",
+    "people/r03_shivaji_ganesh.json",
+    "people/r04_jugal_bhatt.json",
+    "people/r07_agam_pandey.json",
+    "people/r08_jason_kim.json",
+    "people/r09_oliver_chou.json",
+    "people/r10_bryan_ramirez_gonzalez.json",
+    "people/r11_kanha_korgaonkar.json",
+    "people/r12_colin_onevathana.json",
+    "people/r13_aman_shaikh.json",
+    "requirements.txt",
+    "ui/static/details.js",
+    "ui/static/home.js",
+    "ui_data/cards.json"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 14,
+    "cache_creation_tokens": 132858,
+    "cache_read_tokens": 748007,
+    "output_tokens": 14287,
+    "api_call_count": 7
+  },
+  "redaction": {
+    "replacements": 29,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 3,
+      "credentialed_uri": 0,
+      "entropy": 26,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
