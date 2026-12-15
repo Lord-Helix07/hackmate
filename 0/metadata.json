@@ -1,0 +1,91 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9XVSSMXXR0R27JKB34SRQ9K",
+  "session_id": "e7b4c9ab-635c-4936-974c-be077d8b7d94",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-15T22:05:10.1891558Z",
+  "branch": "robert-ui",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    "design/profile_reference.png",
+    "ui/static/common.js",
+    "ui/static/fingerprint.js",
+    "ui/static/home.css",
+    "ui/static/home.js",
+    "ui/static/index.html",
+    "ui/static/strings.js",
+    "ui/static/style.css"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "f3fe184029bc",
+  "checkpoint_transcript_start": 801,
+  "transcript_lines_at_start": 801,
+  "compact_transcript_start": 94,
+  "token_usage": {
+    "input_tokens": 14,
+    "cache_creation_tokens": 128114,
+    "cache_read_tokens": 1204979,
+    "output_tokens": 21483,
+    "api_call_count": 7
+  },
+  "session_token_usage": {
+    "input_tokens": 102,
+    "cache_creation_tokens": 444191,
+    "cache_read_tokens": 9254348,
+    "output_tokens": 174890,
+    "api_call_count": 49
+  },
+  "redaction": {
+    "replacements": 19,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 19,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01WyBczMBeipkzkup1mSXdps",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "frontend-design:frontend-design"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "cfc82f322846",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 50,
+        "end": 51,
+        "entry_ids": [
+          "bb44b68c-88df-4e46-8774-dedc7e7b1724"
+        ],
+        "tool_use_id": "toolu_01WyBczMBeipkzkup1mSXdps"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01WyBczMBeipkzkup1mSXdps"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: frontend-design:frontend-design",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 7
+  }
+}

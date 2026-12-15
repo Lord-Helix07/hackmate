@@ -1,0 +1,19 @@
+<pasted_content id="00c0">
+First commit what we have and push to robert-ui. Then simplify the home page so it fills the full browser width and fits on one laptop screen (1440x800 and 1280x720) without scrolling.
+
+Keep visible:
+
+Header
+Top strip: name, fingerprint, experience, what they need today, and the Find a teammate button
+Left: Best matches, with only name, "via Maya," score, and arrow
+Right: one large network map that fills the remaining space. Merge Connection and Your network into it. Highlight the selected match's path, label those links with project names, and dim the rest. Select the top match by default, with one short reason and the Message button.
+
+Show only on hover, keyboard focus, or click:
+
+Anyone's details: skills, interests, today's status, past projects, and up to 2 reasons. Use one small panel that never covers the highlighted path.
+Sam's own goal, skills, and interests, when hovering his name.
+
+Remove: Your record, Proven/Listed, Past projects, the separate Connection section, and repeated helper text. Keep the placeholder note until real matches replace it.
+
+On small screens, stack it and allow scrolling. Don't change find_match.py, remember_profile.py, or the login. Test with Sam, Leo (no connections), and Imani (the biggest network). Let me look before you commit.
+</pasted_content id="00c0">
