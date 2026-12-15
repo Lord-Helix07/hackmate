@@ -10,6 +10,7 @@ The other Python files:
     profiles.py          works out everything about a person from cards.json
     new_profile.py       checks the "Create your card" form and saves it
     find_match.py        finds teammates (a placeholder until Cognee is connected)
+    choices.py           saves every swipe to ui_data/choices.json
     remember_profile.py  saves new people to Cognee (a placeholder too)
 """
 
@@ -26,7 +27,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import find_match as matcher
-from . import new_profile, profiles
+from . import choices, new_profile, profiles
 from . import remember_profile as memory
 
 STATIC_FOLDER = pathlib.Path(__file__).parent / "static"
@@ -143,14 +144,28 @@ async def send_to_memory(profile):
 @app.get("/api/me")
 def my_page(request: Request):
     cards, user = get_me(request)
-    return profiles.home_page(cards, user)
+    return {**profiles.home_page(cards, user), "messaged": choices.messaged_by(user["name"])}
 
 
-@app.get("/api/me/looking")
-def who_is_looking(request: Request):
-    """The page asks for this every few seconds, so the count stays right."""
+@app.post("/api/me/profile")
+def edit_profile(request: Request, later: BackgroundTasks, form: dict = Body()):
+    """Save changes to your own card, in cards.json and then in Cognee."""
+    _, user = get_me(request)
+    profile = new_profile.update_profile(user["name"], form)
+    later.add_task(send_to_memory, profile)
+    return my_page(request)
+
+
+@app.post("/api/me/choices")
+def save_choices(request: Request, form: dict = Body()):
+    """Every swipe, undo and copied message updates ui_data/choices.json."""
     cards, user = get_me(request)
-    return {"text": profiles.looking_today(cards, user)}
+    try:
+        return choices.save(cards, user["name"], form)
+    except choices.ChoicesError as error:
+        raise HTTPException(400, str(error))
+    except OSError:
+        raise HTTPException(500, "We couldn't save that choice. Check that choices.json isn't open in another program.")
 
 
 @app.get("/api/me/matches")
@@ -163,7 +178,7 @@ async def my_matches(http: Request, request: str = ""):
 
     try:
         found = await call(matcher.find_match, user["name"], request)
-        return [check_match(cards, match, request or profiles.default_request(user)) for match in found[:3]]
+        return [check_match(cards, match) for match in found[:5]]
     except Exception:
         # The details go in the terminal, not on the page.
         log.exception("find_match failed")
@@ -172,41 +187,24 @@ async def my_matches(http: Request, request: str = ""):
         )
 
 
-def check_match(cards, match, request):
-    """Add what cards.json knows about them, and fail early if something is missing."""
-    name = match["name"]
-    person = profiles.find_user(cards, name)
+def check_match(cards, match):
+    """Add the person's badge, and fail early if something is missing."""
+    person = profiles.find_user(cards, match["name"])
     if person is None:
-        raise ValueError(f"find_match returned someone who isn't in cards.json: {name!r}")
+        raise ValueError(f"find_match returned someone who isn't in cards.json: {match['name']!r}")
 
-    path = [{key: str(s[key]) for key in ("from", "to", "project")} for s in match["path"]]
-    projects = {}  # everything on the path that can be clicked
-    for string in path:
-        shared = profiles.shared_projects(cards, string)
-        string["projects"] = [p["name"] for p in shared]
-        projects.update({p["name"]: profiles.project_details(p) for p in shared})
-
-    reasons = [str(reason) for reason in match["reasons"]]
-    quote = profiles.quote_about(cards, name, request, reasons)
-    status = profiles.status_for(person)
-    # The panel shows the status and the quote on their own, so don't say them twice.
-    already_shown = [f"{name} {status}"] + ([quote["feedback"]] if quote else [])
-
-    is_new = not profiles.projects_of(cards, name)
+    is_new = not profiles.projects_of(cards, match["name"])
     score = match["score"]
     return {
         "badge": profiles.make_badge(person),
+        "is_new": is_new,
+        "highlight": profiles.highlight_of(cards, match["name"]),
+        "built": profiles.past_projects(cards, match["name"]),
         # New people never get a score, so nobody looks bad for being new.
         "score": None if is_new or score is None else round(score),
-        "status": status,
-        "goal": person.get("goal", ""),
-        "proof": profiles.proof_for(cards, name, request),
-        "quote": quote,
-        "reasons": [r for r in reasons if not any(profiles.repeats(r, shown) for shown in already_shown)],
+        "reasons": [str(reason) for reason in match["reasons"]],
         "message": str(match["message"]),
-        "path": path,
-        "projects": projects,
-        "people": {s["to"]: profiles.person_details(cards, s["to"]) for s in path},
+        "path": [{key: str(s[key]) for key in ("from", "to", "project")} for s in match["path"]],
         "placeholder": bool(match.get("placeholder")),
     }
 

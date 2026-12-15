@@ -14,7 +14,6 @@
   <script src="/static/strings.js" defer></script>
   <script src="/static/fingerprint.js" defer></script>
   <script src="/static/home.js" defer></script>
-  <script src="/static/details.js" defer></script>
   <script src="/static/create.js" defer></script>
   <script src="/static/start.js" defer></script>
 </head>
@@ -158,57 +157,48 @@
         <p class="brand">HackMate</p>
         <div class="top-right">
           <span id="event"></span>
+          <button id="show-me" type="button">My profile</button>
           <button id="log-out" type="button">Log out</button>
         </div>
       </header>
-
-      <div class="hero">
-        <div class="who">
-          <div class="who-words">
-            <h1 id="my-name" class="name"></h1>
-            <p id="my-experience" class="experience"></p>
-          </div>
-          <svg id="fingerprint" role="img"></svg>
-        </div>
-
-        <div class="mine">
-          <dl class="facts">
-            <dt>Goal</dt><dd id="my-goal"></dd>
-            <dt>Skills</dt><dd id="my-skills"></dd>
-            <dt>Interests</dt><dd id="my-interests"></dd>
-          </dl>
-        </div>
-
-        <div class="today">
-          <p id="my-status"></p>
-          <p id="looking"></p>
-          <button id="find" class="accent-button" type="button">Find a teammate <svg class="arrow" viewBox="0 0 26 16" aria-hidden="true"><path d="M1 8h23M17 1l7 7-7 7"/></svg></button>
-        </div>
+      <div class="intro">
+        <h1 id="headline"></h1>
+        <p><span id="looking-for"></span> <button id="find" class="link" type="button">Change</button></p>
       </div>
     </div>
 
+    <!-- One step at a time: searching, swiping, then your best match. swipe parts are in home.js. -->
     <div id="main">
-      <section id="matches" aria-labelledby="matches-title">
-        <h2 id="matches-title">Best matches</h2>
-        <p id="matches-for" class="note" hidden></p>
-        <p id="placeholder-note" class="note" hidden>Placeholder: these scores are made up until Cognee is connected.</p>
-        <p id="matches-message" class="message" role="status" hidden></p>
-        <ul id="matches-list"></ul>
+      <p id="placeholder-note" class="note" hidden>Placeholder: these scores are made up until Cognee is connected.</p>
+
+      <!-- Your own profile. It's also what you see while HackMate searches. -->
+      <section id="mine" class="mine" aria-label="Your profile" hidden>
+        <div id="my-profile" class="my-profile"></div>
+        <div class="search-state">
+          <button id="edit-me" class="quiet" type="button">Edit profile</button>
+          <p id="search-text" role="status"></p>
+          <div id="search-bar" class="search-bar" aria-hidden="true"><i></i></div>
+          <button id="go" class="connect" type="button" hidden></button>
+        </div>
       </section>
 
-      <section id="network" aria-labelledby="network-title">
-        <h2 id="network-title">Your network</h2>
-        <p id="network-words" class="for-screen-readers"></p>
-        <p id="no-path" hidden>No shared teammates yet</p>
-        <div id="map"></div>
+      <section id="problem" class="problem" hidden>
+        <p id="problem-text" role="alert"></p>
+        <button id="retry" class="main-button" type="button">Try again</button>
       </section>
 
-      <!-- About the selected match, or a project clicked on the map. -->
-      <section id="why" aria-labelledby="why-title"></section>
+      <section id="swiping" aria-label="People to choose from" hidden>
+        <div class="table">
+          <button id="pass" class="side no" type="button"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M57 15H4M17 3L4 15l13 12"/></svg>No</button>
+          <div id="deck" class="deck"></div>
+          <button id="yes" class="side yes" type="button"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M3 15h53M43 3l13 12-13 12"/></svg>Yes</button>
+        </div>
+        <button id="undo" class="link" type="button">Undo</button>
+        <p id="progress" class="note" aria-live="polite"></p>
+      </section>
+
+      <section id="result" class="result" aria-live="polite" hidden></section>
     </div>
-
-    <!-- About someone else on the map. details.js fills it in and moves it. -->
-    <div id="details" class="glass" role="tooltip" hidden></div>
   </main>
 
   <!-- Opens from the "Find a teammate" button. -->
@@ -220,6 +210,59 @@
       <p id="ask-error" class="field-error" role="alert" hidden></p>
       <button class="main-button" type="submit">Find matches</button>
       <button class="quiet small close" type="button" data-close>Cancel</button>
+    </form>
+  </dialog>
+
+  <!-- Opens from "Edit profile". -->
+  <dialog id="edit" class="glass window wide" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <h2 id="edit-title">Edit your profile</h2>
+      <div class="two">
+        <div><label for="e-skills">Skills, with commas</label><input id="e-skills" name="skills" type="text" maxlength="160" autocomplete="off"></div>
+        <div><label for="e-interests">Interests, with commas</label><input id="e-interests" name="interests" type="text" maxlength="200" autocomplete="off"></div>
+      </div>
+      <div><label for="e-goal">Goal</label><input id="e-goal" name="goal" type="text" maxlength="100" autocomplete="off"></div>
+      <div class="two">
+        <div><label for="e-experience">You</label><select id="e-experience" name="experience"></select></div>
+        <div><label for="e-status">Today</label><select id="e-status" name="status">
+          <option value="looking">Looking for a team</option>
+          <option value="open">On a team that needs someone</option>
+          <option value="full">On a full team</option>
+          <option value="keep">Keep it as it is</option>
+        </select></div>
+        <div id="e-team-box"><label for="e-team">Team name</label><input id="e-team" name="team" type="text" maxlength="30" autocomplete="off"></div>
+        <div id="e-needs-box"><label for="e-needs">Who it needs, like “frontend”</label><input id="e-needs" name="needs" type="text" maxlength="24" autocomplete="off"></div>
+      </div>
+      <fieldset>
+        <legend>Past projects</legend>
+        <ul id="e-projects" class="e-projects"></ul>
+      </fieldset>
+      <details id="e-new">
+        <summary>Add a project</summary>
+        <div class="two">
+          <div><label for="e-p-name">Project name</label><input id="e-p-name" name="project-name" type="text" maxlength="30" autocomplete="off"></div>
+          <div><label for="e-p-hackathon">Hackathon</label><input id="e-p-hackathon" name="project-hackathon" type="text" maxlength="40" autocomplete="off"></div>
+          <div><label for="e-p-role">Your role, like “backend”</label><input id="e-p-role" name="project-role" type="text" maxlength="24" autocomplete="off"></div>
+          <div><label for="e-p-teammates">Teammates, with commas</label><input id="e-p-teammates" name="project-teammates" type="text" maxlength="200" autocomplete="off"></div>
+          <div><label for="e-p-result">Result</label><select id="e-p-result" name="project-result"><option>Did not place</option><option>Finalist</option><option value="won">Won a prize</option></select></div>
+          <div id="e-prize-box" hidden><label for="e-p-prize">Which prize?</label><input id="e-p-prize" name="project-prize" type="text" maxlength="50" autocomplete="off"></div>
+        </div>
+      </details>
+      <p id="edit-error" class="field-error" role="alert" hidden></p>
+      <button class="main-button" type="submit">Save changes</button>
+      <button class="quiet small close" type="button" data-close>Cancel</button>
+    </form>
+  </dialog>
+
+  <!-- Opens from the "Message" button. -->
+  <dialog id="write" class="glass window" aria-labelledby="write-title">
+    <form id="write-form">
+      <h2 id="write-title"></h2>
+      <label for="draft">Your message. Change anything you like.</label>
+      <textarea id="draft" rows="6"></textarea>
+      <button id="copy" class="main-button" type="submit">Copy message</button>
+      <p id="copy-status" class="copy-status" role="status"></p>
+      <button class="quiet small close" type="button" data-close>Close</button>
     </form>
   </dialog>
 

@@ -54,17 +54,23 @@ function fontReady() {
   return document.fonts.load('500 48px "Atkinson Hyperlegible Next"').catch(() => {});
 }
 
-// ---------- Names ----------
+// ---------- Card parts ----------
 
-// Make long names smaller so they fit on one line. --smallest (set in the CSS next to
-// .name) is how far they can shrink, like .5 for half size. After that they wrap.
+function makeTags(skills) {
+  const list = make("ul", "tags");
+  for (const skill of skills) list.append(make("li", "tag", skill));
+  return list;
+}
+
+// Make long names smaller so they fit on one line. They stop at --smallest (set in
+// the CSS next to .name) and wrap onto a second line instead.
 function fitNames(root = document) {
   for (const name of root.querySelectorAll(".name")) {
     name.style.fontSize = "";
     name.style.whiteSpace = "nowrap";
     const style = getComputedStyle(name);
     const size = parseFloat(style.fontSize);
-    const smallest = size * (parseFloat(style.getPropertyValue("--smallest")) || 0.5);
+    const smallest = parseFloat(style.getPropertyValue("--smallest")) || size / 2;
     const shrink = Math.min(1, name.clientWidth / name.scrollWidth);
     name.style.whiteSpace = "";
     if (shrink < 1) name.style.fontSize = `${Math.max(smallest, size * shrink * 0.98)}px`;

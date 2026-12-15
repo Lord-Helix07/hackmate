@@ -1,15 +1,16 @@
 """Finds teammates by asking Cognee, our memory.
 
-1. Cognee picks the people, the links between them, and the reasons (memory_store.py).
+1. Cognee picks the people and the reasons, and suggests who connects them (memory_store.py).
 2. This file checks every pick against the cards, so a made-up person, project or
-   link never reaches the page.
+   link never reaches the page. If Cognee's chain is missing or has a wrong link,
+   Python finds the shortest real chain from the project history instead.
 3. Python works out the score, so the same facts always give the same number.
 
 There is no backup answer without Cognee. If memory is down, the page says so.
 """
 
 from . import memory_store
-from .profiles import find_user, load_cards, missing_role, projects_of, teammates_of
+from .profiles import find_path, find_user, load_cards, missing_role, projects_of, teammates_of
 
 # How the score adds up to 100.
 HAS_SKILL = 40
@@ -30,7 +31,7 @@ async def find_match(user, request):
         if person is None or pick.name in seen or not can_suggest(cards, me, person):
             continue
         seen.add(pick.name)
-        path = checked_path(cards, user, pick)
+        path = checked_path(cards, user, pick) or find_path(cards, user, pick.name)
         matches.append({
             "name": pick.name,
             "score": score(cards, me, person, path, request),

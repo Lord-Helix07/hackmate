@@ -229,6 +229,47 @@ def save_profile(form):
         return {**user, "past_projects": profiles.past_projects(cards, name)}
 
 
+def update_profile(name, form):
+    """Change someone's card. Same checks as signing up, but the name stays the same."""
+    with profiles.FILE_LOCK:
+        cards = profiles.load_cards()
+        user = profiles.find_user(cards, name)
+        form = {**form, "name": name}
+
+        keep = form.get("status") == "keep"  # like "not attending", which the form doesn't offer
+        today = check_today(cards, {**form, "status": "looking"} if keep else form)
+        if keep:
+            today.update(status_today=user["status_today"], team_today=user["team_today"])
+        answers = {**check_skills(cards, form), **check_about(cards, form), **check_projects(cards, form)}
+
+        # Take them off projects they removed. Their teammates keep the project.
+        leaving = form.get("remove") or []
+        if not isinstance(leaving, list):
+            raise ProfileError("That didn't come through properly. Try again.", "projects")
+        for project in cards["projects"]:
+            if project["name"] in leaving:
+                project["built_by"].pop(name, None)
+        cards["projects"] = [p for p in cards["projects"] if p["built_by"]]
+
+        mine = {p["name"].casefold() for p in profiles.projects_of(cards, name)}
+        for project in answers["past_projects"]:
+            if project["name"].casefold() in mine:
+                raise ProfileError("That project is already on your card.", "project-name")
+            add_project(cards, name, project)
+
+        projects = profiles.projects_of(cards, name)
+        attended = list(dict.fromkeys(p["submitted_to"] for p in projects))
+        count = len(attended)
+        record = "first hackathon" if not count else f"{count} hackathon{'' if count == 1 else 's'}"
+        user.update(
+            skills=answers["skills"], interests=answers["interests"], goal=answers["goal"],
+            experience=f"{today['who']}, {record}", status_today=today["status_today"],
+            team_today=today["team_today"], projects=[p["name"] for p in projects], attended=attended,
+        )
+        write_cards(cards)
+        return {**user, "past_projects": profiles.past_projects(cards, name), "updated": True}
+
+
 def add_project(cards, name, project):
     """Join a project that's already in cards.json, or add a new one."""
     for known in cards["projects"]:
