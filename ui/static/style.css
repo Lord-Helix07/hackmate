@@ -1,0 +1,181 @@
+/* HackMate: name badges laid out on a green tablecloth.
+   Shared by both pages. The home page adds home.css. */
+
+@font-face {
+  font-family: "Anybody";
+  src: url("fonts/anybody.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+}
+
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+}
+
+:root {
+  --cloth: #14503f;
+  --cloth-dark: #0c382c;
+  --paper: #ffffff;
+  --ink: #10291f;
+  --ink-soft: #42594f;
+  --marigold: #ffb81c;   /* "looking for a team", and later the lanyards */
+  --mint: #cfe6da;
+
+  --slot-width: 76px;
+  --slot-height: 18px;
+  --slot-top: 20px;
+  /* Empty cloth above every row. Lanyard strings will run through here. */
+  --lanyard-room: 72px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 40px clamp(20px, 4vw, 64px) 80px;
+  background: var(--cloth);
+  color: var(--paper);
+  font: 500 22px/1.4 "Atkinson Next", "Segoe UI", sans-serif;
+}
+
+ul { list-style: none; }
+
+:focus-visible { outline: 5px solid var(--marigold); outline-offset: 4px; }
+
+/* ---------- Top of the page ---------- */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 56px;
+}
+
+h1 {
+  font: 800 clamp(48px, 6vw, 88px)/1 "Anybody", "Arial Black", sans-serif;
+  font-stretch: 90%;
+  letter-spacing: -0.02em;
+}
+
+.top p { flex: 1 1 420px; max-width: 34em; font-size: 24px; }
+
+.message { margin-top: 48px; font-size: 26px; }
+
+.message.error {
+  max-width: 34em;
+  padding: 24px 28px;
+  border-left: 12px solid #d92b1c;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- The badge ---------- */
+
+.table {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--lanyard-room) 32px;
+  margin-top: 48px;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  /* On the outer box, so the shadow follows the punched slot too. */
+  filter: drop-shadow(0 3px 2px rgb(4 28 20 / .45));
+  transition: translate .15s ease-out;
+}
+
+a.badge:hover, button.badge:hover { translate: 0 -8px; }
+
+.paper {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 60px 24px 26px;
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+
+  /* Punch a real hole: the cloth behind shows through. */
+  --hole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 18'%3E%3Crect width='76' height='18' rx='9'/%3E%3C/svg%3E");
+  mask:
+    var(--hole) 50% var(--slot-top) / var(--slot-width) var(--slot-height) no-repeat exclude,
+    linear-gradient(#000 0 0);
+}
+
+.name {
+  overflow: hidden;
+  font: 800 84px/1 "Anybody", "Arial Black", sans-serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.name > * { display: inline-block; }
+
+.badge:focus-visible { outline: none; }
+.badge:focus-visible .paper { box-shadow: inset 0 0 0 7px var(--marigold); }
+
+.experience { margin-top: 6px; text-wrap: balance; font-size: 21px; color: var(--ink-soft); }
+
+/* ---------- Skill stickers ---------- */
+
+.stickers { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+.sticker {
+  padding: 5px 16px 7px;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  background: #dfe5e2;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+  /* The thin edge of a peeled sticker sitting on the badge. */
+  box-shadow: 0 1px 3px rgb(16 41 31 / .55);
+  rotate: -1.5deg;
+}
+
+.sticker:nth-child(even) { rotate: 2deg; }
+
+.sticker[data-skill="frontend"] { background: #7cc8f5; border-radius: 99px; }
+.sticker[data-skill="backend"] { background: #10291f; color: #fff; border-radius: 4px; }
+.sticker[data-skill="design"] { background: #ff9dbb; border-radius: 24px 24px 24px 4px; }
+.sticker[data-skill="data"] { background: #a5dc6c; border-radius: 4px 22px 4px 22px; }
+.sticker[data-skill="machine learning"] { background: #1f48c4; color: #fff; border-radius: 12px; }
+.sticker[data-skill="mobile"] { background: #ff8b45; border-radius: 14px; }
+.sticker[data-skill="cloud"] { background: #c3ece6; border-radius: 28px 28px 10px 10px; }
+.sticker[data-skill="hardware"] { background: #b5281b; color: #fff; border-radius: 4px; }
+
+/* ---------- Status ribbon ---------- */
+
+.ribbon {
+  --tooth: 12px;
+  margin: -8px 24px 0;
+  padding: 18px 12px calc(10px + var(--tooth));
+  background: var(--mint);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  /* Zigzag bottom edge, like ribbon cut with pinking shears. */
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(2 * var(--tooth)) var(--tooth) repeat-x;
+}
+
+.ribbon[data-kind="looking"] { background: var(--marigold); }
+.ribbon[data-kind="new"] { background: #7cc8f5; }
+.ribbon[data-kind="away"] { background: var(--cloth-dark); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .badge { transition: none; }
+}

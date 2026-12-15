@@ -1,0 +1,265 @@
+/* The home page. Badges, stickers and ribbons come from style.css. */
+
+body { padding-top: 20px; }
+
+.switch { display: inline-block; color: #fff; font-size: 20px; text-underline-offset: 4px; }
+
+.home {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 48px;
+  margin-top: 16px;
+}
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; align-content: start; }
+
+.main > section > h2 {
+  font: 800 40px/1.1 "Anybody", "Arial Black", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.main > section > h2 + p { margin-top: 8px; }
+
+.none { color: var(--ink-soft); }
+
+.big-button {
+  padding: 18px 28px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--marigold);
+  color: var(--ink);
+  font: 800 28px/1.1 "Anybody", "Arial Black", sans-serif;
+  cursor: pointer;
+}
+
+.big-button:hover { background: #ffcb57; }
+
+/* ---------- Left column ---------- */
+
+.side { position: sticky; top: 16px; align-self: start; display: grid; gap: 18px; }
+.side .badge { height: auto; }
+.side .name { font-size: 88px; }
+.side section { margin-top: 14px; }
+.side section h2 { font-size: 19px; font-weight: 600; line-height: 1.3; color: var(--ink-soft); }
+.side section p { font-size: 23px; line-height: 1.3; }
+.side .big-button { font-size: 32px; font-stretch: 78%; white-space: nowrap; }
+.side .big-button:focus-visible { outline-color: #fff; }
+
+/* ---------- The record ---------- */
+
+.paper-sheet { padding: 28px 32px 30px; border-radius: 18px; background: var(--paper); color: var(--ink); }
+
+.counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+.count h2 { font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--ink-soft); }
+.count b { display: block; font: 800 60px/1 "Anybody", "Arial Black", sans-serif; color: var(--ink); }
+.count ul { margin-top: 10px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.count li + li { margin-top: 4px; }
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 2px solid var(--mint);
+}
+
+.skill-group h2 { font-size: 24px; font-weight: 800; }
+.skill-group small { font-size: 19px; font-weight: 500; color: var(--ink-soft); }
+.skill-group .stickers { margin-top: 10px; }
+
+/* Listed skills are empty outlines: a sticker they haven't earned yet. */
+.listed .sticker[class] {
+  border: 3px dashed #6f857b;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+/* ---------- Best matches ---------- */
+
+.placeholder-note {
+  width: fit-content;
+  margin-top: 12px;
+  padding: 6px 14px 8px;
+  border: 2px dashed currentColor;
+  border-radius: 8px;
+  font-size: 19px;
+}
+
+.matches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+#matches .message { margin-top: 20px; }
+
+button.badge { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.matches .paper { padding-inline: 20px; }
+.matches .name { font-size: 76px; }
+.matches .ribbon { margin-inline: 20px; font-size: 25px; }
+.connects { margin-top: 6px; font-size: 21px; line-height: 1.3; }
+
+/* ---------- Strings and mini badges ---------- */
+
+.sideways { overflow-x: auto; }
+
+.network { position: relative; min-width: 640px; padding: 20px 0 12px; }
+.network-row { display: flex; justify-content: space-evenly; gap: 16px; }
+.network-row + .network-row { margin-top: 124px; }
+
+.mini { width: 150px; filter: drop-shadow(0 2px 2px rgb(4 28 20 / .45)); }
+
+.mini .paper {
+  --slot-width: 46px;
+  --slot-height: 11px;
+  --slot-top: 10px;
+  padding: 30px 14px 12px;
+  border-radius: 12px;
+}
+
+.mini .name { font-size: 42px; }
+.mini.me .paper { background: var(--marigold); }
+
+.strings {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+}
+
+.strap-edge { stroke: #b97a00; stroke-width: 13; }
+.strap { stroke: var(--marigold); stroke-width: 9; }
+.strap-stitch { stroke: #b97a00; stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+.tag {
+  position: absolute;
+  z-index: 3;
+  translate: -50% -50%;
+  padding: 2px 10px 4px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Read aloud by screen readers, but not shown. */
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Past projects ---------- */
+
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 20px; }
+.project h3 { font: 800 34px/1.15 "Anybody", "Arial Black", sans-serif; }
+.project > p { margin-top: 4px; line-height: 1.3; }
+.project dl { margin-top: 10px; font-size: 21px; line-height: 1.3; }
+.project dt { margin-top: 10px; font-size: 19px; color: var(--ink-soft); }
+.project dd { font-weight: 600; }
+
+/* ---------- Windows ---------- */
+
+.window {
+  width: min(1120px, 100% - 40px);
+  max-width: none;
+  max-height: calc(100% - 40px);
+  margin: auto;
+  border: 0;
+  border-radius: 28px;
+  background: none;
+  overflow-y: auto;
+}
+
+.window::backdrop { background: rgb(8 38 29 / .88); }
+.window > .paper { padding: 60px 48px 32px; border-radius: 28px; --slot-width: 114px; --slot-height: 27px; }
+.window[open] { animation: pick-up .22s ease-out; }
+
+@keyframes pick-up {
+  from { transform: translateY(60px) scale(.85); }
+}
+
+.close {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  padding: 8px 18px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.close:hover { background: var(--cloth); }
+
+.window :is(button, input, textarea):focus-visible { outline-color: #1f48c4; outline-offset: 2px; }
+
+.match-top { display: flex; align-items: center; gap: 48px; }
+.match-top .name { flex: 1; min-width: 0; font-size: 108px; }
+.match-top .ribbon { margin: 0; padding-inline: 32px; font-size: 30px; }
+#match-content > .stickers { margin-top: 8px; }
+.no-path { margin-top: 20px; font-size: 24px; }
+
+/* Straps arch above the row, so leave room at the top. */
+.chain {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 60px 4px 8px;
+}
+
+.chain .mini { flex: 0 1 190px; min-width: 124px; }
+.chain .mini .paper { background: var(--mint); }
+.chain .mini.me .paper { background: var(--marigold); }
+.chain .tag { font-size: 18px; }
+
+.match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 20px; }
+.match-columns h3 { font-size: 24px; font-weight: 800; }
+.reasons ul { display: grid; gap: 8px; margin-top: 4px; padding-left: 24px; list-style: disc; line-height: 1.3; }
+
+.message-area { display: grid; align-content: start; gap: 12px; }
+.message-area label { font-size: 20px; font-weight: 600; }
+
+.window :is(input, textarea) {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--ink-soft);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.35;
+}
+
+#ask { max-width: 760px; }
+.ask { display: grid; gap: 14px; }
+.ask h2 { font: 800 48px/1.1 "Anybody", "Arial Black", sans-serif; }
+.window .ask input { font-size: 28px; }
+.field-error { color: #b5281b; font-weight: 700; }
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1100px) {
+  .home { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; max-width: 460px; }
+}
+
+@media (max-width: 720px) {
+  .counts { grid-template-columns: 1fr 1fr; }
+  .skill-groups, .matches, .projects, .match-columns { grid-template-columns: minmax(0, 1fr); }
+  .window > .paper { padding: 116px 24px 28px; }
+  .close { top: 60px; left: 24px; right: auto; }
+  .match-top { flex-direction: column; align-items: stretch; gap: 8px; }
+  .match-top .name { flex: none; font-size: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window[open] { animation: none; }
+}

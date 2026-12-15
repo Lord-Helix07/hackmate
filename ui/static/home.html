@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HackMate</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/home.css">
+  <script src="/static/common.js" defer></script>
+  <script src="/static/strings.js" defer></script>
+  <script src="/static/home.js" defer></script>
+</head>
+<body>
+  <a class="switch" href="/">Not you? Pick another badge</a>
+  <p id="message" class="message" role="status">Getting your badge…</p>
+
+  <!-- home.js fills in the empty elements below. -->
+  <main id="home" class="home" hidden>
+    <div class="side">
+      <div id="my-badge" class="badge"></div>
+      <button id="find" class="big-button" type="button">Find a teammate</button>
+    </div>
+
+    <div class="main">
+      <section id="record" class="paper-sheet" aria-label="Your record"></section>
+
+      <section id="matches" aria-labelledby="matches-title">
+        <h2 id="matches-title">Best matches</h2>
+        <p id="matches-for" hidden></p>
+        <p id="placeholder-note" class="placeholder-note" hidden>Placeholder: these scores are made up until Cognee is connected.</p>
+        <p id="matches-message" class="message" role="status" hidden></p>
+        <ul id="matches-list" class="matches"></ul>
+      </section>
+
+      <section aria-labelledby="network-title">
+        <h2 id="network-title">Your network</h2>
+        <p id="network-intro"></p>
+        <div id="network-scroller" class="sideways"><div id="network" class="network"></div></div>
+      </section>
+
+      <section aria-labelledby="projects-title">
+        <h2 id="projects-title">Past projects</h2>
+        <div id="projects"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Opens from the "Find a teammate" button. -->
+  <dialog id="ask" class="window" aria-labelledby="ask-title">
+    <form id="ask-form" class="paper ask" novalidate>
+      <h2 id="ask-title"><label for="ask-text">Who do you need?</label></h2>
+      <p id="ask-hint">Name a skill, like “a frontend teammate” or “someone who does design”.</p>
+      <input id="ask-text" type="text" maxlength="200" autocomplete="off" aria-describedby="ask-hint ask-error">
+      <p id="ask-error" class="field-error" role="alert" hidden></p>
+      <button class="big-button" type="submit">Find matches</button>
+      <button class="close" type="button" data-close>Cancel</button>
+    </form>
+  </dialog>
+
+  <!-- Opens when someone clicks a match. -->
+  <dialog id="match" class="window" aria-labelledby="match-name">
+    <div class="paper">
+      <button class="close" type="button" data-close>Back to your page</button>
+      <div id="match-content"></div>
+    </div>
+  </dialog>
+
+  <noscript><p class="message">HackMate needs JavaScript turned on to show your page.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who are you? | HackMate</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/common.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Who are you?</h1>
+    <p>Find your badge and pick it up. HackMate uses the people you’ve already worked with to help you find a new teammate.</p>
+  </header>
+
+  <main>
+    <p id="message" class="message" role="status">Laying out the badges…</p>
+    <!-- app.js adds one badge per person here. -->
+    <ul id="table" class="table"></ul>
+  </main>
+
+  <noscript><p class="message">HackMate needs JavaScript turned on to show the badges.</p></noscript>
+</body>
+</html>
