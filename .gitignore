@@ -5,3 +5,10 @@ __pycache__/
 *.pyc
 
 memory/
+
+# Knowledge cards stay on this machine. The site builds the graph from the
+# local copies; they are not part of the GitHub repo.
+people/*.json
+data/users.json
+data/hackathons.json
+data/projects.json

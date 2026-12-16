@@ -1,42 +1,52 @@
-"""Everything we work out about a person from ui_data/cards.json.
+"""Everything the page knows about a person, read from the knowledge graph.
 
-Nothing here is typed in by hand: change cards.json and every page changes too.
+The graph is built from the cards stored for Cognee. The sample deck in
+ui_data/cards.json is not used.
 """
 
-import json
-import pathlib
 import re
-import threading
+import sys
+from pathlib import Path
 from collections import deque
 
-CARDS_FILE = pathlib.Path(__file__).parent.parent / "ui_data" / "cards.json"
+_AGENTS = Path(__file__).resolve().parents[2] / "AgenticAI2"
+if str(_AGENTS) not in sys.path:
+    sys.path.insert(0, str(_AGENTS))
 
-# Held while reading or saving, so nobody reads the file halfway through a save.
-FILE_LOCK = threading.RLock()
+from hackmate.agents.hacker_profile.descriptions import BUILD_DESCRIPTIONS
+from hackmate.site_graph import GraphError, _LOCK, catalog
+
+# Held while saving, so a new card is added to the graph in one piece.
+FILE_LOCK = _LOCK
 
 
 class CardsError(Exception):
-    """cards.json can't be used. The message is safe to show on the page."""
+    """The knowledge graph can't be used. The message is safe to show on the page."""
 
 
-# ---------- Reading the data ----------
+# ---------- Reading the graph ----------
 
 def load_cards():
+    """The stored deck behind the graph, for the form that adds a person."""
     try:
-        with FILE_LOCK:
-            cards = json.loads(CARDS_FILE.read_text(encoding="utf-8"))
-        # All of these must be there.
-        cards["users"], cards["projects"], cards["hackathons"], cards["today"]["name"]
-        return cards
-    except FileNotFoundError:
-        raise CardsError("The file ui_data/cards.json is missing.")
-    except (ValueError, KeyError, TypeError):
-        raise CardsError("The file ui_data/cards.json isn't in the expected format.")
+        loaded = catalog()
+    except GraphError as exc:
+        raise CardsError(str(exc)) from exc
+    deck = loaded.deck
+    today = deck.get("today")
+    if not isinstance(today, dict) or not str(today.get("name") or "").strip():
+        deck["today"] = {"name": loaded.event_name()}
+    return deck
 
 
 def find_user(cards, name):
-    """The person with this name, or None."""
-    return next((user for user in cards["users"] if user["name"] == name), None)
+    """The person with this name, read from the graph, or None."""
+    if not isinstance(name, str) or not name.strip():
+        return None
+    try:
+        return catalog().user_view(name)
+    except GraphError as exc:
+        raise CardsError(str(exc)) from exc
 
 
 # ---------- One badge ----------
@@ -77,8 +87,11 @@ def make_badge(user):
 # ---------- Past projects and what they prove ----------
 
 def projects_of(cards, name):
-    """Every project this person helped build."""
-    return [p for p in cards["projects"] if name in p.get("built_by", {})]
+    """Every project this person helped build, from the built edges."""
+    try:
+        return catalog().projects_of(name)
+    except GraphError as exc:
+        raise CardsError(str(exc)) from exc
 
 
 def past_projects(cards, name):
@@ -98,12 +111,17 @@ def past_projects(cards, name):
 
 
 def prizes_of(cards, name):
-    """Projects that won something. Being a finalist is not a prize."""
+    """Projects that placed or won something. Being a finalist is not a prize."""
     return [
         {"project": p["name"], "prize": p["result"]}
         for p in projects_of(cards, name)
-        if p.get("result", "").lower().startswith("won")
+        if _is_prize(p.get("result", ""))
     ]
+
+
+def _is_prize(result):
+    text = (result or "").lower()
+    return text.startswith(("won", "1st", "2nd", "3rd"))
 
 
 def highlight_of(cards, name):
@@ -114,21 +132,22 @@ def highlight_of(cards, name):
     ]
     if not results:
         return ""
-    result, hackathon = sorted(results, key=lambda r: not r[0].lower().startswith("won"))[0]
+    result, hackathon = sorted(results, key=lambda r: not _is_prize(r[0]))[0]
     return f"{result} at {hackathon}" if hackathon else result
 
 
 def hackathons_of(cards, user):
     """Hackathons on their badge, plus any from projects teammates added later."""
-    from_projects = [p["submitted_to"] for p in projects_of(cards, user["name"])]
-    return list(dict.fromkeys(user.get("attended", []) + from_projects))
+    from_projects = [p["submitted_to"] for p in projects_of(cards, user["name"]) if p.get("submitted_to")]
+    attended = [name for name in user.get("attended", []) if name]
+    return list(dict.fromkeys(attended + from_projects))
 
 
 def split_skills(cards, user):
     """Proven = they had that role in a past project. Listed = no project yet."""
     proven = []
     for project in projects_of(cards, user["name"]):
-        role = project["built_by"][user["name"]]
+        role = (project["built_by"].get(user["name"]) or "").strip()
         if role and role not in proven:
             proven.append(role)
     listed = [skill for skill in user.get("skills", []) if skill not in proven]
@@ -204,15 +223,31 @@ def editable(user):
     }
 
 
+def describe_build(name):
+    """The official build name and the sentence that always goes with it."""
+    if not isinstance(name, str) or not name.strip():
+        return "", ""
+    for label, description in BUILD_DESCRIPTIONS.items():
+        if label.casefold() == name.strip().casefold():
+            return label, description
+    return name.strip(), ""
+
+
 def home_page(cards, user):
     name = user["name"]
+    event = cards.get("today", {}).get("name") or catalog().event_name()
+    build, description = describe_build(user.get("build") or "")
     return {
         "badge": make_badge(user),
         "interests": user.get("interests", []),
         "goal": user.get("goal", ""),
+        "profile": user.get("profile", ""),
+        "build": build,
+        "build_description": description,
+        "rating": user.get("rating") if isinstance(user.get("rating"), int) else None,
         "edit": editable(user),
         # "Loft Hacks 2026" -> "Loft Hacks"
-        "event": re.sub(r"\s+\d{4}$", "", cards["today"]["name"]),
+        "event": re.sub(r"\s+\d{4}$", "", event),
         "request": default_request(user),
         "hackathons": hackathons_of(cards, user),
         "prizes": prizes_of(cards, name),

@@ -8,11 +8,12 @@ can never damage the cards. The file changes after every swipe and looks like th
 
 import json
 import os
+import pathlib
 from datetime import datetime
 
 from . import profiles
 
-CHOICES_FILE = profiles.CARDS_FILE.with_name("choices.json")
+CHOICES_FILE = pathlib.Path(__file__).parent.parent / "ui_data" / "choices.json"
 
 
 class ChoicesError(Exception):

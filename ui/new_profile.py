@@ -1,11 +1,9 @@
-"""Checks the "Create your card" form and saves new people to cards.json.
+"""Checks the "Create your card" form and saves new people to the knowledge graph.
 
 Everything typed in the form is treated as unsafe. Each piece is checked here,
 on the server, because checks in the browser can be skipped.
 """
 
-import json
-import os
 import unicodedata
 
 from . import profiles
@@ -192,9 +190,20 @@ def check_step(cards, step, form):
 
 # ---------- Saving ----------
 
+def _mine(cards, name):
+    """Projects this person is on in the deck being edited.
+
+    The graph is rebuilt only after the save, so it does not see these edits yet.
+    """
+    return [
+        project for project in cards["projects"]
+        if isinstance(project.get("built_by"), dict) and name in project["built_by"]
+    ]
+
+
 def save_profile(form):
-    """Check the whole form, add the person to cards.json, and return their profile."""
-    with profiles.FILE_LOCK:  # one save at a time, so nobody's badge gets lost
+    """Check the whole form, add the person to the graph, and return their profile."""
+    with profiles.FILE_LOCK:  # one save at a time, so nobody's card gets lost
         cards = profiles.load_cards()
         answers = {}
         for check in STEPS.values():
@@ -203,14 +212,20 @@ def save_profile(form):
         name = answers["name"]
         # Someone may have listed this person as a teammate already. Use one spelling.
         for project in cards["projects"]:
+            built_by = project.get("built_by")
+            if not isinstance(built_by, dict):
+                continue
             project["built_by"] = {
                 (name if same(builder, name) else builder): role
-                for builder, role in project["built_by"].items()
+                for builder, role in built_by.items()
             }
         for project in answers["past_projects"]:
             add_project(cards, name, project)
 
-        attended = list(dict.fromkeys(p["submitted_to"] for p in profiles.projects_of(cards, name)))
+        mine = _mine(cards, name)
+        attended = list(dict.fromkeys(
+            project["submitted_to"] for project in mine if project.get("submitted_to")
+        ))
         count = len(attended)
         times = "first hackathon" if count == 0 else f"{count} hackathon{'s' if count > 1 else ''}"
         user = {
@@ -221,7 +236,7 @@ def save_profile(form):
             "experience": f"{answers['who']}, {times}",
             "status_today": answers["status_today"],
             "team_today": answers["team_today"],
-            "projects": [p["name"] for p in profiles.projects_of(cards, name)],
+            "projects": [project["name"] for project in mine],
             "attended": attended,
         }
         cards["users"].append(user)
@@ -233,13 +248,18 @@ def update_profile(name, form):
     """Change someone's card. Same checks as signing up, but the name stays the same."""
     with profiles.FILE_LOCK:
         cards = profiles.load_cards()
-        user = profiles.find_user(cards, name)
+        user = next(
+            (record for record in cards["users"] if isinstance(record, dict) and same(record.get("name", ""), name)),
+            None,
+        )
+        if user is None:
+            raise ProfileError("We can't find your card anymore. Reload the page and log in again.", "name")
         form = {**form, "name": name}
 
         keep = form.get("status") == "keep"  # like "not attending", which the form doesn't offer
         today = check_today(cards, {**form, "status": "looking"} if keep else form)
         if keep:
-            today.update(status_today=user["status_today"], team_today=user["team_today"])
+            today.update(status_today=user.get("status_today"), team_today=user.get("team_today"))
         answers = {**check_skills(cards, form), **check_about(cards, form), **check_projects(cards, form)}
 
         # Take them off projects they removed. Their teammates keep the project.
@@ -247,18 +267,19 @@ def update_profile(name, form):
         if not isinstance(leaving, list):
             raise ProfileError("That didn't come through properly. Try again.", "projects")
         for project in cards["projects"]:
-            if project["name"] in leaving:
-                project["built_by"].pop(name, None)
-        cards["projects"] = [p for p in cards["projects"] if p["built_by"]]
+            built_by = project.get("built_by")
+            if project["name"] in leaving and isinstance(built_by, dict):
+                built_by.pop(name, None)
+        cards["projects"] = [p for p in cards["projects"] if isinstance(p.get("built_by"), dict) and p["built_by"]]
 
-        mine = {p["name"].casefold() for p in profiles.projects_of(cards, name)}
+        mine = {p["name"].casefold() for p in _mine(cards, name)}
         for project in answers["past_projects"]:
             if project["name"].casefold() in mine:
                 raise ProfileError("That project is already on your card.", "project-name")
             add_project(cards, name, project)
 
-        projects = profiles.projects_of(cards, name)
-        attended = list(dict.fromkeys(p["submitted_to"] for p in projects))
+        projects = _mine(cards, name)
+        attended = list(dict.fromkeys(p["submitted_to"] for p in projects if p.get("submitted_to")))
         count = len(attended)
         record = "first hackathon" if not count else f"{count} hackathon{'' if count == 1 else 's'}"
         user.update(
@@ -271,7 +292,7 @@ def update_profile(name, form):
 
 
 def add_project(cards, name, project):
-    """Join a project that's already in cards.json, or add a new one."""
+    """Join a project that's already in the graph, or add a new one."""
     for known in cards["projects"]:
         if same(known["name"], project["name"]) and same(known["submitted_to"], project["hackathon"]):
             break  # same project: keep what's there and just add the people
@@ -295,11 +316,10 @@ def add_project(cards, name, project):
 
 
 def write_cards(cards):
-    """Write a new file first, then swap it in, so a crash can't leave half a file."""
-    new_file = profiles.CARDS_FILE.with_suffix(".tmp")
+    """Rebuild the graph from the deck the form just edited."""
     try:
-        text = json.dumps(cards, indent=2, ensure_ascii=False) + "\n"
-        new_file.write_text(text, encoding="utf-8", newline="\n")
-        os.replace(new_file, profiles.CARDS_FILE)
-    except OSError:
-        raise profiles.CardsError("We couldn't save your card. Check that cards.json isn't open in another program.")
+        profiles.catalog().rebuild()
+    except OSError as exc:
+        raise profiles.CardsError("We couldn't save your card.") from exc
+    except profiles.GraphError as exc:
+        raise profiles.CardsError(str(exc)) from exc

@@ -7,9 +7,9 @@ Run it from the main hackmate folder:
 Then open http://127.0.0.1:8000
 
 The other Python files:
-    profiles.py          works out everything about a person from cards.json
+    profiles.py          works out everything about a person from the knowledge graph
     new_profile.py       checks the "Create your card" form and saves it
-    find_match.py        finds teammates (a placeholder until Cognee is connected)
+    find_match.py        ranks stored people for the swipe deck
     choices.py           saves every swipe to ui_data/choices.json
     remember_profile.py  saves new people to Cognee (a placeholder too)
 """
@@ -27,7 +27,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import find_match as matcher
-from . import choices, new_profile, profiles
+from . import analyze_card, choices, new_profile, profiles
 from . import remember_profile as memory
 
 STATIC_FOLDER = pathlib.Path(__file__).parent / "static"
@@ -100,7 +100,7 @@ def log_out(request: Request, response: Response):
 
 @app.get("/api/form-options")
 def form_options():
-    """Choices for the form, taken from cards.json."""
+    """Choices for the form, taken from the knowledge graph."""
     cards = profiles.load_cards()
     return {
         "skills": sorted({skill for user in cards["users"] for skill in user.get("skills", [])}),
@@ -135,7 +135,7 @@ async def send_to_memory(profile):
     try:
         await call(memory.remember_profile, profile)
     except Exception:
-        # They're already saved in cards.json, so their badge still works.
+        # They're already saved in the graph, so their card still works.
         log.exception("remember_profile failed")
 
 
@@ -147,9 +147,23 @@ def my_page(request: Request):
     return {**profiles.home_page(cards, user), "messaged": choices.messaged_by(user["name"])}
 
 
+@app.post("/api/me/analyze")
+def analyze_me(request: Request):
+    """Choose the build and save the rating for the person who is logged in."""
+    _, user = get_me(request)
+    try:
+        note = analyze_card.analyze_card(user["name"])
+    except analyze_card.AnalyzeError as error:
+        raise HTTPException(400, str(error))
+    page = my_page(request)
+    if note:
+        page["analysis_error"] = note
+    return page
+
+
 @app.post("/api/me/profile")
 def edit_profile(request: Request, later: BackgroundTasks, form: dict = Body()):
-    """Save changes to your own card, in cards.json and then in Cognee."""
+    """Save changes to your own card in the knowledge graph."""
     _, user = get_me(request)
     profile = new_profile.update_profile(user["name"], form)
     later.add_task(send_to_memory, profile)
@@ -178,7 +192,7 @@ async def my_matches(http: Request, request: str = ""):
 
     try:
         found = await call(matcher.find_match, user["name"], request)
-        return [check_match(cards, match) for match in found[:5]]
+        return [check_match(cards, match) for match in found]
     except Exception:
         # The details go in the terminal, not on the page.
         log.exception("find_match failed")
@@ -191,7 +205,7 @@ def check_match(cards, match):
     """Add the person's badge, and fail early if something is missing."""
     person = profiles.find_user(cards, match["name"])
     if person is None:
-        raise ValueError(f"find_match returned someone who isn't in cards.json: {match['name']!r}")
+        raise ValueError(f"find_match returned someone who isn't in the knowledge graph: {match['name']!r}")
 
     is_new = not profiles.projects_of(cards, match["name"])
     score = match["score"]
@@ -200,8 +214,7 @@ def check_match(cards, match):
         "is_new": is_new,
         "highlight": profiles.highlight_of(cards, match["name"]),
         "built": profiles.past_projects(cards, match["name"]),
-        # New people never get a score, so nobody looks bad for being new.
-        "score": None if is_new or score is None else round(score),
+        "score": None if score is None else round(score),
         "reasons": [str(reason) for reason in match["reasons"]],
         "message": str(match["message"]),
         "path": [{key: str(s[key]) for key in ("from", "to", "project")} for s in match["path"]],

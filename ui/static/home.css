@@ -92,6 +92,10 @@ body.in #lines { opacity: .5; }
 .my-own { min-height: clamp(340px, 48vh, 480px); animation: land .6s cubic-bezier(.2, 1.5, .4, 1); }
 @keyframes land { from { transform: translateY(50px) rotate(-6deg); opacity: 0; } }
 .highlight.plain::before { content: none; }
+.build-name { margin-top: 8px; font-size: 22px; font-weight: 800; line-height: 1.2; }
+.build-text { margin-top: 6px; font-size: 16px; font-weight: 500; line-height: 1.35; }
+.analyze { align-self: flex-start; margin-top: 14px; padding: 8px 18px 10px; border: 0; border-radius: 99px; background: var(--dark); color: var(--color); font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; }
+.analyze:disabled { cursor: wait; opacity: .7; }
 .record { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 22px 34px; padding: 28px 34px; border-radius: 32px; background: var(--dark); }
 .facts { min-width: 0; overflow-wrap: anywhere; }
 .facts:first-child { grid-column: 1 / -1; }

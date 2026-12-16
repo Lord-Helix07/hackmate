@@ -74,8 +74,17 @@ function fillMyProfile() {
   const print = makeSvg("svg", { class: "print", "aria-hidden": "true" });
   drawFingerprint(print, badge.name, badge.skills.length + hackathons.length + projects.length + network.teammates.length, "");
   print.removeAttribute("role");
-  card.append(make("h2", "name", badge.name), make("p", "experience", badge.experience), makeTags(badge.skills),
-    make("p", "highlight plain", badge.ribbon.text), print);
+  card.append(make("h2", "name", badge.name));
+  const build = make("div", "build");
+  if (me.build) {
+    build.append(make("p", "build-name", me.build), make("p", "build-text", me.build_description));
+  } else {
+    build.append(make("p", "build-text", "Your build shows up here after you analyze."));
+  }
+  card.append(build, makeTags(badge.skills));
+  if (typeof me.rating === "number") card.append(make("p", "highlight plain", `Rating ${me.rating}`));
+  else card.append(analyzeButton());
+  card.append(print);
 
   const record = make("div", "record");
   const withWho = (p) => (p.teammates.length ? ` with ${joinNames(p.teammates)}` : "");
@@ -87,6 +96,26 @@ function fillMyProfile() {
     makeList("Reached out to", me.messaged.length ? [[joinNames(me.messaged), ""]] : [], "Nobody yet."),
   );
   $("my-profile").replaceChildren(card, record);
+}
+
+function analyzeButton() {
+  const button = make("button", "analyze", "Analyze");
+  button.type = "button";
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    button.textContent = "Analyzing…";
+    try {
+      const page = await getData("/api/me/analyze", {});
+      me = page;
+      fillMyProfile();
+      if (page.analysis_error) $("search-text").textContent = page.analysis_error;
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = "Analyze";
+      $("search-text").textContent = error.message;
+    }
+  });
+  return button;
 }
 
 // The button says what's next: meet your matches, or go back to them.
