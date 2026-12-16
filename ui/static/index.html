@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HackMate</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/start.css">
+  <link rel="stylesheet" href="/static/home.css">
+  <script src="/static/lines.js" defer></script>
+  <script src="/static/common.js" defer></script>
+  <script src="/static/strings.js" defer></script>
+  <script src="/static/fingerprint.js" defer></script>
+  <script src="/static/home.js" defer></script>
+  <script src="/static/create.js" defer></script>
+  <script src="/static/start.js" defer></script>
+</head>
+<body>
+
+  <!-- The moving background, behind every screen. Drawn by lines.js. -->
+  <canvas id="lines" aria-hidden="true"></canvas>
+
+  <!-- ==================== LOCK SCREEN AND LOGIN ==================== -->
+  <div id="gate" class="gate" data-face="lock" hidden>
+
+    <button id="face-lock" class="face-lock" type="button" aria-label="HackMate. Click or press any key to log in.">
+      <span class="logo" aria-hidden="true"><span id="typed"></span><i id="caret" class="caret"></i></span>
+      <span id="clock" class="clock"></span>
+      <span class="under"><span id="date"></span><span id="hint" class="hint wait">Click or press any key</span></span>
+    </button>
+
+    <form id="face-login" class="glass face-login" novalidate hidden>
+      <h1>HackMate</h1>
+      <p class="tagline">Find your next teammate through people you trust.</p>
+      <label for="login-name">Your name</label>
+      <input id="login-name" type="text" maxlength="30" autocomplete="off" spellcheck="false" aria-describedby="login-error">
+      <p id="login-error" class="field-error" role="alert" hidden></p>
+      <button class="main-button" type="submit">Log in</button>
+      <button id="start-create" class="quiet" type="button">Create your card</button>
+      <small>Demo login. No passwords.</small>
+    </form>
+
+    <form id="face-create" class="glass face-create" novalidate hidden>
+      <p class="step-count"><span id="step-text"></span> <span class="dots" id="dots" aria-hidden="true"></span></p>
+
+      <div class="step" data-step="name">
+        <h2>What’s your name?</h2>
+        <label for="new-name">This goes on your card</label>
+        <input id="new-name" name="name" type="text" maxlength="30" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="step" data-step="skills" hidden>
+        <h2>What can you do?</h2>
+        <fieldset>
+          <legend>Pick your skills</legend>
+          <div id="skill-choices" class="choices"></div>
+        </fieldset>
+        <label for="other-skills">Anything else? Use commas between skills. <small>Optional</small></label>
+        <input id="other-skills" name="skills" type="text" maxlength="120" autocomplete="off">
+      </div>
+
+      <div class="step" data-step="about" hidden>
+        <h2>What are you into?</h2>
+        <label for="new-interests">Interests, with commas between them</label>
+        <input id="new-interests" name="interests" type="text" maxlength="200" placeholder="music, climate" autocomplete="off">
+        <label for="new-goal">Your goal</label>
+        <input id="new-goal" name="goal" type="text" maxlength="100" placeholder="Ship something people use" autocomplete="off">
+      </div>
+
+      <div class="step" data-step="today" hidden>
+        <h2>Where are you at?</h2>
+        <fieldset>
+          <legend>Which describes you best?</legend>
+          <div id="experience-choices" class="choices"></div>
+        </fieldset>
+        <fieldset>
+          <legend>What’s your status today?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="status" value="looking"><span>Looking for a team</span></label>
+            <label class="choice"><input type="radio" name="status" value="open"><span>On a team that needs someone</span></label>
+            <label class="choice"><input type="radio" name="status" value="full"><span>On a full team</span></label>
+          </div>
+        </fieldset>
+        <div class="pair">
+          <div id="team-box" hidden>
+            <label for="new-team">Your team’s name</label>
+            <input id="new-team" name="team" type="text" maxlength="30" autocomplete="off">
+          </div>
+          <div id="needs-box" hidden>
+            <label for="new-needs">Who does it need?</label>
+            <select id="new-needs" name="needs"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" data-step="projects" hidden>
+        <h2>What have you built?</h2>
+        <p id="projects-hint">Add projects from past hackathons. They’re how we connect you to people. If this is your first, skip ahead.</p>
+        <ul id="added-projects" class="added"></ul>
+        <button id="open-project" class="quiet small" type="button">Add a project</button>
+
+        <div id="project-fields" hidden>
+          <div class="pair">
+            <div>
+              <label for="project-name">Project name</label>
+              <input id="project-name" name="project-name" type="text" maxlength="30" autocomplete="off">
+            </div>
+            <div>
+              <label for="project-hackathon">Hackathon</label>
+              <input id="project-hackathon" name="project-hackathon" type="text" maxlength="40" list="hackathons" autocomplete="off">
+              <datalist id="hackathons"></datalist>
+            </div>
+            <div>
+              <label for="project-role">Your role</label>
+              <select id="project-role" name="project-role"></select>
+            </div>
+            <div>
+              <label for="project-teammates">Teammates, with commas</label>
+              <input id="project-teammates" name="project-teammates" type="text" maxlength="200" autocomplete="off" spellcheck="false">
+            </div>
+            <div>
+              <label for="project-result">Result</label>
+              <select id="project-result" name="project-result">
+                <option value="">Choose one</option>
+                <option value="won">Won a prize</option>
+                <option>Finalist</option>
+                <option>Did not place</option>
+              </select>
+            </div>
+            <div id="prize-box" hidden>
+              <label for="project-prize">Which prize?</label>
+              <input id="project-prize" name="project-prize" type="text" maxlength="50" placeholder="best design" autocomplete="off">
+            </div>
+          </div>
+          <div class="project-buttons">
+            <button id="save-project" class="main-button small" type="button">Add this project</button>
+            <button id="cancel-project" class="quiet small" type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="create-error" class="field-error" role="alert" hidden></p>
+      <div class="step-buttons">
+        <button id="step-back" class="quiet" type="button">Back</button>
+        <button id="step-next" class="main-button" type="submit">Next</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ==================== YOUR PAGE ==================== -->
+  <!-- home.js fills in the empty elements below. -->
+  <main id="home" class="home" hidden>
+    <div id="my-card" tabindex="-1">
+      <header class="top-bar">
+        <p class="brand">HackMate</p>
+        <div class="top-right">
+          <span id="event"></span>
+          <button id="show-me" type="button">My profile</button>
+          <button id="log-out" type="button">Log out</button>
+        </div>
+      </header>
+      <div class="intro">
+        <h1 id="headline"></h1>
+        <p><span id="looking-for"></span> <button id="find" class="link" type="button">Change</button></p>
+      </div>
+    </div>
+
+    <!-- One step at a time: searching, swiping, then your best match. swipe parts are in home.js. -->
+    <div id="main">
+      <p id="placeholder-note" class="note" hidden>Placeholder: these scores are made up until Cognee is connected.</p>
+
+      <!-- Your own profile. It's also what you see while HackMate searches. -->
+      <section id="mine" class="mine" aria-label="Your profile" hidden>
+        <div id="my-profile" class="my-profile"></div>
+        <div class="search-state">
+          <button id="edit-me" class="quiet" type="button">Edit profile</button>
+          <p id="search-text" role="status"></p>
+          <div id="search-bar" class="search-bar" aria-hidden="true"><i></i></div>
+          <button id="go" class="connect" type="button" hidden></button>
+        </div>
+      </section>
+
+      <section id="problem" class="problem" hidden>
+        <p id="problem-text" role="alert"></p>
+        <button id="retry" class="main-button" type="button">Try again</button>
+      </section>
+
+      <section id="swiping" aria-label="People to choose from" hidden>
+        <div class="table">
+          <button id="pass" class="side no" type="button"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M57 15H4M17 3L4 15l13 12"/></svg>No</button>
+          <div id="deck" class="deck"></div>
+          <button id="yes" class="side yes" type="button"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M3 15h53M43 3l13 12-13 12"/></svg>Yes</button>
+        </div>
+        <button id="undo" class="link" type="button">Undo</button>
+        <p id="progress" class="note" aria-live="polite"></p>
+      </section>
+
+      <section id="result" class="result" aria-live="polite" hidden></section>
+    </div>
+  </main>
+
+  <!-- Opens from the "Find a teammate" button. -->
+  <dialog id="ask" class="glass window" aria-labelledby="ask-title">
+    <form id="ask-form" novalidate>
+      <h2 id="ask-title"><label for="ask-text">Who do you need?</label></h2>
+      <p id="ask-hint">Name a skill, like “a frontend teammate” or “someone who does design”.</p>
+      <input id="ask-text" type="text" maxlength="200" autocomplete="off" aria-describedby="ask-hint ask-error">
+      <p id="ask-error" class="field-error" role="alert" hidden></p>
+      <button class="main-button" type="submit">Find matches</button>
+      <button class="quiet small close" type="button" data-close>Cancel</button>
+    </form>
+  </dialog>
+
+  <!-- Opens from "Edit profile". -->
+  <dialog id="edit" class="glass window wide" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <h2 id="edit-title">Edit your profile</h2>
+      <div class="two">
+        <div><label for="e-skills">Skills, with commas</label><input id="e-skills" name="skills" type="text" maxlength="160" autocomplete="off"></div>
+        <div><label for="e-interests">Interests, with commas</label><input id="e-interests" name="interests" type="text" maxlength="200" autocomplete="off"></div>
+      </div>
+      <div><label for="e-goal">Goal</label><input id="e-goal" name="goal" type="text" maxlength="100" autocomplete="off"></div>
+      <div class="two">
+        <div><label for="e-experience">You</label><select id="e-experience" name="experience"></select></div>
+        <div><label for="e-status">Today</label><select id="e-status" name="status">
+          <option value="looking">Looking for a team</option>
+          <option value="open">On a team that needs someone</option>
+          <option value="full">On a full team</option>
+          <option value="keep">Keep it as it is</option>
+        </select></div>
+        <div id="e-team-box"><label for="e-team">Team name</label><input id="e-team" name="team" type="text" maxlength="30" autocomplete="off"></div>
+        <div id="e-needs-box"><label for="e-needs">Who it needs, like “frontend”</label><input id="e-needs" name="needs" type="text" maxlength="24" autocomplete="off"></div>
+      </div>
+      <fieldset>
+        <legend>Past projects</legend>
+        <ul id="e-projects" class="e-projects"></ul>
+      </fieldset>
+      <details id="e-new">
+        <summary>Add a project</summary>
+        <div class="two">
+          <div><label for="e-p-name">Project name</label><input id="e-p-name" name="project-name" type="text" maxlength="30" autocomplete="off"></div>
+          <div><label for="e-p-hackathon">Hackathon</label><input id="e-p-hackathon" name="project-hackathon" type="text" maxlength="40" autocomplete="off"></div>
+          <div><label for="e-p-role">Your role, like “backend”</label><input id="e-p-role" name="project-role" type="text" maxlength="24" autocomplete="off"></div>
+          <div><label for="e-p-teammates">Teammates, with commas</label><input id="e-p-teammates" name="project-teammates" type="text" maxlength="200" autocomplete="off"></div>
+          <div><label for="e-p-result">Result</label><select id="e-p-result" name="project-result"><option>Did not place</option><option>Finalist</option><option value="won">Won a prize</option></select></div>
+          <div id="e-prize-box" hidden><label for="e-p-prize">Which prize?</label><input id="e-p-prize" name="project-prize" type="text" maxlength="50" autocomplete="off"></div>
+        </div>
+      </details>
+      <p id="edit-error" class="field-error" role="alert" hidden></p>
+      <button class="main-button" type="submit">Save changes</button>
+      <button class="quiet small close" type="button" data-close>Cancel</button>
+    </form>
+  </dialog>
+
+  <!-- Opens from the "Message" button. -->
+  <dialog id="write" class="glass window" aria-labelledby="write-title">
+    <form id="write-form">
+      <h2 id="write-title"></h2>
+      <label for="draft">Your message. Change anything you like.</label>
+      <textarea id="draft" rows="6"></textarea>
+      <button id="copy" class="main-button" type="submit">Copy message</button>
+      <p id="copy-status" class="copy-status" role="status"></p>
+      <button class="quiet small close" type="button" data-close>Close</button>
+    </form>
+  </dialog>
+
+  <noscript><p class="message">HackMate needs JavaScript turned on.</p></noscript>
+</body>
+</html>

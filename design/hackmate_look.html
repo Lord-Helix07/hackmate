@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HackMate look preview</title>
+<style>
+:root{--bg:#090d16;--ink:#eef3fb;--soft:#a9b6cc;--line:rgba(190,212,250,.22);--panel:rgba(16,23,38,.62);--accent:#a8c8ff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif}
+#lines{position:fixed;inset:0;width:100%;height:100%;transition:opacity 1.2s}
+body.in #lines{opacity:.38}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#login{position:relative;min-height:100vh;display:grid;place-items:center;padding:24px}
+form{width:min(440px,100%);padding:44px 40px}
+h1{font-weight:500;font-size:38px;letter-spacing:-.01em;margin:0}
+#logo{min-height:1.5em;display:flex;align-items:center}#caret{width:2px;height:.95em;margin-left:5px;background:var(--accent);animation:blink 1s steps(1) infinite;transition:opacity .6s}#caret.off{opacity:0;animation:none}@keyframes blink{50%{opacity:0}}
+#tagline{transition:opacity .9s}#tagline.wait{opacity:0}
+form p{color:var(--soft);margin:6px 0 30px}
+label{display:block;margin-bottom:8px}
+input{width:100%;font:inherit;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(190,212,250,.4);border-radius:10px;padding:14px 16px}
+button{font:inherit;font-weight:600;border-radius:10px;padding:14px 18px;cursor:pointer;border:1px solid transparent}
+:is(input,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.main{background:var(--ink);color:#0b1220}.quiet{background:transparent;color:var(--ink);border-color:rgba(190,212,250,.4)}
+form button{width:100%;margin-top:14px}form small{display:block;margin-top:22px;color:var(--soft);font-size:15px}
+#home{position:relative;max-width:1240px;margin:auto;padding:48px 32px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start;animation:clear 1.1s ease-out}
+@keyframes clear{from{filter:blur(18px);opacity:0}to{filter:blur(0);opacity:1}}
+#home>*{min-width:0}.me{padding:30px}.me h1{font-size:48px;overflow-wrap:anywhere}.me button{width:100%;margin-top:12px}
+.me dt{color:var(--soft);margin-top:16px;font-size:16px}.me dd{margin:0}
+h2{font-weight:500;font-size:26px;margin:0 0 16px}section+section{margin-top:38px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 11px;margin:10px 6px 0 0;font-size:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.m{padding:24px}.m b{font-size:27px;font-weight:500;display:block;overflow-wrap:anywhere}.m span{color:var(--soft)}
+.m.top{border-color:var(--accent)}.net{padding:22px}.net svg{width:100%;display:block}
+.note{color:var(--soft);font-size:16px;margin:-8px 0 16px}
+@media(max-width:900px){#home,.three{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#home{animation:none}}
+</style></head><body><canvas id="lines" aria-hidden="true"></canvas>
+<main id="login"><form class="glass"><h1 id="logo" aria-label="HackMate"><span aria-hidden="true" id="typed">HackMate</span><i id="caret" aria-hidden="true"></i></h1><p id="tagline" class="wait">Find your next teammate through people you trust.</p>
+<label for="n">Your name</label><input id="n" value="Sam" autocomplete="off"><button class="main">Log in</button><button type="button" class="quiet">Create your card</button><small>Demo login. No passwords.</small></form></main>
+<main id="home" hidden><aside class="glass me"><h1>Sam</h1><span style="color:var(--soft)">Student, 2 hackathons</span><br><i class="tag" style="font-style:normal">backend</i><i class="tag" style="font-style:normal">data</i>
+<dl><dt>Interests</dt><dd>Education tools, accessibility</dd><dt>Goal</dt><dd>Build something people still use after the event</dd><dt>Today</dt><dd>StudyBridge needs a frontend teammate</dd></dl><button class="main">Find a teammate</button><button class="quiet" id="out">Log out</button></aside>
+<div><section><h2>Best matches at Loft Hacks</h2><p class="note">Preview with sample data</p><div class="three"><div class="glass m top"><b>Priya</b><span>Through Maya</span><br><i class="tag" style="font-style:normal">frontend</i><i class="tag" style="font-style:normal">design</i></div><div class="glass m"><b>Tessa</b><span>No shared teammates</span><br><i class="tag" style="font-style:normal">frontend</i></div><div class="glass m"><b>Leo</b><span>New here</span><br><i class="tag" style="font-style:normal">frontend</i></div></div></section>
+<section><h2>Your network</h2><div class="glass net"><svg viewBox="0 0 800 230" role="img" aria-label="Sam worked with Maya on Lantern, and Maya worked with Priya on ClearClass. Sam worked with Alex on Lantern, and Alex worked with Nina on Echo." font-family="inherit"><g fill="none" id="bund"></g><g fill="#eef3fb" font-size="23" id="txt"></g></svg></div></section></div></main>
+<script>// HackMate background: slow bundles of thin lines. Original, no libraries.
+// Needs a canvas with id="lines" in the page. Load this file after it.
+(() => {
+  const c = document.getElementById("lines");
+  if (!c) return;
+  const g = c.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SPEED = 0.05;   // lower is slower
+  const STEPS = 72;     // points per line
+  // Each bundle blends between two curves, a and b. [height, wave size, wave length, phase]
+  const bundles = [
+    { n: 34, a: [0.16, 0.16, 1.1, 0.0], b: [0.52, 0.24, 1.7, 1.9], rgb: "168,200,255", alpha: 0.34 },
+    { n: 30, a: [0.95, 0.20, 1.3, 2.4], b: [0.50, 0.26, 0.9, 4.2], rgb: "206,220,245", alpha: 0.26 },
+    { n: 20, a: [0.34, 0.30, 0.8, 5.1], b: [0.82, 0.12, 1.9, 0.7], rgb: "112,158,235", alpha: 0.30 },
+  ];
+  let w = 0, h = 0, last = 0;
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    c.width = w * d; c.height = h * d;
+    g.setTransform(d, 0, 0, d, 0, 0);
+    if (still) draw(0);
+  }
+  const curve = (p, x, t) =>
+    p[0] + p[1] * Math.sin(x * p[2] * 6.283 + p[3] + t) * Math.cos(x * 2.1 + p[3] * 0.6 - t * 0.6);
+  function draw(ms) {
+    const t = (ms / 1000) * SPEED * 2;
+    g.clearRect(0, 0, w, h);
+    for (const b of bundles) {
+      for (let i = 0; i < b.n; i++) {
+        const k = i / (b.n - 1);
+        g.beginPath();
+        for (let s = 0; s <= STEPS; s++) {
+          const x = s / STEPS;
+          const xs = x + (k - 0.5) * 0.1;           // shear gives the folded look
+          const y = curve(b.a, xs, t) * (1 - k) + curve(b.b, xs, -t * 0.8) * k;
+          s ? g.lineTo(x * w, y * h) : g.moveTo(x * w, y * h);
+        }
+        g.strokeStyle = `rgba(${b.rgb},${(b.alpha * (0.35 + 0.65 * Math.sin(Math.PI * k))).toFixed(3)})`;
+        g.lineWidth = 0.7 + 0.6 * k;
+        g.stroke();
+      }
+    }
+  }
+  function loop(ms) {
+    if (ms - last > 32 && !document.hidden) { last = ms; draw(ms); }
+    requestAnimationFrame(loop);
+  }
+  addEventListener("resize", size);
+  size();
+  if (!still) requestAnimationFrame(loop);
+})();
+</script><script>
+// Types out the name once, then fades in the tagline.
+(()=>{const t=document.getElementById("typed"),c=document.getElementById("caret"),p=document.getElementById("tagline"),word="HackMate";
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.className="off";p.className="";return}
+let i=0;t.textContent="";
+const next=()=>{t.textContent=word.slice(0,++i);if(i<word.length)setTimeout(next,i===4?420:170);else{p.className="";setTimeout(()=>c.className="off",2200)}};
+setTimeout(next,700)})();
+const $=i=>document.getElementById(i),show=on=>{$("home").hidden=!on;$("login").hidden=on;document.body.classList.toggle("in",on);scrollTo(0,0)};
+document.forms[0].onsubmit=e=>{e.preventDefault();show(true)};$("out").onclick=()=>show(false);
+const P={Sam:[70,115],Maya:[400,55],Alex:[400,175],Priya:[725,55],Nina:[725,175]},L=[["Sam","Maya","Lantern",1],["Maya","Priya","ClearClass",1],["Sam","Alex","Lantern",0],["Alex","Nina","Echo",0]];
+let s="",t="";for(const[a,b,n,hot]of L){const[x1,y1]=P[a],[x2,y2]=P[b],A=x1+46,B=x2-46;for(let i=-3;i<=3;i++){const o=i*5;s+=`<path d="M${A} ${y1} C${A+90} ${y1+o} ${B-90} ${y2+o} ${B} ${y2}" stroke="${hot?"#a8c8ff":"#8494b3"}" stroke-opacity="${hot?.85:.45}"/>`}
+t+=`<text x="${(A+B)/2}" y="${(y1+y2)/2+(y1==y2?-18:(y2<y1?-34:46))}" text-anchor="middle" fill="#a9b6cc" font-size="18">${n}</text>`}
+for(const k in P)t+=`<text x="${P[k][0]}" y="${P[k][1]+8}" text-anchor="middle">${k}</text>`;$("bund").innerHTML=s;$("txt").innerHTML=t;
+</script></body></html>

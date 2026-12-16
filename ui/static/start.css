@@ -1,0 +1,111 @@
+/* The lock screen, the login, and the "Create your card" form. */
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  justify-items: center;
+  align-items: safe center;
+  overflow: hidden auto;
+  padding: 24px;
+}
+
+.gate[data-face="lock"] { cursor: pointer; }
+
+/* ---------- Lock ---------- */
+
+.face-lock { padding: 0; border: 0; background: none; color: inherit; font-weight: 400; text-align: left; }
+
+/* The name types itself out, with a blinking line after it. */
+.logo { display: flex; align-items: center; min-height: 1.5em; font-size: 56px; font-weight: 500; letter-spacing: -.01em; line-height: 1.5; }
+.caret { width: 2px; height: .95em; margin-left: 5px; background: var(--accent); animation: blink 1s steps(1) infinite; transition: opacity .6s; }
+.caret.off { opacity: 0; animation: none; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.clock {
+  display: block;
+  margin-left: -.04em;
+  font-size: clamp(96px, 19vw, 270px);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+}
+.clock i { font-style: normal; transition: opacity .3s; }
+.clock.tick i { opacity: .25; }
+
+.under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; font-size: 24px; }
+.hint { color: var(--soft); transition: opacity .9s; }
+.hint.wait { opacity: 0; }
+
+/* ---------- Log in ---------- */
+
+.face-login { width: min(440px, 100%); padding: 44px 40px; }
+.face-login h1 { font-size: 38px; letter-spacing: -.01em; line-height: 1.5; }
+.face-login .tagline { margin: 6px 0 30px; color: var(--soft); }
+.gate label, .gate legend { display: block; margin-bottom: 8px; }
+.face-login button { width: 100%; margin-top: 14px; }
+.face-login .field-error { margin-top: 10px; }
+.face-login small { display: block; margin-top: 22px; color: var(--soft); font-size: 15px; }
+
+/* ---------- Create your card ---------- */
+
+.face-create { width: min(720px, 100%); padding: 36px 40px; }
+
+.step-count { display: flex; align-items: center; gap: 14px; color: var(--soft); font-size: 16px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 30px; height: 2px; background: var(--line-strong); }
+.dots .done { background: var(--accent); }
+
+.step h2 { margin: 8px 0 18px; font-size: 32px; letter-spacing: -.01em; }
+.step > input + label, .step > fieldset + :is(fieldset, label, .pair) { margin-top: 20px; }
+fieldset { min-width: 0; border: 0; }
+
+.choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.gate .choice { position: relative; margin: 0; cursor: pointer; }
+.choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.choice span { display: block; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 10px; }
+.choice:hover span { border-color: var(--accent); }
+.choice input:checked + span { border-color: var(--ink); background: var(--ink); color: #0b1220; font-weight: 600; }
+.choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+
+.added { display: grid; gap: 10px; margin: 16px 0; }
+.added:empty { margin: 0 0 16px; }
+.added li { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; }
+.added li div { min-width: 0; overflow-wrap: anywhere; }
+.added b { font-size: 21px; font-weight: 500; }
+.added p { color: var(--soft); }
+.project-buttons { display: flex; gap: 12px; margin-top: 18px; }
+
+/* Make room while someone fills in a project. */
+.step:has(#project-fields:not([hidden])) #projects-hint { display: none; }
+
+#create-error { margin-top: 16px; }
+.step-buttons { display: flex; justify-content: space-between; gap: 16px; margin-top: 26px; }
+.step-buttons button { min-width: 120px; }
+
+/* ---------- Other screen sizes ---------- */
+
+@media (max-height: 720px) {
+  .face-create { padding-block: 24px; }
+  .step h2 { margin: 4px 0 12px; font-size: 28px; }
+  .face-create input:not([type="radio"], [type="checkbox"]) { padding-block: 10px; }
+  .face-create select { height: 48px; }
+  .pair { row-gap: 10px; }
+  .gate .face-create :is(label, legend) { margin-bottom: 4px; }
+  .step-buttons { margin-top: 18px; }
+}
+
+@media (max-width: 720px) {
+  .face-login, .face-create { padding: 28px 22px; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .logo { font-size: 40px; }
+  .under { font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clock.tick i { opacity: 1; }
+}

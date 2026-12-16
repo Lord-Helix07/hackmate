@@ -48,6 +48,22 @@ still works without loading again. That is the "survives a restart" demo.
 When someone fills in or changes their card, run `reset` and then `load`
 again so memory has the new version.
 
+## Run the website
+
+The website uses its own made-up people in `ui_data/cards.json` and its own
+Cognee memory in `memory/website`. Do the first four steps above (through
+`.env`), then run these from the main folder:
+
+```bash
+python -m ui.memory_store load     # first time only, takes a few minutes
+python -m uvicorn ui.app:app
+```
+
+Open http://127.0.0.1:8000 and log in with a name like `Sam`. It's a demo
+login, so there are no passwords. Stop the website before you run `load` again.
+
+See [DECISIONS.md](DECISIONS.md) for why it's built around swiping.
+
 ## Questions to try
 
 - `Which first-time hackers have no projects yet?`

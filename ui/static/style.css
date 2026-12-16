@@ -1,0 +1,95 @@
+/* HackMate. The look comes from design/hackmate_look.html: thin moving lines on
+   near-black blue, with frosted panels on top.
+   Shared by everything. start.css has the lock screen and login, home.css your page. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #3a1cff;
+  --ink: #ffffff;
+  --soft: #dedaff;
+  --line: rgba(255, 255, 255, .35);
+  --line-strong: rgba(255, 255, 255, .65);
+  --panel: rgba(24, 6, 110, .62);
+  --accent: #ffe600;
+  --problem: #ffd0da;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.5 "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+}
+
+ul { list-style: none; }
+h1, h2, h3 { font-weight: 500; line-height: 1.25; }
+
+/* The moving background. lines.js draws it. It dims once you're logged in. */
+#lines { position: fixed; inset: 0; width: 100%; height: 100%; transition: opacity 1.2s; }
+body.in #lines { opacity: .16; }
+
+/* A frosted panel */
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Names shrink, then wrap, so they always stay inside their panel. */
+.name { overflow-wrap: anywhere; }
+
+/* ---------- Skills ---------- */
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px 6px; margin-top: 12px; }
+.tag { max-width: 100%; padding: 3px 11px; border: 1px solid var(--line); border-radius: 8px; font-size: 16px; overflow-wrap: anywhere; }
+
+/* ---------- Buttons and boxes to type in ---------- */
+
+button {
+  padding: 14px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.main-button { background: var(--ink); color: #14063d; }
+.main-button:hover { background: #fff; }
+.quiet { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.quiet:hover { border-color: var(--accent); }
+.small { padding: 8px 16px; }
+
+input:not([type="radio"], [type="checkbox"]), select, textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .06);
+  color: var(--ink);
+  font: inherit;
+}
+
+select { padding-block: 0; height: 56px; }
+option { background: #1f0a8a; color: var(--ink); }
+::placeholder { color: var(--soft); opacity: .8; }
+
+:is(input, select, textarea, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Messages ---------- */
+
+.note { color: var(--soft); font-size: 16px; }
+.message.error { max-width: 40em; padding: 16px 20px; border: 1px solid var(--problem); border-radius: 10px; }
+.field-error { color: var(--problem); }

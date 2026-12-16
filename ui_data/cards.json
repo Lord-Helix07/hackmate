@@ -1,0 +1,598 @@
+{
+  "note": "Fictional sample data. No real people.",
+  "users": [
+    {
+      "name": "Sam",
+      "skills": [
+        "backend",
+        "data"
+      ],
+      "interests": [
+        "education tools",
+        "accessibility"
+      ],
+      "goal": "Build something people still use after the event",
+      "experience": "Student, 2 hackathons",
+      "status_today": "on a team, missing a frontend teammate",
+      "team_today": "StudyBridge",
+      "projects": [
+        "Lantern",
+        "PantryPal"
+      ],
+      "attended": [
+        "Bay Hacks 12",
+        "Campus Hacks 3"
+      ]
+    },
+    {
+      "name": "Jordan",
+      "skills": [
+        "design",
+        "frontend"
+      ],
+      "interests": [
+        "education tools",
+        "music"
+      ],
+      "goal": "Grow a design portfolio",
+      "experience": "Student, 1 hackathon",
+      "status_today": "left at 11:00 AM, not coming back",
+      "team_today": "StudyBridge",
+      "projects": [
+        "PantryPal"
+      ],
+      "attended": [
+        "Campus Hacks 3"
+      ]
+    },
+    {
+      "name": "Maya",
+      "skills": [
+        "machine learning",
+        "data"
+      ],
+      "interests": [
+        "healthcare",
+        "accessibility"
+      ],
+      "goal": "Find a research role",
+      "experience": "Graduate student, 2 hackathons",
+      "status_today": "on a full team",
+      "team_today": "MedNote",
+      "projects": [
+        "Lantern",
+        "ClearClass"
+      ],
+      "attended": [
+        "Bay Hacks 12",
+        "City Hacks 5"
+      ]
+    },
+    {
+      "name": "Alex",
+      "skills": [
+        "mobile"
+      ],
+      "interests": [
+        "fitness",
+        "travel"
+      ],
+      "goal": "Launch an app",
+      "experience": "Works full time, 2 hackathons",
+      "status_today": "not attending",
+      "team_today": null,
+      "projects": [
+        "Lantern",
+        "Echo"
+      ],
+      "attended": [
+        "Bay Hacks 12",
+        "Night Hacks 2"
+      ]
+    },
+    {
+      "name": "Priya",
+      "skills": [
+        "frontend",
+        "design"
+      ],
+      "interests": [
+        "education tools",
+        "accessibility"
+      ],
+      "goal": "Ship a project with real users",
+      "experience": "Student, 1 hackathon",
+      "status_today": "looking for a team",
+      "team_today": null,
+      "projects": [
+        "ClearClass"
+      ],
+      "attended": [
+        "City Hacks 5"
+      ]
+    },
+    {
+      "name": "Leo",
+      "skills": [
+        "frontend"
+      ],
+      "interests": [
+        "games"
+      ],
+      "goal": "Meet people who make games",
+      "experience": "Student, first hackathon",
+      "status_today": "looking for a team",
+      "team_today": null,
+      "projects": [],
+      "attended": []
+    },
+    {
+      "name": "Nina",
+      "skills": [
+        "cloud",
+        "backend"
+      ],
+      "interests": [
+        "education tools",
+        "climate"
+      ],
+      "goal": "Learn to build AI agents",
+      "experience": "Works full time, 2 hackathons",
+      "status_today": "looking for a team",
+      "team_today": null,
+      "projects": [
+        "PocketTutor",
+        "Echo"
+      ],
+      "attended": [
+        "Night Hacks 2",
+        "Winter Build 1"
+      ]
+    },
+    {
+      "name": "Omar",
+      "skills": [
+        "data"
+      ],
+      "interests": [
+        "climate",
+        "sports"
+      ],
+      "goal": "Get a data internship",
+      "experience": "Student, 2 hackathons",
+      "status_today": "on a full team",
+      "team_today": "GreenGrid",
+      "projects": [
+        "TideWatch",
+        "PocketTutor"
+      ],
+      "attended": [
+        "Bay Hacks 12",
+        "Winter Build 1"
+      ]
+    },
+    {
+      "name": "Tessa",
+      "skills": [
+        "frontend"
+      ],
+      "interests": [
+        "climate",
+        "maps"
+      ],
+      "goal": "Win a climate prize",
+      "experience": "Student, 2 hackathons",
+      "status_today": "looking for a team",
+      "team_today": null,
+      "projects": [
+        "TideWatch",
+        "BikeBeacon"
+      ],
+      "attended": [
+        "Bay Hacks 12",
+        "Winter Build 1"
+      ]
+    },
+    {
+      "name": "Kai",
+      "skills": [
+        "frontend"
+      ],
+      "interests": [
+        "food",
+        "music"
+      ],
+      "goal": "Have fun building",
+      "experience": "Student, 1 hackathon",
+      "status_today": "on a full team",
+      "team_today": "BeatBox",
+      "projects": [
+        "PantryPal"
+      ],
+      "attended": [
+        "Campus Hacks 3"
+      ]
+    },
+    {
+      "name": "Rosa",
+      "skills": [
+        "backend"
+      ],
+      "interests": [
+        "public services"
+      ],
+      "goal": "Start a company",
+      "experience": "Works full time, 1 hackathon",
+      "status_today": "on a full team",
+      "team_today": "GreenGrid",
+      "projects": [
+        "QueueLess"
+      ],
+      "attended": [
+        "City Hacks 5"
+      ]
+    },
+    {
+      "name": "Ben",
+      "skills": [
+        "design"
+      ],
+      "interests": [
+        "public services",
+        "games"
+      ],
+      "goal": "Switch into product design",
+      "experience": "Career changer, 2 hackathons",
+      "status_today": "looking for a team",
+      "team_today": null,
+      "projects": [
+        "QueueLess",
+        "ChoreWheel"
+      ],
+      "attended": [
+        "City Hacks 5",
+        "Night Hacks 2"
+      ]
+    },
+    {
+      "name": "Imani",
+      "skills": [
+        "backend"
+      ],
+      "interests": [
+        "safety",
+        "home projects"
+      ],
+      "goal": "Find a cofounder",
+      "experience": "Works full time, 2 hackathons",
+      "status_today": "on a full team",
+      "team_today": "MedNote",
+      "projects": [
+        "BikeBeacon",
+        "ChoreWheel"
+      ],
+      "attended": [
+        "Night Hacks 2",
+        "Winter Build 1"
+      ]
+    },
+    {
+      "name": "Felix",
+      "skills": [
+        "hardware"
+      ],
+      "interests": [
+        "robotics",
+        "gardening"
+      ],
+      "goal": "Build a product with sensors",
+      "experience": "Student, 2 hackathons",
+      "status_today": "looking for a team",
+      "team_today": null,
+      "projects": [
+        "SoilSense",
+        "BikeBeacon"
+      ],
+      "attended": [
+        "Campus Hacks 3",
+        "Winter Build 1"
+      ]
+    },
+    {
+      "name": "Yuki",
+      "skills": [
+        "frontend",
+        "mobile"
+      ],
+      "interests": [
+        "travel"
+      ],
+      "goal": "Learn new tools",
+      "experience": "Works full time, 1 hackathon",
+      "status_today": "not attending",
+      "team_today": null,
+      "projects": [
+        "QueueLess"
+      ],
+      "attended": [
+        "City Hacks 5"
+      ]
+    },
+    {
+      "name": "Dana",
+      "skills": [
+        "data",
+        "machine learning"
+      ],
+      "interests": [
+        "gardening",
+        "healthcare"
+      ],
+      "goal": "Publish a project",
+      "experience": "Graduate student, 1 hackathon",
+      "status_today": "looking for a team",
+      "team_today": null,
+      "projects": [
+        "SoilSense"
+      ],
+      "attended": [
+        "Campus Hacks 3"
+      ]
+    }
+  ],
+  "hackathons": [
+    {
+      "name": "Bay Hacks 12",
+      "date": "2025-10-18",
+      "size": 400,
+      "theme": "Accessibility",
+      "prompts": [
+        "Build something that helps people with disabilities",
+        "Make a city easier to get around"
+      ],
+      "projects": [
+        "Lantern",
+        "TideWatch"
+      ]
+    },
+    {
+      "name": "Campus Hacks 3",
+      "date": "2025-11-15",
+      "size": 120,
+      "theme": "Everyday life",
+      "prompts": [
+        "Cut waste at home",
+        "Use a sensor to solve a daily problem"
+      ],
+      "projects": [
+        "PantryPal",
+        "SoilSense"
+      ]
+    },
+    {
+      "name": "Winter Build 1",
+      "date": "2026-01-24",
+      "size": 90,
+      "theme": "Safety and learning",
+      "prompts": [
+        "Make commuting safer",
+        "Help someone learn faster"
+      ],
+      "projects": [
+        "BikeBeacon",
+        "PocketTutor"
+      ]
+    },
+    {
+      "name": "City Hacks 5",
+      "date": "2026-03-07",
+      "size": 250,
+      "theme": "Public services",
+      "prompts": [
+        "Make classes easier to follow",
+        "Shorten a line people hate"
+      ],
+      "projects": [
+        "ClearClass",
+        "QueueLess"
+      ]
+    },
+    {
+      "name": "Night Hacks 2",
+      "date": "2026-04-25",
+      "size": 80,
+      "theme": "Wellbeing",
+      "prompts": [
+        "Make a run or walk more pleasant",
+        "Make shared living easier"
+      ],
+      "projects": [
+        "Echo",
+        "ChoreWheel"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Lantern",
+      "submitted_to": "Bay Hacks 12",
+      "prompt_answered": "Build something that helps people with disabilities",
+      "built_by": {
+        "Sam": "backend",
+        "Maya": "machine learning",
+        "Alex": "mobile"
+      },
+      "idea": "Reads street signs aloud for people with low vision",
+      "tools": [
+        "Python",
+        "Swift"
+      ],
+      "result": "Won the accessibility prize",
+      "feedback": "Sam said Maya was easy to work with because she explained her work clearly.",
+      "repo": "https://example.com/lantern"
+    },
+    {
+      "name": "TideWatch",
+      "submitted_to": "Bay Hacks 12",
+      "prompt_answered": "Make a city easier to get around",
+      "built_by": {
+        "Tessa": "frontend",
+        "Omar": "data"
+      },
+      "idea": "Shows which sidewalks flood at high tide",
+      "tools": [
+        "React",
+        "Python"
+      ],
+      "result": "Finalist",
+      "feedback": "Omar said Tessa's map made the idea click for the judges.",
+      "repo": "https://example.com/tidewatch"
+    },
+    {
+      "name": "PantryPal",
+      "submitted_to": "Campus Hacks 3",
+      "prompt_answered": "Cut waste at home",
+      "built_by": {
+        "Sam": "backend",
+        "Jordan": "design",
+        "Kai": "frontend"
+      },
+      "idea": "Suggests recipes from food you already have",
+      "tools": [
+        "Python",
+        "React"
+      ],
+      "result": "Did not place",
+      "feedback": "Judges liked the design but wanted a working demo.",
+      "repo": "https://example.com/pantrypal"
+    },
+    {
+      "name": "SoilSense",
+      "submitted_to": "Campus Hacks 3",
+      "prompt_answered": "Use a sensor to solve a daily problem",
+      "built_by": {
+        "Felix": "hardware",
+        "Dana": "data"
+      },
+      "idea": "Texts you when a plant needs water",
+      "tools": [
+        "Arduino",
+        "Python"
+      ],
+      "result": "Won best hardware",
+      "feedback": "Dana said Felix had the sensor working in an hour.",
+      "repo": "https://example.com/soilsense"
+    },
+    {
+      "name": "BikeBeacon",
+      "submitted_to": "Winter Build 1",
+      "prompt_answered": "Make commuting safer",
+      "built_by": {
+        "Felix": "hardware",
+        "Imani": "backend",
+        "Tessa": "frontend"
+      },
+      "idea": "Brake light that warns cars behind a cyclist",
+      "tools": [
+        "Arduino",
+        "React"
+      ],
+      "result": "Finalist",
+      "feedback": "Imani said Tessa stayed calm when the demo broke.",
+      "repo": "https://example.com/bikebeacon"
+    },
+    {
+      "name": "PocketTutor",
+      "submitted_to": "Winter Build 1",
+      "prompt_answered": "Help someone learn faster",
+      "built_by": {
+        "Nina": "backend",
+        "Omar": "data"
+      },
+      "idea": "Makes short practice sets from class notes",
+      "tools": [
+        "Python"
+      ],
+      "result": "Did not place",
+      "feedback": "Omar said Nina asked good questions before building.",
+      "repo": "https://example.com/pockettutor"
+    },
+    {
+      "name": "ClearClass",
+      "submitted_to": "City Hacks 5",
+      "prompt_answered": "Make classes easier to follow",
+      "built_by": {
+        "Maya": "machine learning",
+        "Priya": "frontend"
+      },
+      "idea": "Turns lecture slides into captions and simple summaries",
+      "tools": [
+        "Python",
+        "React"
+      ],
+      "result": "Finalist",
+      "feedback": "Maya said Priya rebuilt the whole page overnight and they finished on time.",
+      "repo": "https://example.com/clearclass"
+    },
+    {
+      "name": "QueueLess",
+      "submitted_to": "City Hacks 5",
+      "prompt_answered": "Shorten a line people hate",
+      "built_by": {
+        "Rosa": "backend",
+        "Ben": "design",
+        "Yuki": "frontend"
+      },
+      "idea": "Holds your place in line at public offices",
+      "tools": [
+        "Python",
+        "React"
+      ],
+      "result": "Won best public service",
+      "feedback": "Rosa said Ben's interviews changed the whole idea.",
+      "repo": "https://example.com/queueless"
+    },
+    {
+      "name": "Echo",
+      "submitted_to": "Night Hacks 2",
+      "prompt_answered": "Make a run or walk more pleasant",
+      "built_by": {
+        "Alex": "mobile",
+        "Nina": "cloud"
+      },
+      "idea": "Finds running routes with less traffic noise",
+      "tools": [
+        "Swift",
+        "AWS"
+      ],
+      "result": "Did not place",
+      "feedback": "Alex said Nina fixed their server problems quickly.",
+      "repo": "https://example.com/echo"
+    },
+    {
+      "name": "ChoreWheel",
+      "submitted_to": "Night Hacks 2",
+      "prompt_answered": "Make shared living easier",
+      "built_by": {
+        "Imani": "backend",
+        "Ben": "design"
+      },
+      "idea": "Splits chores fairly between roommates",
+      "tools": [
+        "Python"
+      ],
+      "result": "Finalist",
+      "feedback": "Imani said Ben kept the project small enough to finish.",
+      "repo": "https://example.com/chorewheel"
+    }
+  ],
+  "today": {
+    "name": "Loft Hacks 2026",
+    "date": "2026-12-15",
+    "size": 150,
+    "theme": "Agents with memory",
+    "prompts": [
+      "Build an agent that remembers"
+    ]
+  }
+}

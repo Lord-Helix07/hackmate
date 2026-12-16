@@ -1,2 +1,4 @@
 cognee>=1.6,<1.7
 python-dotenv
+fastapi
+uvicorn
