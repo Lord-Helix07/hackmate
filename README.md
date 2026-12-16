@@ -1,18 +1,29 @@
-# HackMate data + memory
+# HackMate
 
-There are two kinds of cards:
-- **Fake cards** in `data/`: 28 made-up users (ids `u01`..`u28`), 10 hackathons and
-  34 projects, so matching has enough data.
-- **Real people's cards** in `people/`: 11 people (ids `r01`..`r13`, with no `r05` or `r06`) who agreed
-  to be included. Each card starts with only their name and the LinkedIn and
-  GitHub links they gave. **They fill in the rest themselves.** Nothing was
-  copied from LinkedIn or GitHub.
+The people in the knowledge graph are **sample data**. Sign in with any sample name. There is no password.
 
-> **Check with the organizers before the demo.** The hackathon rules say
-> "sample data only", and this repo, its commits and its checkpoints are
-> public. Ask an organizer if real people (with their consent) are OK. If
-> they say no, delete the `people/*.json` files and everything still works
-> on the fake data.
+## Log in and use it
+
+Clone this repo and [AgenticAI2](https://github.com/Lord-Helix07/AgenticAI2) so the two folders sit next to each other. The folder must be named `AgenticAI2`. The sample graph is `AgenticAI2/cognee_data/site_deck.json`.
+
+```bash
+git clone https://github.com/Lord-Helix07/hackmate.git
+git clone https://github.com/Lord-Helix07/AgenticAI2.git
+cd hackmate
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m uvicorn ui.app:app
+```
+
+Open http://127.0.0.1:8000.
+
+1. Click the lock screen, type a sample name, and press **Log in**. Try `Shivaji Ganesh`. `Sukirth Chanda`, `Maya Okafor`, and `Sanjeev Reddy Velagala` work too.
+2. Your card shows your build and the description that goes with it. The line under that is your rating. If it says **Analyze**, press it and the rating and build are filled in from the sample projects.
+3. Press **Meet your matches**. Swipe **Yes** or **No**, or use the arrow keys. Scores stay hidden until you finish.
+4. At the end, HackMate recommends the highest score among the people you accepted, with the reason and a message you can copy.
+
+Log out from the top of the page. Restarting the server signs everyone out.
 
 ## Files
 
@@ -21,7 +32,7 @@ There are two kinds of cards:
 | `data/users.json` | 28 fake user cards |
 | `data/hackathons.json` | 10 fake hackathon cards |
 | `data/projects.json` | 34 fake project cards (the links between users and hackathons) |
-| `people/*.json` | One fill-in card per real person (see `people/HOW_TO_FILL_IN.md`) |
+| `people/*.json` | Optional fill-in cards. The site does not read these. It reads the sample graph. |
 | `fetch_github.py` | Fills the `people/` cards from each person's public GitHub |
 | `merge_people.py` | Adds the `people/` cards to the fake data. Run it to see who has filled theirs in. |
 | `generate_data.py` | Makes the 3 fake JSON files. Same output every time. |
@@ -48,21 +59,7 @@ still works without loading again. That is the "survives a restart" demo.
 When someone fills in or changes their card, run `reset` and then `load`
 again so memory has the new version.
 
-## Run the website
-
-The website uses its own made-up people in `ui_data/cards.json` and its own
-Cognee memory in `memory/website`. Do the first four steps above (through
-`.env`), then run these from the main folder:
-
-```bash
-python -m ui.memory_store load     # first time only, takes a few minutes
-python -m uvicorn ui.app:app
-```
-
-Open http://127.0.0.1:8000 and log in with a name like `Sam`. It's a demo
-login, so there are no passwords. Stop the website before you run `load` again.
-
-See [DECISIONS.md](DECISIONS.md) for why it's built around swiping.
+See [DECISIONS.md](DECISIONS.md) for why the site is built around swiping. The sample graph is what the page reads. `ui_data/cards.json` is not.
 
 ## Questions to try
 
