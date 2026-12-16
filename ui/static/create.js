@@ -22,7 +22,7 @@ async function openCreate(typedName) {
   if (!$("skill-choices").childElementCount) {
     const options = await getData("/api/form-options");
     $("skill-choices").append(...options.skills.map((skill) => makeChoice("checkbox", "skill", skill)));
-    $("experience-choices").append(...options.experience.map((who) => makeChoice("radio", "experience", who)));
+    $("experience-choices").append(...options.experience.map((who) => makeChoice("radio", "who", who)));
     $("hackathons").append(...options.hackathons.map((name) => new Option(name, name)));
     for (const id of ["new-needs", "project-role"]) {
       $(id).append(new Option("Choose one", ""), ...options.skills.map((skill) => new Option(skill, skill)));
@@ -42,6 +42,9 @@ function readProject() {
   return {
     name: value("name"), hackathon: value("hackathon"), role: value("role"),
     teammates: value("teammates"), result: value("result"), prize: value("prize"),
+    idea: value("idea"), repo: value("repo"), tools: value("tools"), prompt: value("prompt"),
+    theme: value("theme"), location: value("location"), prompts: value("prompts"),
+    event_size: value("event-size"), event_type: value("event-type"),
   };
 }
 
@@ -52,7 +55,11 @@ function readAnswers() {
     skills: [...picked("skill"), ...otherSkills],
     interests: $("new-interests").value,
     goal: $("new-goal").value,
-    experience: picked("experience")[0],
+    profile: $("new-profile").value,
+    experience: $("new-experience-line").value,
+    github: $("new-github").value,
+    linkedin: $("new-linkedin").value,
+    who: picked("who")[0],
     status: picked("status")[0],
     team: $("new-team").value,
     needs: $("new-needs").value,
@@ -147,7 +154,7 @@ const projectStarted = () =>
   !$("project-fields").hidden && Object.values(readProject()).some((value) => value.trim());
 
 function closeProject() {
-  for (const box of $("project-fields").querySelectorAll("input, select")) box.value = "";
+  for (const box of $("project-fields").querySelectorAll("input, select, textarea")) box.value = "";
   $("prize-box").hidden = true;
   $("project-fields").hidden = true;
   $("open-project").hidden = false;

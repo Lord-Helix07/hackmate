@@ -88,13 +88,20 @@ function fillMyProfile() {
 
   const record = make("div", "record");
   const withWho = (p) => (p.teammates.length ? ` with ${joinNames(p.teammates)}` : "");
-  record.append(
-    makeList("What you’ve built", projects.map((p) => [p.name, `${resultOf(p)}${withWho(p)}`]), "Nothing yet. Your first project shows up here."),
-    makeList("Hackathons", hackathons.map((name) => [name, ""]), "This is your first."),
+  const builtLine = (p) => [resultOf(p), p.idea, p.repo].filter(Boolean).join(" · ") + withWho(p);
+  const links = [
+    me.github ? ["GitHub", me.github] : null,
+    me.linkedin ? ["LinkedIn", me.linkedin] : null,
+  ].filter(Boolean);
+  record.append(...[
+    me.profile ? makeList("About", [[me.profile, ""]]) : null,
+    makeList("What you’ve built", projects.map((p) => [p.name, builtLine(p)]), "Nothing yet. Your first project shows up here."),
+    makeList("Hackathons", hackathons.map((hackathon) => [hackathon.name, hackathon.detail || ""]), "This is your first."),
     makeList("Goal", goal ? [[goal, ""]] : [], "None added yet."),
     makeList("Into", interests.length ? [[joinNames(interests), ""]] : [], "None added yet."),
+    links.length ? makeList("Links", links) : null,
     makeList("Reached out to", me.messaged.length ? [[joinNames(me.messaged), ""]] : [], "Nobody yet."),
-  );
+  ].filter(Boolean));
   $("my-profile").replaceChildren(card, record);
 }
 
@@ -163,6 +170,13 @@ function connectedBy(match) {
   return "No shared teammates yet";
 }
 
+function buildAndRating(match) {
+  const block = make("div", "match-stats");
+  if (match.build) block.append(make("p", "build-name", match.build));
+  if (typeof match.rating === "number") block.append(make("p", "highlight plain", `Rating ${match.rating}`));
+  return block.childElementCount ? block : null;
+}
+
 function makeCard(match, position) {
   const { name, skills, experience } = match.badge;
   const card = make("article", "card");
@@ -173,7 +187,10 @@ function makeCard(match, position) {
   drawFingerprint(print, name, skills.length + match.path.length + match.reasons.length, "");
   print.removeAttribute("role");
 
-  card.append(make("h2", "name", name), make("p", "experience", experience), makeTags(skills));
+  card.append(make("h2", "name", name));
+  const stats = buildAndRating(match);
+  if (stats) card.append(stats);
+  card.append(make("p", "experience", experience), makeTags(skills));
   if (match.highlight) card.append(make("p", "highlight", match.highlight));
   if (match.built.length) {
     const built = make("p", "built", "Built ");
@@ -348,6 +365,8 @@ function showResult() {
     row.type = "button";
     row.dataset.color = people.indexOf(match) % 5;
     row.append(make("span", "name", match.badge.name), make("span", "skills", match.badge.skills.join(", ")));
+    const about = [match.build, typeof match.rating === "number" ? `Rating ${match.rating}` : ""].filter(Boolean);
+    if (about.length) row.append(make("span", "meta", about.join(" · ")));
     if (match === best) row.append(make("span", "star", "★ Recommended"));
     row.addEventListener("click", () => pick(match));
     const item = make("li");
@@ -376,6 +395,9 @@ function showStory(story, match) {
     make("h2", "", name),
     make("p", "score", match.score === null ? "First hackathon, no score yet" : `${match.score}% match`),
   );
+  if (match.build) story.append(make("p", "lead", match.build));
+  if (match.build_description) story.append(make("p", "lead", match.build_description));
+  if (typeof match.rating === "number") story.append(make("p", "lead", `Rating ${match.rating}`));
   if (match.path.length) story.append(make("h3", "", "How you’re connected"), makeChain(match.path));
   else story.append(make("p", "lead", `You and ${name} haven’t shared a teammate yet.`));
 
@@ -442,21 +464,15 @@ function listMyProjects() {
 
 $("edit-me").addEventListener("click", async () => {
   const { badge, interests, goal, edit } = me;
-  if (!$("e-experience").options.length) {
-    try {
-      const { experience } = await getData("/api/form-options");
-      $("e-experience").append(...experience.map((text) => make("option", "", text)));
-    } catch (error) {
-      $("search-text").textContent = error.message;
-      return;
-    }
-  }
   $("edit-form").reset();
   $("e-new").open = false;
   $("e-skills").value = badge.skills.join(", ");
   $("e-interests").value = interests.join(", ");
-  $("e-goal").value = goal;
-  $("e-experience").value = edit.who;
+  $("e-goal").value = goal.replaceAll("; ", ", ");
+  $("e-profile").value = me.profile || "";
+  $("e-experience").value = badge.experience || "";
+  $("e-github").value = me.github || "";
+  $("e-linkedin").value = me.linkedin || "";
   $("e-status").value = edit.status;
   $("e-status").querySelector("[value=keep]").hidden = edit.status !== "keep";
   $("e-team").value = edit.team;
@@ -479,12 +495,17 @@ $("edit-form").addEventListener("submit", async (event) => {
   savingProfile = true;
   const form = new FormData($("edit-form"));
   const changes = { remove: [...leaving], projects: [] };
-  for (const key of ["skills", "interests", "goal", "experience", "status", "team", "needs"]) changes[key] = form.get(key);
+  for (const key of ["skills", "interests", "goal", "profile", "experience", "github", "linkedin", "status", "team", "needs"]) {
+    changes[key] = form.get(key);
+  }
+  const projectKeys = ["name", "hackathon", "role", "teammates", "result", "prize", "idea", "repo", "tools", "prompt", "theme", "location", "prompts", "event-size", "event-type"];
   // Only send a new project if they started typing one.
-  if (["name", "hackathon", "role", "teammates"].some((key) => form.get(`project-${key}`).trim())) {
-    changes.projects.push(Object.fromEntries(
-      ["name", "hackathon", "role", "teammates", "result", "prize"].map((key) => [key, form.get(`project-${key}`)]),
-    ));
+  if (["name", "hackathon", "idea", "repo", "tools", "prompt", "theme", "location", "prompts", "event-size", "event-type"].some((key) => (form.get(`project-${key}`) || "").trim())) {
+    const project = {};
+    for (const key of projectKeys) {
+      project[key === "event-size" ? "event_size" : key === "event-type" ? "event_type" : key] = form.get(`project-${key}`);
+    }
+    changes.projects.push(project);
   }
   try {
     me = await getData("/api/me/profile", changes);

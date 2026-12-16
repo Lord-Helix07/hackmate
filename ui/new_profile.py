@@ -62,6 +62,59 @@ def clean_list(value, field, missing, clean_one):
     return list(cleaned.values())
 
 
+def optional_text(value, field, longest):
+    """A box the person may leave empty."""
+    if not isinstance(value, str) or not value.strip():
+        return ""
+    return clean_text(value, field, "Type that again.", longest)
+
+
+def optional_list(value, field, longest):
+    """A comma list the person may leave empty."""
+    if not isinstance(value, str) or not value.strip():
+        if isinstance(value, list) and value:
+            return clean_list(value, field, "Type that again.", lambda item: clean_text(item, field, "Type that again.", longest))
+        return []
+    return clean_list(value, field, "Type that again.", lambda item: clean_text(item, field, "Type that again.", longest))
+
+
+def optional_url(value, field):
+    """A link the person may leave empty. A missing https:// is added."""
+    text = optional_text(value, field, 200)
+    if not text:
+        return ""
+    if any(character.isspace() for character in text) or "." not in text:
+        raise ProfileError("Paste a full link, like https://github.com/name.", field)
+    if not text.startswith(("http://", "https://")):
+        text = "https://" + text
+    return text
+
+
+def optional_count(value, field):
+    """A number of people, or nothing if the box is empty."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, str):
+        text = value.strip()
+        if not text:
+            return None
+        if not text.isdigit():
+            raise ProfileError("Use a whole number of people.", field)
+        value = int(text)
+    if isinstance(value, bool) or not isinstance(value, int) or value <= 0 or value > 100000:
+        raise ProfileError("Use a whole number of people.", field)
+    return value
+
+
+def _links(github, linkedin):
+    links = {}
+    if github:
+        links["github"] = github
+    if linkedin:
+        links["linkedin"] = linkedin
+    return links
+
+
 def same(one, other):
     """True if two names match, ignoring capital letters."""
     return one.casefold() == other.casefold()
@@ -96,33 +149,48 @@ def check_skills(cards, form):
 
 def check_about(cards, form):
     missing = "Add at least one interest."
+    goal_missing = "Add a goal. One short phrase is enough."
+    goals = clean_list(
+        form.get("goal"), "goal", goal_missing,
+        lambda goal: clean_text(goal, "goal", goal_missing, 60),
+    )
     return {
         "interests": clean_list(
             form.get("interests"), "interests", missing,
             lambda interest: clean_text(interest, "interests", missing, 30),
         ),
-        "goal": clean_text(form.get("goal"), "goal", "Add a goal. One short sentence is enough.", 100),
+        "goals": goals,
+        "goal": ", ".join(goals),
+        "profile": optional_text(form.get("profile"), "profile", 500),
+        "experience_line": optional_text(form.get("experience"), "experience", 400),
+        "github": optional_url(form.get("github"), "github"),
+        "linkedin": optional_url(form.get("linkedin"), "linkedin"),
     }
 
 
-def check_today(cards, form):
-    if form.get("experience") not in WHO_YOU_ARE:
-        raise ProfileError("Choose what describes you best.", "experience")
+def check_today(cards, form, require_who=False):
+    who = form.get("who")
+    if who in (None, ""):
+        if require_who:
+            raise ProfileError("Choose what describes you best.", "who")
+        who = None
+    elif who not in WHO_YOU_ARE:
+        raise ProfileError("Choose what describes you best.", "who")
 
     status = form.get("status")
     if status == "looking":
-        return {"who": form["experience"], "status_today": "looking for a team", "team_today": None}
+        return {"who": who, "status_today": "looking for a team", "team_today": None}
     if status not in ("open", "full"):
         raise ProfileError("Choose what you're doing today.", "status")
 
     team = clean_text(form.get("team"), "team", "Type your team's name.", 30)
     if status == "full":
-        return {"who": form["experience"], "status_today": "on a full team", "team_today": team}
+        return {"who": who, "status_today": "on a full team", "team_today": team}
 
     needs = clean_text(form.get("needs"), "needs", "Choose who your team needs.", 24).lower()
     a = "an" if needs[0] in "aeiou" else "a"
     return {
-        "who": form["experience"],
+        "who": who,
         "status_today": f"on a team, missing {a} {needs} teammate",
         "team_today": team,
     }
@@ -158,7 +226,22 @@ def check_project(cards, project, my_name):
     elif result not in ("Finalist", "Did not place"):
         raise ProfileError("Choose how the project did.", "project-result")
 
-    return {"name": name, "hackathon": hackathon, "role": role, "teammates": teammates, "result": result}
+    return {
+        "name": name,
+        "hackathon": hackathon,
+        "role": role,
+        "teammates": teammates,
+        "result": result,
+        "idea": optional_text(project.get("idea"), "project-idea", 200),
+        "repo": optional_url(project.get("repo"), "project-repo"),
+        "tools": optional_list(project.get("tools"), "project-tools", 24),
+        "prompt": optional_text(project.get("prompt"), "project-prompt", 120),
+        "theme": optional_text(project.get("theme"), "project-theme", 60),
+        "location": optional_text(project.get("location"), "project-location", 60),
+        "prompts": optional_list(project.get("prompts"), "project-prompts", 80),
+        "event_size": optional_count(project.get("event_size"), "project-event-size"),
+        "event_type": optional_text(project.get("event_type"), "project-event-type", 24).lower(),
+    }
 
 
 def check_projects(cards, form):
@@ -172,11 +255,16 @@ def check_projects(cards, form):
     return {"past_projects": cleaned}
 
 
+def check_today_step(cards, form):
+    """The create-card step, which asks which description fits."""
+    return check_today(cards, form, require_who=True)
+
+
 STEPS = {
     "name": check_name,
     "skills": check_skills,
     "about": check_about,
-    "today": check_today,
+    "today": check_today_step,
     "projects": check_projects,
 }
 
@@ -227,13 +315,15 @@ def save_profile(form):
             project["submitted_to"] for project in mine if project.get("submitted_to")
         ))
         count = len(attended)
-        times = "first hackathon" if count == 0 else f"{count} hackathon{'s' if count > 1 else ''}"
         user = {
             "name": name,
             "skills": answers["skills"],
             "interests": answers["interests"],
             "goal": answers["goal"],
-            "experience": f"{answers['who']}, {times}",
+            "goals": answers["goals"],
+            "profile": answers["profile"],
+            "links": _links(answers["github"], answers["linkedin"]),
+            "experience": _experience(answers, count),
             "status_today": answers["status_today"],
             "team_today": answers["team_today"],
             "projects": [project["name"] for project in mine],
@@ -280,39 +370,113 @@ def update_profile(name, form):
 
         projects = _mine(cards, name)
         attended = list(dict.fromkeys(p["submitted_to"] for p in projects if p.get("submitted_to")))
-        count = len(attended)
-        record = "first hackathon" if not count else f"{count} hackathon{'' if count == 1 else 's'}"
         user.update(
-            skills=answers["skills"], interests=answers["interests"], goal=answers["goal"],
-            experience=f"{today['who']}, {record}", status_today=today["status_today"],
-            team_today=today["team_today"], projects=[p["name"] for p in projects], attended=attended,
+            skills=answers["skills"],
+            interests=answers["interests"],
+            goal=answers["goal"],
+            goals=answers["goals"],
+            profile=answers["profile"],
+            links=_links(answers["github"], answers["linkedin"]),
+            experience=answers["experience_line"],
+            status_today=today["status_today"],
+            team_today=today["team_today"],
+            projects=[p["name"] for p in projects],
+            attended=attended,
         )
         write_cards(cards)
         return {**user, "past_projects": profiles.past_projects(cards, name), "updated": True}
 
 
+def _experience(answers, count):
+    """The line they typed, or a short one from the description they picked."""
+    if answers.get("experience_line"):
+        return answers["experience_line"]
+    who = answers.get("who")
+    if not who:
+        return ""
+    times = "first hackathon" if count == 0 else f"{count} hackathon{'s' if count > 1 else ''}"
+    return f"{who}, {times}"
+
+
+def _fill_blank(record, key, value):
+    """Write a source field only when the card doesn't already have one."""
+    if value in (None, "", []):
+        return
+    current = record.get(key)
+    if current in (None, "", []):
+        record[key] = value
+
+
+def _card_id(prefix, name, rows):
+    slug = "".join(character.lower() if character.isalnum() else "-" for character in name).strip("-")
+    slug = "-".join(part for part in slug.split("-") if part) or "item"
+    taken = {row.get("id") for row in rows if isinstance(row, dict)}
+    candidate = f"{prefix}-{slug}"
+    number = 2
+    while candidate in taken:
+        candidate = f"{prefix}-{slug}-{number}"
+        number += 1
+    return candidate
+
+
+def _log_hackathon(cards, project):
+    """Add the hackathon this project was built for, or fill the blanks on one that exists."""
+    for known in cards["hackathons"]:
+        if isinstance(known, dict) and same(str(known.get("name") or ""), project["hackathon"]):
+            break
+    else:
+        known = {
+            "id": _card_id("h", project["hackathon"], cards["hackathons"]),
+            "name": project["hackathon"],
+            "theme": project["theme"],
+            "location": project["location"],
+            "prompts": project["prompts"],
+            "event_type": project["event_type"],
+        }
+        if project["event_size"]:
+            known["event_size"] = project["event_size"]
+            known["size"] = project["event_size"]
+        cards["hackathons"].append(known)
+        return
+    _fill_blank(known, "theme", project["theme"])
+    _fill_blank(known, "location", project["location"])
+    _fill_blank(known, "prompts", project["prompts"])
+    _fill_blank(known, "event_type", project["event_type"])
+    if project["event_size"] and not known.get("event_size") and not known.get("size"):
+        known["event_size"] = project["event_size"]
+        known["size"] = project["event_size"]
+
+
 def add_project(cards, name, project):
     """Join a project that's already in the graph, or add a new one."""
     for known in cards["projects"]:
-        if same(known["name"], project["name"]) and same(known["submitted_to"], project["hackathon"]):
-            break  # same project: keep what's there and just add the people
+        if same(known["name"], project["name"]) and same(known.get("submitted_to", ""), project["hackathon"]):
+            _fill_blank(known, "idea", project["idea"])
+            _fill_blank(known, "tools", project["tools"])
+            _fill_blank(known, "prompt_answered", project["prompt"])
+            _fill_blank(known, "result", project["result"])
+            _fill_blank(known, "github_url", project["repo"])
+            break
     else:
         known = {
             "name": project["name"],
             "submitted_to": project["hackathon"],
-            "prompt_answered": "",
+            "prompt_answered": project["prompt"],
             "built_by": {},
-            "idea": "",
-            "tools": [],
+            "idea": project["idea"],
+            "tools": project["tools"],
             "result": project["result"],
             "feedback": "",
-            "repo": "",
+            "github_url": project["repo"],
         }
         cards["projects"].append(known)
 
+    if not isinstance(known.get("built_by"), dict):
+        known["built_by"] = {}
     known["built_by"][name] = project["role"]
     for mate in project["teammates"]:
         known["built_by"].setdefault(mate, "")  # we don't know their role
+    _log_hackathon(cards, project)
 
 
 def write_cards(cards):

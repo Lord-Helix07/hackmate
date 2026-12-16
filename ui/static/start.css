@@ -59,7 +59,9 @@
 .dots .done { background: var(--accent); }
 
 .step h2 { margin: 8px 0 18px; font-size: 32px; letter-spacing: -.01em; }
-.step > input + label, .step > fieldset + :is(fieldset, label, .pair) { margin-top: 20px; }
+.step > :is(input, textarea) + label, .step > fieldset + :is(fieldset, label, .pair), .step > .pair { margin-top: 20px; }
+.group-label { margin: 18px 0 8px; color: var(--soft); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.step small, .window small { color: var(--soft); font-weight: 500; }
 fieldset { min-width: 0; border: 0; }
 
 .choices { display: flex; flex-wrap: wrap; gap: 10px; }

@@ -65,8 +65,22 @@
         <h2>What are you into?</h2>
         <label for="new-interests">Interests, with commas between them</label>
         <input id="new-interests" name="interests" type="text" maxlength="200" placeholder="music, climate" autocomplete="off">
-        <label for="new-goal">Your goal</label>
-        <input id="new-goal" name="goal" type="text" maxlength="100" placeholder="Ship something people use" autocomplete="off">
+        <label for="new-goal">Goals, with commas between them</label>
+        <input id="new-goal" name="goal" type="text" maxlength="200" placeholder="win first place, learn agents" autocomplete="off">
+        <label for="new-profile">Profile <small>Optional</small></label>
+        <textarea id="new-profile" name="profile" rows="3" maxlength="500" placeholder="A sentence or two about you"></textarea>
+        <label for="new-experience-line">Experience <small>Optional</small></label>
+        <input id="new-experience-line" name="experience" type="text" maxlength="400" placeholder="Intermediate: 2 years of coding, 4 hackathons" autocomplete="off">
+        <div class="pair">
+          <div>
+            <label for="new-github">GitHub <small>Optional</small></label>
+            <input id="new-github" name="github" type="text" maxlength="200" placeholder="https://github.com/name" autocomplete="off">
+          </div>
+          <div>
+            <label for="new-linkedin">LinkedIn <small>Optional</small></label>
+            <input id="new-linkedin" name="linkedin" type="text" maxlength="200" placeholder="https://www.linkedin.com/in/name" autocomplete="off">
+          </div>
+        </div>
       </div>
 
       <div class="step" data-step="today" hidden>
@@ -97,27 +111,67 @@
 
       <div class="step" data-step="projects" hidden>
         <h2>What have you built?</h2>
-        <p id="projects-hint">Add projects from past hackathons. They’re how we connect you to people. If this is your first, skip ahead.</p>
+        <p id="projects-hint">Log a hackathon and the project you built there. They’re how we connect you to people. If this is your first, skip ahead.</p>
         <ul id="added-projects" class="added"></ul>
         <button id="open-project" class="quiet small" type="button">Add a project</button>
 
         <div id="project-fields" hidden>
+          <p class="group-label">Hackathon</p>
+          <div class="pair">
+            <div>
+              <label for="project-hackathon">Name</label>
+              <input id="project-hackathon" name="project-hackathon" type="text" maxlength="40" list="hackathons" autocomplete="off">
+              <datalist id="hackathons"></datalist>
+            </div>
+            <div>
+              <label for="project-theme">Theme <small>Optional</small></label>
+              <input id="project-theme" name="project-theme" type="text" maxlength="60" autocomplete="off">
+            </div>
+            <div>
+              <label for="project-location">Location <small>Optional</small></label>
+              <input id="project-location" name="project-location" type="text" maxlength="60" placeholder="San Jose" autocomplete="off">
+            </div>
+            <div>
+              <label for="project-event-type">Kind <small>Optional</small></label>
+              <input id="project-event-type" name="project-event-type" type="text" maxlength="24" placeholder="university, local, major" autocomplete="off">
+            </div>
+            <div>
+              <label for="project-event-size">How many people <small>Optional</small></label>
+              <input id="project-event-size" name="project-event-size" type="text" inputmode="numeric" maxlength="6" autocomplete="off">
+            </div>
+            <div>
+              <label for="project-prompts">Prompts, with commas <small>Optional</small></label>
+              <input id="project-prompts" name="project-prompts" type="text" maxlength="200" autocomplete="off">
+            </div>
+          </div>
+          <p class="group-label">Project</p>
           <div class="pair">
             <div>
               <label for="project-name">Project name</label>
               <input id="project-name" name="project-name" type="text" maxlength="30" autocomplete="off">
             </div>
             <div>
-              <label for="project-hackathon">Hackathon</label>
-              <input id="project-hackathon" name="project-hackathon" type="text" maxlength="40" list="hackathons" autocomplete="off">
-              <datalist id="hackathons"></datalist>
-            </div>
-            <div>
               <label for="project-role">Your role</label>
               <select id="project-role" name="project-role"></select>
             </div>
             <div>
-              <label for="project-teammates">Teammates, with commas</label>
+              <label for="project-idea">Idea <small>Optional</small></label>
+              <input id="project-idea" name="project-idea" type="text" maxlength="200" autocomplete="off">
+            </div>
+            <div>
+              <label for="project-repo">Git repo <small>Optional</small></label>
+              <input id="project-repo" name="project-repo" type="text" maxlength="200" placeholder="https://github.com/name/project" autocomplete="off">
+            </div>
+            <div>
+              <label for="project-tools">Tools, with commas <small>Optional</small></label>
+              <input id="project-tools" name="project-tools" type="text" maxlength="160" autocomplete="off">
+            </div>
+            <div>
+              <label for="project-prompt">Prompt you answered <small>Optional</small></label>
+              <input id="project-prompt" name="project-prompt" type="text" maxlength="120" autocomplete="off">
+            </div>
+            <div>
+              <label for="project-teammates">Teammates, with commas <small>Optional</small></label>
               <input id="project-teammates" name="project-teammates" type="text" maxlength="200" autocomplete="off" spellcheck="false">
             </div>
             <div>
@@ -221,9 +275,14 @@
         <div><label for="e-skills">Skills, with commas</label><input id="e-skills" name="skills" type="text" maxlength="160" autocomplete="off"></div>
         <div><label for="e-interests">Interests, with commas</label><input id="e-interests" name="interests" type="text" maxlength="200" autocomplete="off"></div>
       </div>
-      <div><label for="e-goal">Goal</label><input id="e-goal" name="goal" type="text" maxlength="100" autocomplete="off"></div>
+      <div><label for="e-goal">Goals, with commas</label><input id="e-goal" name="goal" type="text" maxlength="200" autocomplete="off"></div>
+      <div><label for="e-profile">Profile</label><textarea id="e-profile" name="profile" rows="3" maxlength="500"></textarea></div>
+      <div><label for="e-experience">Experience</label><input id="e-experience" name="experience" type="text" maxlength="400" autocomplete="off"></div>
       <div class="two">
-        <div><label for="e-experience">You</label><select id="e-experience" name="experience"></select></div>
+        <div><label for="e-github">GitHub</label><input id="e-github" name="github" type="text" maxlength="200" autocomplete="off"></div>
+        <div><label for="e-linkedin">LinkedIn</label><input id="e-linkedin" name="linkedin" type="text" maxlength="200" autocomplete="off"></div>
+      </div>
+      <div class="two">
         <div><label for="e-status">Today</label><select id="e-status" name="status">
           <option value="looking">Looking for a team</option>
           <option value="open">On a team that needs someone</option>
@@ -238,11 +297,24 @@
         <ul id="e-projects" class="e-projects"></ul>
       </fieldset>
       <details id="e-new">
-        <summary>Add a project</summary>
+        <summary>Log a hackathon and a project</summary>
+        <p class="group-label">Hackathon</p>
+        <div class="two">
+          <div><label for="e-p-hackathon">Name</label><input id="e-p-hackathon" name="project-hackathon" type="text" maxlength="40" autocomplete="off"></div>
+          <div><label for="e-p-theme">Theme</label><input id="e-p-theme" name="project-theme" type="text" maxlength="60" autocomplete="off"></div>
+          <div><label for="e-p-location">Location</label><input id="e-p-location" name="project-location" type="text" maxlength="60" autocomplete="off"></div>
+          <div><label for="e-p-event-type">Kind</label><input id="e-p-event-type" name="project-event-type" type="text" maxlength="24" placeholder="university, local, major" autocomplete="off"></div>
+          <div><label for="e-p-event-size">How many people</label><input id="e-p-event-size" name="project-event-size" type="text" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+          <div><label for="e-p-prompts">Prompts, with commas</label><input id="e-p-prompts" name="project-prompts" type="text" maxlength="200" autocomplete="off"></div>
+        </div>
+        <p class="group-label">Project</p>
         <div class="two">
           <div><label for="e-p-name">Project name</label><input id="e-p-name" name="project-name" type="text" maxlength="30" autocomplete="off"></div>
-          <div><label for="e-p-hackathon">Hackathon</label><input id="e-p-hackathon" name="project-hackathon" type="text" maxlength="40" autocomplete="off"></div>
           <div><label for="e-p-role">Your role, like “backend”</label><input id="e-p-role" name="project-role" type="text" maxlength="24" autocomplete="off"></div>
+          <div><label for="e-p-idea">Idea</label><input id="e-p-idea" name="project-idea" type="text" maxlength="200" autocomplete="off"></div>
+          <div><label for="e-p-repo">Git repo</label><input id="e-p-repo" name="project-repo" type="text" maxlength="200" autocomplete="off"></div>
+          <div><label for="e-p-tools">Tools, with commas</label><input id="e-p-tools" name="project-tools" type="text" maxlength="160" autocomplete="off"></div>
+          <div><label for="e-p-prompt">Prompt you answered</label><input id="e-p-prompt" name="project-prompt" type="text" maxlength="120" autocomplete="off"></div>
           <div><label for="e-p-teammates">Teammates, with commas</label><input id="e-p-teammates" name="project-teammates" type="text" maxlength="200" autocomplete="off"></div>
           <div><label for="e-p-result">Result</label><select id="e-p-result" name="project-result"><option>Did not place</option><option>Finalist</option><option value="won">Won a prize</option></select></div>
           <div id="e-prize-box" hidden><label for="e-p-prize">Which prize?</label><input id="e-p-prize" name="project-prize" type="text" maxlength="50" autocomplete="off"></div>

@@ -103,8 +103,11 @@ def past_projects(cards, name):
             "hackathon": project.get("submitted_to", ""),
             "result": project.get("result", ""),
             "feedback": project.get("feedback", ""),
-            "role": project["built_by"][name],
+            "role": project["built_by"].get(name, ""),
             "teammates": [b for b in project["built_by"] if b != name],
+            "tools": project.get("tools") or [],
+            "prompt": project.get("prompt_answered") or "",
+            "repo": project.get("repo") or "",
         }
         for project in projects_of(cards, name)
     ]
@@ -141,6 +144,24 @@ def hackathons_of(cards, user):
     from_projects = [p["submitted_to"] for p in projects_of(cards, user["name"]) if p.get("submitted_to")]
     attended = [name for name in user.get("attended", []) if name]
     return list(dict.fromkeys(attended + from_projects))
+
+
+def hackathon_views(cards, user):
+    """Each hackathon name plus the theme and place stored on its card."""
+    by_name = {}
+    for hackathon in cards.get("hackathons") or []:
+        if isinstance(hackathon, dict) and isinstance(hackathon.get("name"), str):
+            by_name.setdefault(hackathon["name"].casefold(), hackathon)
+    views = []
+    for name in hackathons_of(cards, user):
+        card = by_name.get(name.casefold(), {})
+        size = card.get("event_size", card.get("size"))
+        size_text = f"{size} people" if isinstance(size, int) and not isinstance(size, bool) and size > 0 else ""
+        detail = " · ".join(
+            part for part in (card.get("theme"), card.get("location"), card.get("event_type"), size_text) if part
+        )
+        views.append({"name": name, "detail": detail})
+    return views
 
 
 def split_skills(cards, user):
@@ -242,6 +263,8 @@ def home_page(cards, user):
         "interests": user.get("interests", []),
         "goal": user.get("goal", ""),
         "profile": user.get("profile", ""),
+        "github": user.get("github", ""),
+        "linkedin": user.get("linkedin", ""),
         "build": build,
         "build_description": description,
         "rating": user.get("rating") if isinstance(user.get("rating"), int) else None,
@@ -249,7 +272,7 @@ def home_page(cards, user):
         # "Loft Hacks 2026" -> "Loft Hacks"
         "event": re.sub(r"\s+\d{4}$", "", event),
         "request": default_request(user),
-        "hackathons": hackathons_of(cards, user),
+        "hackathons": hackathon_views(cards, user),
         "prizes": prizes_of(cards, name),
         "skills": split_skills(cards, user),
         "network": network_of(cards, name),

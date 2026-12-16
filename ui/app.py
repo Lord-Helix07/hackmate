@@ -209,11 +209,16 @@ def check_match(cards, match):
 
     is_new = not profiles.projects_of(cards, match["name"])
     score = match["score"]
+    build, description = profiles.describe_build(person.get("build") or "")
+    rating = person.get("rating")
     return {
         "badge": profiles.make_badge(person),
         "is_new": is_new,
         "highlight": profiles.highlight_of(cards, match["name"]),
         "built": profiles.past_projects(cards, match["name"]),
+        "build": build,
+        "build_description": description,
+        "rating": rating if isinstance(rating, int) and not isinstance(rating, bool) else None,
         "score": None if score is None else round(score),
         "reasons": [str(reason) for reason in match["reasons"]],
         "message": str(match["message"]),
